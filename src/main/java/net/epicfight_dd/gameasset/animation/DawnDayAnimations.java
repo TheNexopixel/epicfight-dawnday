@@ -620,13 +620,6 @@ public class DawnDayAnimations {
     public static AnimationAccessor<DashAttackAnimation> SICKLE_DUAL_DASH;
     public static AnimationAccessor<AttackAnimation> QUICK_RUSH;
 
-    // STEELAXE
-    public static AnimationAccessor<BasicAttackAnimation> STEELAXE_AUTO1;
-    public static AnimationAccessor<BasicAttackAnimation> STEELAXE_AUTO2;
-    public static AnimationAccessor<BasicAttackAnimation> STEELAXE_AUTO3;
-    public static AnimationAccessor<BasicAttackAnimation> STEELAXE_AUTO4;
-    public static AnimationAccessor<StaticAnimation> STEELAXE_IDLE;
-
     // TWINBLADE
 
     public static AnimationAccessor<StaticAnimation> TWINBLADE_IDLE;
@@ -1981,7 +1974,7 @@ public class DawnDayAnimations {
                                         0.6F,
                                         Animations.ReusableSources.FRACTURE_GROUND_SIMPLE,
                                         AnimationEvent.Side.CLIENT
-                                ).params(new Vec3f(2.0F, -3.0F, -2.0F), Armatures.BIPED.get().toolR, 1.4D, 1.4F))
+                                ).params(new Vec3f(1.0F, 0.0F, -2.5F), Armatures.BIPED.get().rootJoint, 1.4D, 1.4F))
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         RUSTY_AXE_ATTACK2 = builder.nextAccessor("biped/combat/rusty_axe_attack2", (accessor) ->
@@ -1994,7 +1987,7 @@ public class DawnDayAnimations {
                                         0.82F,
                                         Animations.ReusableSources.FRACTURE_GROUND_SIMPLE,
                                         AnimationEvent.Side.CLIENT
-                                ).params(new Vec3f(-1.0F, -0.0F, -2.0F), Armatures.BIPED.get().toolR, 1.4D, 1.4F))
+                                ).params(new Vec3f(1.0F, -0.5F, -1.0F), Armatures.BIPED.get().toolR, 1.4D, 1.4F))
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         RUSTY_AXE_ATTACK3 = builder.nextAccessor("biped/combat/rusty_axe_attack3", (accessor) ->
@@ -2047,7 +2040,7 @@ public class DawnDayAnimations {
                                         0.85F,
                                         Animations.ReusableSources.FRACTURE_GROUND_SIMPLE,
                                         AnimationEvent.Side.CLIENT
-                                ).params(new Vec3f(3.0F, -3.0F, -6.0F), Armatures.BIPED.get().rootJoint, 2.0D, 2.5F))
+                                ).params(new Vec3f(-2.0F, -3.0F, -4.0F), Armatures.BIPED.get().rootJoint, 2.5D, 2.0F))
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
 
@@ -3673,9 +3666,6 @@ public class DawnDayAnimations {
         KNIFE_DUAL_IDLE = builder.nextAccessor("biped/living/knife_dual_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
-        STEELAXE_IDLE = builder.nextAccessor("biped/living/steelaxe_idle", ac ->
-                new StaticAnimation(0.12F, true, ac, biped));
-
         SICKLE_DUAL_IDLE = builder.nextAccessor("biped/living/sickle_dual_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
@@ -5123,39 +5113,6 @@ public class DawnDayAnimations {
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        STEELAXE_AUTO1 = builder.nextAccessor("biped/combat/steelaxe_auto1", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.3F, 0.3F, 0.52F, 0.82F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addEvents(AnimationEvent.InTimeEvent.create(0.42F, Animations.ReusableSources.FRACTURE_GROUND_SIMPLE, AnimationEvent.Side.CLIENT).params(new Vec3f(0.0F, 0.25F, -2.0F), Armatures.BIPED.get().toolR, 1.1D, 0.55F))
-                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
-
-        STEELAXE_AUTO2 = builder.nextAccessor("biped/combat/steelaxe_auto2", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.3F, 0.3F, 0.52F, 0.82F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.LONG)
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
-
-        STEELAXE_AUTO3 = builder.nextAccessor("biped/combat/steelaxe_auto3", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.3F, 0.4F, 0.52F, 0.82F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
-                        .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
-                        .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.LONG)
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
-
-        STEELAXE_AUTO4 = builder.nextAccessor("biped/combat/steelaxe_auto4", (accessor) ->
-                new BasicAttackAnimation(0.12F, accessor, biped,
-                        new AttackAnimation.Phase(0.1f, 0.3f, 0.42f, 0.55f, 0.55f, 0.55f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.LONG)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.8F)),
-
-                        new AttackAnimation.Phase(0.56f, 0.6f, 1.05f, 1.15f, 1.28f, 2.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.6F)))
-
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
-                        .addEvents(AnimationEvent.InTimeEvent.create(1.1F, Animations.ReusableSources.FRACTURE_GROUND_SIMPLE, AnimationEvent.Side.CLIENT).params(new Vec3f(0.0F, 0.25F, -1.0F), Armatures.BIPED.get().toolR, 1.1D, 0.65F))
-                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         KNIFE_ONEHAND_AUTO1 = builder.nextAccessor("biped/combat/knife_onehand_auto1", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.3F, 0.15F, 0.36F, 0.52F, null, biped.get().toolR, accessor, biped)

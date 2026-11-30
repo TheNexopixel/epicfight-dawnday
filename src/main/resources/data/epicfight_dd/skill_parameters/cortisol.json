@@ -1,5 +1,7 @@
 {
-  "stress_per_hit": 2.0,
+  "stress_base": 10.0,
+  "armor_reduction": 2.0,
+  "min_stress_per_hit": 0.0,
   "max_stress": 100.0,
   "decay_delay_ticks": 300,
   "decay_per_second": 4.0,

@@ -53,6 +53,9 @@ public class DawnDayExecAnims {
     public static AnimationAccessor<ExecutionAttackAnimation> IRON_FIST_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> IRON_FIST_EXECUTED;
 
+    public static AnimationAccessor<ExecutionHitAnimation> RUSTY_AXE_EXECUTED;
+    public static AnimationAccessor<ExecutionAttackAnimation> RUSTY_AXE_EXECUTE;
+
     public static AnimationAccessor<ExecutionAttackAnimation> POLEBLADE_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> POLEBLADE_EXECUTED;
 
@@ -353,6 +356,26 @@ public class DawnDayExecAnims {
                                                 1.0F
                                         )
                                 , AnimationEvent.Side.SERVER)));
+        RUSTY_AXE_EXECUTED = executedAt(builder, "biped/execution/rusty_axe_executed", 0.0F, SPEED_NORMAL);
+        RUSTY_AXE_EXECUTE = builder.nextAccessor("biped/execution/rusty_axe_execute", ac ->
+                execution(ac,
+                        hit(COLLIDER, 0.0F, 0.85F, 0.9F, 1.0F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.48F)),
+                        hit(COLLIDER, 1.0F, 3.1F, 3.2F, 3.2F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.79F)),
+                        hit(COLLIDER, 3.2F, 5.85F, 5.9F, 5.9F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(4.39F)),
+
+                        finisher(DawnDayCollider.TORNADO, 5.9F, 7.45F, 7.5F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.EVISCERATE.get())
+                                .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F)))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
+        );
 
         HOOKCLAWS_EXECUTED = executedAt(builder, "biped/execution/hookclaws_executed", 0.0F, SPEED_NORMAL);
 

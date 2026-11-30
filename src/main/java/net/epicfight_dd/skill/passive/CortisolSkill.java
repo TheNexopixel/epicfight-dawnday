@@ -9,21 +9,17 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.joml.Vector4f;
 import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.client.gui.BattleModeGui;
 import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.passive.PassiveSkill;
-import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.EntityDecorations;
-import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
 
 // CODE MADE BY AI (gez. Nexo)
@@ -34,7 +30,9 @@ public class CortisolSkill extends PassiveSkill {
             ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "cortisol_overlay");
     private static final int SCALE = 100;
 
-    private float stressPerHit = 2.0F;
+    private float stressBase = 10.0F;
+    private float armorReduction = 2.0F;
+    private float minStressPerHit = 0.0F;
     private float maxStress = 100.0F;
     private int decayDelayTicks = 300;
     private float decayPerSecond = 4.0F;
@@ -48,7 +46,9 @@ public class CortisolSkill extends PassiveSkill {
     @Override
     public void setParams(CompoundTag tag) {
         super.setParams(tag);
-        this.stressPerHit = tag.contains("stress_per_hit") ? tag.getFloat("stress_per_hit") : 2.0F;
+        this.stressBase = tag.contains("stress_base") ? tag.getFloat("stress_base") : 10.0F;
+        this.armorReduction = tag.contains("armor_reduction") ? tag.getFloat("armor_reduction") : 2.0F;
+        this.minStressPerHit = tag.contains("min_stress_per_hit") ? tag.getFloat("min_stress_per_hit") : 0.0F;
         this.maxStress = tag.contains("max_stress") ? tag.getFloat("max_stress") : 100.0F;
         this.decayDelayTicks = tag.contains("decay_delay_ticks") ? tag.getInt("decay_delay_ticks") : 300;
         this.decayPerSecond = tag.contains("decay_per_second") ? tag.getFloat("decay_per_second") : 4.0F;
@@ -96,7 +96,8 @@ public class CortisolSkill extends PassiveSkill {
                     int current = stress(container);
                     event.attachValueModifier(ValueModifier.multiplier(1.0F + current / (float) (100 * SCALE)));
 
-                    int next = Math.min(this.maxScaled(), current + Math.round(this.stressPerHit * SCALE));
+                    int next = Math.min(this.maxScaled(),
+                            current + Math.round(this.stressGain(container.getExecutor().getOriginal()) * SCALE));
                     container.getDataManager().setDataSync(DawnDaySkillDataKeys.CORTISOL_STRESS.get(), next);
                     container.getDataManager().setData(DawnDaySkillDataKeys.CORTISOL_IDLE.get(), 0);
                 });
@@ -142,6 +143,18 @@ public class CortisolSkill extends PassiveSkill {
         } else {
             container.getDataManager().setData(DawnDaySkillDataKeys.CORTISOL_STRESS.get(), next);
         }
+    }
+    private static int armorPieces(Player player) {
+        int count = 0;
+        for (ItemStack stack : player.getArmorSlots()) {
+            if (!stack.isEmpty()) count++;
+        }
+        return count;
+    }
+
+    private float stressGain(Player player) {
+        float gain = this.stressBase - this.armorReduction * armorPieces(player);
+        return Math.max(this.minStressPerHit, gain);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -189,7 +202,10 @@ public class CortisolSkill extends PassiveSkill {
     @OnlyIn(Dist.CLIENT)
     @Override
     public List<Object> getTooltipArgsOfScreen(List<Object> list) {
-        list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.stressPerHit));
+        list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.stressBase));
+        list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.armorReduction));
+        list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.maxStress));
+        list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.decayDelayTicks / 20.0F));
         list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.maxStress));
         list.add(ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(this.decayDelayTicks / 20.0F));
         return list;

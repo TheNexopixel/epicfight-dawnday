@@ -31,7 +31,8 @@ public class CombatEvoCompat implements ICompatModule {
 
       event.registerExecutionByCategory(DawnDayWeaponCategories.LIGHT_GREATSWORD, CapabilityItem.Styles.ONE_HAND,
               DawnDayExecution_TYPES.LIGHT_GREATSWORD);
-
+      event.registerExecutionByCategory(DawnDayWeaponCategories.MORNINGSTAR, CapabilityItem.Styles.TWO_HAND,
+              DawnDayExecution_TYPES.RUSTY_AXE);
 
       event.registerExecutionByCategory(DawnDayWeaponCategories.LIGHT_GREATSWORD, CapabilityItem.Styles.TWO_HAND,
               DawnDayExecution_TYPES.MILADY_DUAL);
@@ -64,7 +65,8 @@ public class CombatEvoCompat implements ICompatModule {
       event.registerExecutionByItem(DawnDayItems.WOODEN_BATTLESTAFF.getId(), CapabilityItem.Styles.TWO_HAND,
               DawnDayExecution_TYPES.BATTLESTAFF);
 
-
+      event.registerExecutionByItem(DawnDayItems.RUSTY_LUMBERJACK_AXE.getId(), CapabilityItem.Styles.TWO_HAND,
+              DawnDayExecution_TYPES.RUSTY_AXE);
       event.registerExecutionByItem(DawnDayItems.NIGHTINGALE.getId(), CapabilityItem.Styles.TWO_HAND,
               DawnDayExecution_TYPES.POLEBLADE);
 

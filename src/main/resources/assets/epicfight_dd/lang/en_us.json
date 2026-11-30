@@ -153,8 +153,7 @@
   "skill.epicfight_dd.heated_steps": "Heated Step",
   "skill.epicfight_dd.heated_steps.tooltip": "Chargable dodge, that errupts fire when used.",
   "skill.epicfight_dd.cortisol": "Cortisol",
-  "skill.epicfight_dd.cortisol.tooltip": "Every hit you take raises your stress level by %1$s%% to a maximum of %2$s%%.\n\nIncreased Stress Level will increase your attack power, but it will make you more vulnerable.\nAfter %3$s seconds without taking damage, your stress level decreases.",
-
+  "skill.epicfight_dd.cortisol.tooltip": "Every hit you take raises your stress level by %1$s%%, reduced by %2$s%% for each armor piece you wear, to a maximum of %3$s%%.\n\nIncreased Stress Level will increase your attack power, but it will make you more vulnerable.\nAfter %4$s seconds without taking damage, your stress level decreases.",
   "item.epicfight_dd.stone_knife": "Stone Knife",
   "item.epicfight_dd.diamond_knife": "Diamond Knife",
   "item.epicfight_dd.netherite_knife": "Netherite Knife",

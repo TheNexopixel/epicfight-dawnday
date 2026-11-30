@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Player.class)
 
 public abstract class GorgedBulwarkMixin {
-    @Inject(method = "canEat", at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"canEat"}, at = @At("HEAD"), cancellable = true, remap = false)
     private void epicfight_dd$eatAnytime(boolean alwaysEdible, CallbackInfoReturnable<Boolean> cir) {
         if (GorgedBulwarkSkill.isActiveFor((Player) (Object) this)) {
             cir.setReturnValue(true);

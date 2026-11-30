@@ -417,29 +417,6 @@ public class DawnDayWeaponCapabilityPreset {
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, DawnDayAnimations.SICKLE_ONEHAND_RUN)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.SICKLE_DUAL_IDLE);
 
-    public static final Function<Item, CapabilityItem.Builder> STEEL_AXE = (item) ->
-            WeaponCapability.builder()
-                    .category(CapabilityItem.WeaponCategories.SPEAR)
-                    .styleProvider((pp) -> CapabilityItem.Styles.TWO_HAND)
-                    .collider(ColliderPreset.LONGSWORD)
-                    .swingSound(EpicFightSounds.WHOOSH.get())
-                    .hitParticle(EpicFightParticles.HIT_BLADE.get())
-                    .hitSound(EpicFightSounds.BLADE_HIT.get())
-                    .canBePlacedOffhand(false)
-                    .innateSkill(CapabilityItem.Styles.TWO_HAND, ip -> DawnDaySkills.SPEARING_STRIKE)
-                    .newStyleCombo(CapabilityItem.Styles.TWO_HAND,
-                            DawnDayAnimations.STEELAXE_AUTO1,
-                            DawnDayAnimations.STEELAXE_AUTO2,
-                            DawnDayAnimations.STEELAXE_AUTO3,
-                            DawnDayAnimations.STEELAXE_AUTO4,
-                            DawnDayAnimations.IUDEX_HALBERD_AUTO3,
-                            DawnDayAnimations.BAT_DASH)
-
-
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.STEELAXE_IDLE)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_SPEAR)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.SPEAR_GUARD);
 
     public static final Function<Item, CapabilityItem.Builder> KNIFE = (item) ->
             WeaponCapability.builder()
@@ -1028,8 +1005,8 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.HORUS_AUTO2,
                             DawnDayAnimations.HORUS_AUTO3,
                             DawnDayAnimations.HORUS_AUTO4,
-                            DawnDayAnimations.SCYTHE_AUTO3,
-                            DawnDayAnimations.SCYTHE_AUTO4
+                            DawnDayAnimations.RUSTY_AXE_ATTACK2,
+                            DawnDayAnimations.RUSTY_AXE_AIRSLASH
                     )
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.HORUS_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, Animations.BIPED_WALK_GREATSWORD)
@@ -1182,7 +1159,6 @@ public class DawnDayWeaponCapabilityPreset {
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "iudex_halberd"), IUDEX_HALBERD);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "knife"), KNIFE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "knife_blood"), KNIFE_BLOOD);
-        event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "steelaxe"), STEEL_AXE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "herb_sickle"), HERB_SICKLE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "war_sickle"), WAR_SICKLE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "halberd"), HALBERD);

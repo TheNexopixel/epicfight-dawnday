@@ -66,6 +66,11 @@ public class DawnDayExecution_TYPES {
             DawnDayExecAnims.RITUS_DAGGER_EXECUTED,
             new Vec3(0.6, 0.0F, 0.0F), 0.0F, 112
     );
+    public static final Type RUSTY_AXE = new Type(
+            DawnDayExecAnims.RUSTY_AXE_EXECUTE,
+            DawnDayExecAnims.RUSTY_AXE_EXECUTED,
+            new Vec3(3.3, 0.0F, 0.0F), 0.0F, 172
+    );
     public static final Type LIGHTGREATSWORD_SWORD = new Type(
             DawnDayExecAnims.LG_SW_EXECUTE,
             DawnDayExecAnims.LG_SW_EXECUTED,

@@ -286,7 +286,7 @@ public class DawnDaySkills {
                 .setAnimations(DawnDayAnimations.SUPREME_LIGHTNING)
                 .setCategory(SkillCategories.WEAPON_INNATE));
         SUPREMELIGHTNING.newProperty()
-                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(7.5F))
+                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(5.5F))
 
                 .addProperty(AttackPhaseProperty.EXTRA_DAMAGE, Set.of(ExtraDamageInstance.SWEEPING_EDGE_ENCHANTMENT.create()))
                 .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(50))

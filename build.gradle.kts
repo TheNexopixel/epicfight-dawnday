@@ -115,6 +115,7 @@ repositories {
             }
         }
     }
+    maven("https://repo.spongepowered.org/maven/")
 
     strictMaven("https://cursemaven.com", "curse.maven")
     strictMaven("https://api.modrinth.com/maven", "maven.modrinth")
@@ -131,6 +132,7 @@ repositories {
 dependencies {
     compileOnly(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1")!!)
     implementation("com.github.bawnorton.mixinsquared:mixinsquared-forge:0.3.7-beta.1")
+ //   annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
     jarJar("com.github.bawnorton.mixinsquared:mixinsquared-forge:[0.3.7-beta.1,)")
 }
 
@@ -141,9 +143,10 @@ dependencies {
     modImplementation("curse.maven:wom-918614:8539798")
     modCompileOnly("curse.maven:timeless-and-classics-zero-1028108:7401617")
     modCompileOnly("curse.maven:epicfight-nightfall-1307848:7670480")
-    modCompileOnly("curse.maven:epicfight-extra-1434276:7961244")
+    modImplementation("curse.maven:epicfight-extra-1434276:7961244")
     modImplementation("curse.maven:dummmmmmy-multi-225738:6860192")
     modImplementation("curse.maven:moonlight-499980:7664875")
+    modImplementation("curse.maven:epic-fight-better-axe-1823216:9855733")
 
     // Performance & Core Tweaks
     // modRuntimeOnly("maven.modrinth:cwoL6CqY:3PEwIAxS")
@@ -152,7 +155,6 @@ dependencies {
     modRuntimeOnly("curse.maven:jei-238222:9394360")
     modRuntimeOnly("curse.maven:epic-fight-dual-tachi-moveset-1802704:9671332")
     modRuntimeOnly ("curse.maven:configured-457570:5180900")
-    modRuntimeOnly("curse.maven:epic-fight-dual-tachi-moveset-1802704:9593467")
     modRuntimeOnly("curse.maven:just-enough-resources-jer-240630:5057220")
     modRuntimeOnly("curse.maven:appleskin-248787:4770828")
     modRuntimeOnly("curse.maven:epic-fight-weapons-of-miracles-expansion-wom-plus-1587633:9670069")
