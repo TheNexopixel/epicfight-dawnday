@@ -32,6 +32,7 @@ import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.particle.EpicFightParticles;
+import yesman.epicfight.world.damagesource.EpicFightDamageTypeTags;
 import yesman.epicfight.world.damagesource.ExtraDamageInstance;
 
 import static net.epicfight_dd.api.animation.AnimUtils.playSoundOnFrame;
@@ -371,10 +372,12 @@ public class DawnDayExecAnims {
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(4.39F)),
 
                         finisher(DawnDayCollider.TORNADO, 5.9F, 7.45F, 7.5F)
+
                                 .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.EVISCERATE.get())
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F)))
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
+
         );
 
         HOOKCLAWS_EXECUTED = executedAt(builder, "biped/execution/hookclaws_executed", 0.0F, SPEED_NORMAL);
