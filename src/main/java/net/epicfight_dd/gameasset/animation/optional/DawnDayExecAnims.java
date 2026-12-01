@@ -1,5 +1,6 @@
 package net.epicfight_dd.gameasset.animation.optional;
 
+import java.sql.Time;
 import java.util.Set;
 
 import net.epicfight_dd.api.animation.AnimUtils;
@@ -24,11 +25,14 @@ import yesman.epicfight.api.animation.Joint;
 import yesman.epicfight.api.animation.property.AnimationEvent;
 import yesman.epicfight.api.animation.property.AnimationProperty;
 import yesman.epicfight.api.animation.property.AnimationProperty.AttackPhaseProperty;
+import yesman.epicfight.api.animation.types.GuardAnimation;
 import yesman.epicfight.api.collider.Collider;
 import yesman.epicfight.api.collider.MultiCollider;
 import yesman.epicfight.api.collider.MultiOBBCollider;
 import yesman.epicfight.api.collider.OBBCollider;
+import yesman.epicfight.api.utils.TimePairList;
 import yesman.epicfight.api.utils.math.ValueModifier;
+import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.particle.EpicFightParticles;
@@ -48,6 +52,8 @@ public class DawnDayExecAnims {
     public static AnimationAccessor<ExecutionAttackAnimation> MILADY_EXECUTION_DUAL;
     public static AnimationAccessor<ExecutionHitAnimation> MILADY_EXECUTION_HIT_SPECIAL;
 
+
+
     public static AnimationAccessor<ExecutionAttackAnimation> BATTLESTAFF_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> BATTLESTAFF_EXECUTED;
 
@@ -56,6 +62,9 @@ public class DawnDayExecAnims {
 
     public static AnimationAccessor<ExecutionHitAnimation> RUSTY_AXE_EXECUTED;
     public static AnimationAccessor<ExecutionAttackAnimation> RUSTY_AXE_EXECUTE;
+
+    public static AnimationAccessor<ExecutionHitAnimation> SCYTHE_EXECUTED;
+    public static AnimationAccessor<ExecutionAttackAnimation> SCYTHE_EXECUTE;
 
     public static AnimationAccessor<ExecutionAttackAnimation> POLEBLADE_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> POLEBLADE_EXECUTED;
@@ -376,6 +385,31 @@ public class DawnDayExecAnims {
                                 .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.EVISCERATE.get())
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F)))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
+
+        );
+        SCYTHE_EXECUTED = builder.nextAccessor("biped/execution/scythe_executed", ac ->
+                new ExecutionHitAnimation(0.0F, ac, Armatures.BIPED)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.PLAY_SPEED_MODIFIER, SPEED_NORMAL)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.91f,4.25f))
+        );
+
+        SCYTHE_EXECUTE = builder.nextAccessor("biped/execution/scythe_execute", ac ->
+                execution(ac,
+                        hit(COLLIDER_BIG, 0.0F, 0.843F, 0.9F, 1.0F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.48F)),
+                        hit(DawnDayCollider.TORNADO, 1.0F, 3.58F, 3.65F, 3.7F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(3.79F)),
+                        finisher(DawnDayCollider.EXECUTION_FINISHER, 3.7F, 4.23F, 4.26F)
+                                .addProperty(AttackPhaseProperty.SWING_SOUND,SoundEvents.EMPTY)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND,SoundEvents.EMPTY)
+                                .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(0.1F)))
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
 
         );

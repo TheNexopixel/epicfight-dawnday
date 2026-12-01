@@ -241,7 +241,7 @@ public class QoLMiscAnimations {
         HEATED_STEP_FORWARD = builder.nextAccessor("biped/skill/heatstep_forward", ac ->
                 new HeatedStepsDodgeAnimation(0.12F, 0.9F, ac, 0.9F, 1.0F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.1F, 0.7F))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.1F, 0.4F))
         );
     }
 

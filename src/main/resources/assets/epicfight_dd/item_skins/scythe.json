@@ -1,10 +1,10 @@
 {
   "trail": {
     "color": [216, 216, 216],
-    "begin_pos": [0.0, -0.0, -2.2],
-    "end_pos": [-0.0, -0.0, -2.5],
+    "begin_pos": [0.0, -0.0, -2.9],
+    "end_pos": [-0.0, -0.0, -3.4],
     "lifetime": 7,
-    "interpolations": 4,
+    "interpolations": 5,
     "texture_path": "epicfight_dd:textures/particle/pixelated_trail.png",
     "particle_type": "epicfight:swing_trail"
   }

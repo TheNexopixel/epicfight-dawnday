@@ -2943,25 +2943,11 @@ public class DawnDayAnimations {
 
         RITUS_DAGGER_DUAL_AIRSLASH = builder.nextAccessor("biped/combat/ritus_dagger_dual_airslash", (accessor) ->
                 new BasicAttackAnimation(0.12F, accessor, biped,
-                        new AttackAnimation.Phase(0.0f, 0.10f, 0.35f, 0.49f, 1.2f, 0.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F))
-                        ,
-                        new AttackAnimation.Phase(0.5f, 0.10f, 0.53f, 0.6f, 1.2f, 0.60f, InteractionHand.OFF_HAND, biped.get().toolL, null)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.2F))
-                        ,
-                        new AttackAnimation.Phase(0.6f, 0.60f, 0.7f, 0.8f, 1.2f, 0.8f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F))
-                        ,
-                        new AttackAnimation.Phase(0.75f, 0.76f, 0.85f, 0.96f, 1.2f, 0.96f, InteractionHand.OFF_HAND, biped.get().toolL, null)
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.2F))
-                        ,
-                        new AttackAnimation.Phase(0.96f, 0.99f, 1.06f, 1.15f, 1.28f, 3.51f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(10F))
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F))
-                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        new AttackAnimation.Phase(0.0f, 0.10f, 0.25f, 0.44f, 0.5f, 2.5f, InteractionHand.MAIN_HAND, biped.get().rootJoint, DawnDayCollider.BACKHAND_INNATE)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.5F))
                 )
 
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.88F)
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.48F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
                         .addProperty(AttackAnimationProperty.MOVE_VERTICAL,false)
                         .addProperty(AnimationProperty.AttackAnimationProperty.RESET_PLAYER_COMBO_COUNTER, false)

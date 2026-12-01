@@ -35,7 +35,8 @@ public class DawnDayCollider {
             new MultiOBBCollider(1, 3.0D, 2.2D, 8.0D, 0D, 1.5D, -2.0D));
     public static final Collider RUSTY_AXE = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"rusty_axe"),
             new MultiOBBCollider(4, 0.6D, 0.6D, 1.4D, 0D, 0.0D, -1.2D));
-
+    public static final Collider EXECUTION_FINISHER = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"execution_finisher"),
+            new MultiOBBCollider(1, 4.0D, 4.2D, 12.0D, 0D, 1.5D, -4.0D));
 
     public static final Collider GRIMM = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"grimm"),new MultiOBBCollider(4, 0.5D, 0.50D, 1.0D, 0D, 0.0D, -1.0D));
     public static final Collider SCYTHE = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"scythe"),new MultiOBBCollider(4, 0.2D, 1.20D, 1.3D, 0D, 0.0D, -2.2D));

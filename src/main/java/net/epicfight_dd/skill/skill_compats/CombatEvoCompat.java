@@ -33,6 +33,8 @@ public class CombatEvoCompat implements ICompatModule {
               DawnDayExecution_TYPES.LIGHT_GREATSWORD);
       event.registerExecutionByCategory(DawnDayWeaponCategories.MORNINGSTAR, CapabilityItem.Styles.TWO_HAND,
               DawnDayExecution_TYPES.RUSTY_AXE);
+      event.registerExecutionByCategory(DawnDayWeaponCategories.GREAT_SCYTHE, CapabilityItem.Styles.TWO_HAND,
+              DawnDayExecution_TYPES.GREAT_SCYTHE);
 
       event.registerExecutionByCategory(DawnDayWeaponCategories.LIGHT_GREATSWORD, CapabilityItem.Styles.TWO_HAND,
               DawnDayExecution_TYPES.MILADY_DUAL);

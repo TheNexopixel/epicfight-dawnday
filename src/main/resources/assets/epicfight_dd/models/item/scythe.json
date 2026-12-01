@@ -13,7 +13,7 @@
 		"display": {
 			"thirdperson_righthand": {
 				"rotation": [22.5, 90, 180],
-				"translation": [6, 25.0, 4.5],
+				"translation": [6, 40.0, 4.5],
 				"scale": [0.8, 0.8, 0.8]
 			},
 			"gui": {

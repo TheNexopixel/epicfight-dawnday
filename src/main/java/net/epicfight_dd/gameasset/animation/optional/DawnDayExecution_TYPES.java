@@ -50,6 +50,11 @@ public class DawnDayExecution_TYPES {
             DawnDayExecAnims.KNIFE_EXECUTED,
             new Vec3(2.95, 0.0F, 0.0F), 0.0F, 215
     );
+    public static final Type GREAT_SCYTHE = new Type(
+            DawnDayExecAnims.SCYTHE_EXECUTE,
+            DawnDayExecAnims.SCYTHE_EXECUTED,
+            new Vec3(4.2, 0.0F, 0.0F), 0.0F, 125
+    );
     public static final Type LIGHT_GREATSWORD = new Type(
             DawnDayExecAnims.LIGHT_GREATSWORD_EXECUTE,
             DawnDayExecAnims.LIGHT_GREATSWORD_EXECUTED,
