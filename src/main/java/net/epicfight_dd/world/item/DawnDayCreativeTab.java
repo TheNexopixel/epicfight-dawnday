@@ -25,6 +25,7 @@ public class DawnDayCreativeTab {
                 output.accept(DawnDayItems.MILADY.get());
                 output.accept(DawnDayItems.BONECUTTING_SAW.get());
                 output.accept(DawnDayItems.POLEBLADE.get());
+                output.accept(DawnDayItems.ATHENA.get());
                 output.accept(DawnDayItems.VITREUS.get());
                 output.accept(DawnDayItems.CRESCENDO.get());
              //   output.accept(DawnDayItems.ECLIPSE.get());

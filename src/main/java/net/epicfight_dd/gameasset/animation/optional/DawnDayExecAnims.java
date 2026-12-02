@@ -62,6 +62,7 @@ public class DawnDayExecAnims {
 
     public static AnimationAccessor<ExecutionHitAnimation> RUSTY_AXE_EXECUTED;
     public static AnimationAccessor<ExecutionAttackAnimation> RUSTY_AXE_EXECUTE;
+    public static AnimationAccessor<ExecutionAttackAnimation> GRIMM_EXECUTE;
 
     public static AnimationAccessor<ExecutionHitAnimation> SCYTHE_EXECUTED;
     public static AnimationAccessor<ExecutionAttackAnimation> SCYTHE_EXECUTE;
@@ -71,6 +72,9 @@ public class DawnDayExecAnims {
 
     public static AnimationAccessor<ExecutionAttackAnimation> KNIFE_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> KNIFE_EXECUTED;
+
+    public static AnimationAccessor<ExecutionAttackAnimation> TWINBLADE_EXECUTE;
+    public static AnimationAccessor<ExecutionHitAnimation> TWINBLADE_EXECUTED;
 
     public static AnimationAccessor<ExecutionAttackAnimation> RITUS_DAGGER_DUAL_EXECUTE;
     public static AnimationAccessor<ExecutionHitAnimation> RITUS_DAGGER_DUAL_EXECUTED;
@@ -388,6 +392,28 @@ public class DawnDayExecAnims {
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
 
         );
+        GRIMM_EXECUTE = builder.nextAccessor("biped/execution/grimm_execute", ac ->
+                execution(ac,
+                        hit(COLLIDER, 0.0F, 0.85F, 0.9F, 1.0F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.AIR_BURST)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.28F)),
+                        hit(COLLIDER, 1.0F, 3.1F, 3.2F, 3.2F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.39F)),
+                        hit(COLLIDER, 3.2F, 5.85F, 5.9F, 5.9F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(3.479F)),
+
+                        finisher(DawnDayCollider.TORNADO, 5.9F, 7.45F, 7.5F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT.get())
+                                .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.1F)))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
+
+        );
         SCYTHE_EXECUTED = builder.nextAccessor("biped/execution/scythe_executed", ac ->
                 new ExecutionHitAnimation(0.0F, ac, Armatures.BIPED)
                         .addProperty(AnimationProperty.AttackAnimationProperty.PLAY_SPEED_MODIFIER, SPEED_NORMAL)
@@ -410,6 +436,33 @@ public class DawnDayExecAnims {
                                 .addProperty(AttackPhaseProperty.HIT_SOUND,SoundEvents.EMPTY)
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(0.1F)))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
+
+        );
+        TWINBLADE_EXECUTED = builder.nextAccessor("biped/execution/twinblade_executed", ac ->
+                new ExecutionHitAnimation(0.0F, ac, Armatures.BIPED)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.PLAY_SPEED_MODIFIER, SPEED_NORMAL)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
+        );
+        TWINBLADE_EXECUTE = builder.nextAccessor("biped/execution/twinblade_execute", ac ->
+                execution(ac,
+                        hit(COLLIDER_BIG, 0.0F, 0.4F, 0.5F, 0.5F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.38F)),
+                        hit(COLLIDER_BIG, 0.5F, 1.8F, 1.9F, 2.0F)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.EVISCERATE)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.EVISCERATE.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.7F)),
+                        hit(COLLIDER_BIG, 2.0F, 2.92F, 3.0F, 3.1F)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(2.97F)),
+                        finisher(DawnDayCollider.EXECUTION_FINISHER, 3.1F, 4.0F, 4.1F)
+                                .addProperty(AttackPhaseProperty.SWING_SOUND,SoundEvents.EMPTY)
+                                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.EVISCERATE)
+                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.EVISCERATE.get())
+                                .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0))
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.5F)))
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
 
         );

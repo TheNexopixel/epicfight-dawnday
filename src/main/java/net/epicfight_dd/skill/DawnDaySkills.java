@@ -16,10 +16,7 @@ import net.epicfight_dd.skill.passive.*;
 import net.epicfight_dd.skill.passive.unstoppable.UnstoppableSkill;
 import net.epicfight_dd.skill.stances.WingStanceSkill;
 import net.epicfight_dd.skill.weapon_innate.*;
-import net.epicfight_dd.skill.weapon_passive.BloodLossPassive;
-import net.epicfight_dd.skill.weapon_passive.BloodRitualDaggerPassive;
-import net.epicfight_dd.skill.weapon_passive.CrescendoSkill;
-import net.epicfight_dd.skill.weapon_passive.NightRitualDaggerPassive;
+import net.epicfight_dd.skill.weapon_passive.*;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
@@ -68,14 +65,14 @@ public class DawnDaySkills {
     public static Skill RESTOCKING;
 
     // WEAPON PASSIVE
-
+    public static Skill ATHENA_PASSIVE;
     public static Skill BLOOD_LOSS_PASSIVE;
     public static Skill CRESCENDO_PASSIVE;
     public static Skill NIGHT_RITUAL_PASSIVE;
     public static Skill BLOOD_RITUAL_PASSIVE;
 
     // WEAPON INNATE
-
+    public static Skill WISDOM_OF_ANCIENTS;
     public static Skill BEAST_EYE;
     public static Skill BOLD_CONFIDENCE;
     public static Skill ANNULATION;
@@ -128,7 +125,14 @@ public class DawnDaySkills {
         CRESCENDO_PASSIVE = modRegistry.build("crescendo_passive", CrescendoSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.WEAPON_PASSIVE));
+        ATHENA_PASSIVE = modRegistry.build("athena_passive", AthenaSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setCategory(SkillCategories.WEAPON_PASSIVE));
         ANNULATION = modRegistry.build("annulation", AnnullationSkill::new,
+                WeaponInnateSkill.createWeaponInnateBuilder()
+                        .setResource(Skill.Resource.COOLDOWN)
+                        .setCategory(SkillCategories.WEAPON_INNATE));
+        WISDOM_OF_ANCIENTS = modRegistry.build("wisdom_of_the_ancients", WisdomOfTheAncientsSkill::new,
                 WeaponInnateSkill.createWeaponInnateBuilder()
                         .setResource(Skill.Resource.COOLDOWN)
                         .setCategory(SkillCategories.WEAPON_INNATE));

@@ -193,6 +193,12 @@ public class DawnDayAnimations {
             this.lastEntityTick = entityTick;
         }
     }
+    // ATHENA
+    public static AnimationAccessor<StaticAnimation> ATHENA_IDLE;
+    public static AnimationAccessor<BasicAttackAnimation> ATHENA_ATTACK1;
+    public static AnimationAccessor<BasicAttackAnimation> ATHENA_ATTACK2;
+    public static AnimationAccessor<BasicAttackAnimation> ATHENA_ATTACK3;
+    public static AnimationAccessor<BasicAttackAnimation> ATHENA_ATTACK4;
 
     // BACKHANDBLADE
 
@@ -670,6 +676,55 @@ public class DawnDayAnimations {
     public static void build(AnimationManager.AnimationBuilder builder) {
         Armatures.ArmatureAccessor<HumanoidArmature> biped = Armatures.BIPED;
 
+        ATHENA_ATTACK1 = builder.nextAccessor("biped/combat/athena_attack1", (accessor) ->
+                new BasicAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.20f, 0.21f, 0.4f, 0.7f, 0.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        ,
+                        new AttackAnimation.Phase(0.5f, 0.374f, 0.55f, 0.7f, 0.7f, 13.51f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.42F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
+        );
+        ATHENA_ATTACK2 = builder.nextAccessor("biped/combat/athena_attack2", (accessor) ->
+                new BasicAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.20f, 0.26f, 0.35f, 0.7f, 0.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        ,
+                        new AttackAnimation.Phase(0.6f, 0.374f, 0.48f, 0.55f, 0.7f, 13.51f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.42F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
+        );
+        ATHENA_ATTACK3 = builder.nextAccessor("biped/combat/athena_attack3", (accessor) ->
+                new BasicAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.20f, 0.38f, 0.45f, 0.9f, 0.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        ,
+                        new AttackAnimation.Phase(0.55f, 0.2f, 0.55f, 0.65f, 0.9f, 0.75f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F)),
+
+                        new AttackAnimation.Phase(0.75f, 0.2f, 0.78f, 0.9f, 0.9f, 13.51f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.42F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
+        );
+        ATHENA_ATTACK4 = builder.nextAccessor("biped/combat/athena_attack4", (accessor) ->
+                new BasicAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.2f, 0.55f, 0.65f, 0.8f, 13.51f, InteractionHand.MAIN_HAND, biped.get().toolR, DawnDayCollider.KNIFE_BIGGER)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.4F))
+                                .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
+                )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.42F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
+        );
+
         WRAITH = builder.nextAccessor("biped/skill/wraith", (accessor) ->
                 new AttackAnimation(0.12f, 3.4F, 3.45F, 3.5F, 3.7F, DawnDayCollider.GLORIA_ULTIMATE, biped.get().rootJoint, accessor, biped)
                         .addProperty(AttackPhaseProperty.IMPACT_MODIFIER,ValueModifier.setter(12f))
@@ -835,7 +890,8 @@ public class DawnDayAnimations {
                                 )
                         )
         );
-
+        ATHENA_IDLE = builder.nextAccessor("biped/living/athena_idle", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
         MESSER_DUAL_IDLE = builder.nextAccessor("biped/living/messer_dual_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 

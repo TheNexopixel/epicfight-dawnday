@@ -1,0 +1,12 @@
+{
+  "cripple_effect_id": "epicfight_dd:bruising",
+  "duration_ticks": 600,
+  "cooldown_ticks": 2400,
+  "radius": 16.0,
+  "refresh_interval": 10,
+  "glow_ticks": 30,
+  "glowing_bonus": 0.30,
+  "crippled_bonus": 0.60,
+  "wave_ticks": 20,
+  "wave_particles_per_tick": 30
+}

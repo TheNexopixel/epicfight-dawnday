@@ -9,6 +9,7 @@ import net.epicfight_dd.skill.passive.unstoppable.UnstoppableSkill;
 import net.epicfight_dd.skill.stances.WingStanceSkill;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.weapon_innate.AnnullationSkill;
+import net.epicfight_dd.skill.weapon_innate.WisdomOfTheAncientsSkill;
 import net.epicfight_dd.skill.weapon_passive.CrescendoSkill;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.DeferredRegister;
@@ -69,4 +70,14 @@ public class DawnDaySkillDataKeys {
     public static final RegistryObject<SkillDataKey<Boolean>> RAPID_RETREAT_ACTIVE = register("rapid_retreat_active", PacketBufferCodec.BOOLEAN, false, RapidRetreatSkill.class);
     public static final RegistryObject<SkillDataKey<Integer>> RAPID_RETREAT_COOLDOWN = register("rapid_retreat_cooldown", PacketBufferCodec.INTEGER, 0, RapidRetreatSkill.class);
     public static final RegistryObject<SkillDataKey<Integer>> RAPID_RETREAT_DURATION = register("rapid_retreat_duration", PacketBufferCodec.INTEGER, 0, RapidRetreatSkill.class);
+
+    // Whisdom of Ancients
+
+    public static final RegistryObject<SkillDataKey<Integer>> WISDOM_TICKS =
+            DATA_KEYS.register("wisdom_ticks", () ->
+                    SkillDataKey.createSkillDataKey(PacketBufferCodec.INTEGER, 0, WisdomOfTheAncientsSkill.class));
+
+    public static final RegistryObject<SkillDataKey<Integer>> WISDOM_COOLDOWN =
+            DATA_KEYS.register("wisdom_cooldown", () ->
+                    SkillDataKey.createSkillDataKey(PacketBufferCodec.INTEGER, 0, WisdomOfTheAncientsSkill.class));
 }

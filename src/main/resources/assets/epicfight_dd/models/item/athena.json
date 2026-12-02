@@ -1,0 +1,50 @@
+{
+	"loader": "forge:separate_transforms",
+	"gui_light": "front",
+	"base": {
+		"loader": "forge:obj",
+		"flip_v": true,
+		"model": "epicfight_dd:models/obj/athena.obj",
+		"textures": {
+			"texture": "epicfight_dd:item/athena"
+		},
+
+		"display": {
+			"thirdperson_righthand": {
+				"rotation": [0, 90, 0],
+				"translation": [4.5, -0.0, -4.0],
+				"scale": [0.6, 0.6, 0.6]
+			},
+			"thirdperson_lefthand": {
+				"rotation": [0, 0, 0],
+				"translation": [-9.5, 8.0, 10.0],
+				"scale": [0.6, 0.6, 0.6]
+			},
+			"firstperson_righthand": {
+				"rotation": [-20, 0, 0],
+				"translation": [2.5, 1.25, -0.75]
+			},
+			"firstperson_lefthand": {
+				"rotation": [-20, 0, 0],
+				"translation": [2.5, 0.75, -0.5]
+			}
+		}
+	},
+
+	"perspectives": {
+		"gui": {
+			"parent": "item/generated",
+			"textures": {
+				"layer0": "epicfight_dd:item/athena_gui"
+			},
+			"gui_light": "front"
+		},
+		"ground": {
+			"parent": "item/generated",
+			"textures": {
+				"layer0": "epicfight_dd:item/athena_gui"
+			},
+			"gui_light": "front"
+		}
+	}
+}

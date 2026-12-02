@@ -76,7 +76,7 @@ public class DawnDayLootModifiers {
                         )
                         .add(LootItem.lootTableItem(DawnDayItems.IRON_FLORETT.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.GOLDEN_FLORETT.get()))
-                        .add(LootItem.lootTableItem(DawnDayItems.GRIMM.get()))
+                        .add(LootItem.lootTableItem(DawnDayItems.ATHENA.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.HORUS_FANG.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.PERIDOT.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.RUBY.get()))
