@@ -1,6 +1,5 @@
 package net.epicfight_dd.skill.dodge;
 
-import java.util.UUID;
 import net.epicfight_dd.gameasset.SkillSoundEffects;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
@@ -26,9 +25,11 @@ import yesman.epicfight.skill.dodge.DodgeSkill;
 import yesman.epicfight.skill.modules.ChargeableSkill;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
+import yesman.epicfight.world.effect.EpicFightMobEffects;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener.EventType;
 import yesman.epicfight.world.entity.eventlistener.SkillCastEvent;
-import yesman.epicfight.world.effect.EpicFightMobEffects;
+
+import java.util.UUID;
 
 public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkill {
     private static final UUID INPUT = UUID.fromString("fa0f0692-9c54-41f5-b987-24e89f8c72c7");

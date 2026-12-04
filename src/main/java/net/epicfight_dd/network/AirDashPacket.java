@@ -1,6 +1,6 @@
 
 package net.epicfight_dd.network;
-import java.util.function.Supplier;
+
 import net.epicfight_dd.skill.DawnDaySkills;
 import net.epicfight_dd.skill.mover.AirDashSkill;
 import net.minecraft.network.FriendlyByteBuf;
@@ -9,6 +9,8 @@ import net.minecraftforge.network.NetworkEvent;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
+
+import java.util.function.Supplier;
 
 public class AirDashPacket {
 

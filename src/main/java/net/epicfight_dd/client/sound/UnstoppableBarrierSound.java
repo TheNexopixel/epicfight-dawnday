@@ -1,6 +1,5 @@
 package net.epicfight_dd.client.sound;
 
-import java.util.concurrent.ThreadLocalRandom;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.network.UnstoppableVisualPacket;
 import net.minecraft.client.Minecraft;
@@ -8,11 +7,13 @@ import net.minecraft.client.resources.sounds.EntityBoundSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public final class UnstoppableBarrierSound extends EntityBoundSoundInstance {
     private final Player player;
 
     private UnstoppableBarrierSound(Player player) {
-        super(SoundEvents.RESPAWN_ANCHOR_AMBIENT, player.getSoundSource(), .3F,
+        super(SoundEvents.RESPAWN_ANCHOR_AMBIENT, player.getSoundSource(), 0.8F,
                 (float) ThreadLocalRandom.current().nextDouble(.96, 1.04), player,
                 ThreadLocalRandom.current().nextLong());
         this.player = player;

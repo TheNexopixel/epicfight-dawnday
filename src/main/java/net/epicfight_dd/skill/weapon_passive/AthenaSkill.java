@@ -1,7 +1,5 @@
 package net.epicfight_dd.skill.weapon_passive;
 
-import java.util.UUID;
-
 import net.epicfight_dd.EpicFightDawnDay;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +18,8 @@ import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID)
 public final class AthenaSkill extends PassiveSkill {

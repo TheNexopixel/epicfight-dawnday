@@ -1136,7 +1136,7 @@ public class DawnDayWeaponCapabilityPreset {
                     .category(CapabilityItem.WeaponCategories.DAGGER)
                     .passiveSkill(DawnDaySkills.ATHENA_PASSIVE)
                     .styleProvider((pp) -> CapabilityItem.Styles.ONE_HAND)
-                    .collider(DawnDayCollider.KNIFE)
+                    .collider(DawnDayCollider.ATHENA)
                     .swingSound(EpicFightSounds.WHOOSH.get())
                     .hitParticle(EpicFightParticles.HIT_BLADE.get())
                     .hitSound(EpicFightSounds.BLADE_HIT.get())
@@ -1147,13 +1147,16 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.ATHENA_ATTACK2,
                             DawnDayAnimations.ATHENA_ATTACK3,
                             DawnDayAnimations.ATHENA_ATTACK4,
-                            DawnDayAnimations.CRESCENDO_DASH,
-                            DawnDayAnimations.CRESCENDO_AIRSLASH
+                            DawnDayAnimations.ATHENA_DASH,
+                            DawnDayAnimations.ATHENA_AIRSLASH
                     )
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, DawnDayAnimations.ATHENA_IDLE)
-                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, DawnDayAnimations.BACKHAND_BLADE_WALK)
-                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.RUN, DawnDayAnimations.BACKHAND_BLADE_RUN)
-                    // .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.BLOCK, Animations.SWORD_GUARD)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, DawnDayAnimations.ATHENA_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.SNEAK, DawnDayAnimations.ATHENA_SNEAK)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.RUN, DawnDayAnimations.ATHENA_RUN)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.JUMP, DawnDayAnimations.ATHENA_JUMP)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.KNEEL, DawnDayAnimations.ATHENA_KNEEL)
+                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.BLOCK, DawnDayAnimations.HORUS_GUARD)
             ;
 
 

@@ -1,9 +1,5 @@
 package net.epicfight_dd.client.particle;
 
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.network.UnstoppableVisualPacket;
 import net.minecraft.client.Minecraft;
@@ -20,6 +16,11 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
+
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID, value = Dist.CLIENT)
 public final class UnstoppableParticles {

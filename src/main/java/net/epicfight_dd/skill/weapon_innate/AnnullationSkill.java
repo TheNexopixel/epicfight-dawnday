@@ -1,9 +1,5 @@
 package net.epicfight_dd.skill.weapon_innate;
 
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
@@ -34,6 +30,10 @@ import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 // CODE WRITTEN BY AI (gez. Nexo)
 

@@ -1,6 +1,5 @@
 package net.epicfight_dd.client.particle;
 
-import java.util.ArrayDeque;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.network.HeatedStepsBurstPacket;
 import net.epicfight_dd.skill.dodge.HeatedStepsRules;
@@ -15,6 +14,8 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayDeque;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID, value = Dist.CLIENT)
 public final class HeatedStepsParticles {

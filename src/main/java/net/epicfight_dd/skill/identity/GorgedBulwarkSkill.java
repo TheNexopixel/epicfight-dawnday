@@ -1,10 +1,5 @@
 package net.epicfight_dd.skill.identity;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.attribute.DawnDayAttributes;
@@ -41,6 +36,11 @@ import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 // Code generated with AI (gez. Nexo)
 

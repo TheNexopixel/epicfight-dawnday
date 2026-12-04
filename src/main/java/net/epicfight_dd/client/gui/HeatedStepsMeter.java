@@ -5,7 +5,6 @@ import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.epicfight_dd.skill.dodge.HeatedStepsRules;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
-import net.epicfight_dd.skill.passive.unstoppable.UnstoppableEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;

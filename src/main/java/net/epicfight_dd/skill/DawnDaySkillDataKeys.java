@@ -1,13 +1,13 @@
 package net.epicfight_dd.skill;
 
 import net.epicfight_dd.EpicFightDawnDay;
+import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.passive.CortisolSkill;
 import net.epicfight_dd.skill.passive.RapidRetreatSkill;
 import net.epicfight_dd.skill.passive.RestockingSkill;
 import net.epicfight_dd.skill.passive.Riposte;
 import net.epicfight_dd.skill.passive.unstoppable.UnstoppableSkill;
 import net.epicfight_dd.skill.stances.WingStanceSkill;
-import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.weapon_innate.AnnullationSkill;
 import net.epicfight_dd.skill.weapon_innate.WisdomOfTheAncientsSkill;
 import net.epicfight_dd.skill.weapon_passive.CrescendoSkill;

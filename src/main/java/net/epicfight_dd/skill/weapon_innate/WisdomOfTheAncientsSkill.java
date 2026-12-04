@@ -1,10 +1,5 @@
 package net.epicfight_dd.skill.weapon_innate;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
@@ -38,6 +33,11 @@ import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID)
 public class WisdomOfTheAncientsSkill extends WeaponInnateSkill {
@@ -228,6 +228,10 @@ public class WisdomOfTheAncientsSkill extends WeaponInnateSkill {
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 1.5F, 1.2F);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.VEX_AMBIENT, SoundSource.PLAYERS, 2.5F, 0.4F);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 2.5F, 0.7F);
 
         super.executeOnServer(container, args);
     }

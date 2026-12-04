@@ -1,17 +1,12 @@
 package net.epicfight_dd.skill.weapon_passive;
 
-import java.util.UUID;
-
 import net.epicfight_dd.effect.DawnDayEffects;
-
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionHand;
-
 import org.joml.Vector3f;
-
 import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
@@ -19,6 +14,8 @@ import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.UUID;
 
 public class BloodRitualDaggerPassive extends PassiveSkill {
     private static final UUID DAMAGE_EVENT_UUID =

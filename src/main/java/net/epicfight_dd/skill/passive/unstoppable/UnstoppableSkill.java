@@ -1,6 +1,5 @@
 package net.epicfight_dd.skill.passive.unstoppable;
 
-import java.util.UUID;
 import net.epicfight_dd.attribute.DawnDayAttributes;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.gameasset.SkillSoundEffects;
@@ -23,6 +22,8 @@ import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.SkillDataKey;
 import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.effect.EpicFightMobEffects;
+
+import java.util.UUID;
 
 public final class UnstoppableSkill extends PassiveSkill {
     private static final UUID HEALING_MODIFIER = UUID.fromString("c81c493c-5864-4279-b8fa-6486b904b2da");

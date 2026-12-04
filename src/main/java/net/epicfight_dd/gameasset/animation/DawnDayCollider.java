@@ -1,8 +1,8 @@
 package net.epicfight_dd.gameasset.animation;
 
-import net.epicfight_dd.EpicFightDawnDay;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
+import net.epicfight_dd.EpicFightDawnDay;
 import net.minecraft.resources.ResourceLocation;
 import yesman.epicfight.api.collider.Collider;
 import yesman.epicfight.api.collider.MultiOBBCollider;
@@ -23,6 +23,8 @@ public class DawnDayCollider {
     public static final Collider HORUS_FANG = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"horus_fang"),
             new MultiOBBCollider(4, 0.3D, 0.50D, 1.4D,
                                             0.0D, -0.3D, -0.9D));
+    public static final Collider ATHENA = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"athena")
+            ,new MultiOBBCollider(4, 0.2D, 0.3D, 0.8D, 0D, 0.1D, -0.7D));
 
     public static final Collider HORUS_FANG_HUGE = registerCollider(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"horus_fang_huge"),
             new MultiOBBCollider(3, 0.5D, 0.90D, 2.0D,

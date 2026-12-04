@@ -1,8 +1,5 @@
 package net.epicfight_dd.gameasset.animation.optional;
 
-import java.sql.Time;
-import java.util.Set;
-
 import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.gameasset.DawnDaySounds;
@@ -25,19 +22,18 @@ import yesman.epicfight.api.animation.Joint;
 import yesman.epicfight.api.animation.property.AnimationEvent;
 import yesman.epicfight.api.animation.property.AnimationProperty;
 import yesman.epicfight.api.animation.property.AnimationProperty.AttackPhaseProperty;
-import yesman.epicfight.api.animation.types.GuardAnimation;
 import yesman.epicfight.api.collider.Collider;
 import yesman.epicfight.api.collider.MultiCollider;
 import yesman.epicfight.api.collider.MultiOBBCollider;
 import yesman.epicfight.api.collider.OBBCollider;
 import yesman.epicfight.api.utils.TimePairList;
 import yesman.epicfight.api.utils.math.ValueModifier;
-import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.particle.EpicFightParticles;
-import yesman.epicfight.world.damagesource.EpicFightDamageTypeTags;
 import yesman.epicfight.world.damagesource.ExtraDamageInstance;
+
+import java.util.Set;
 
 import static net.epicfight_dd.api.animation.AnimUtils.playSoundOnFrame;
 

@@ -1,7 +1,5 @@
 package net.epicfight_dd.skill.weapon_innate;
 
-import java.util.UUID;
-
 import net.epicfight_dd.gameasset.animation.DawnDayAnimations;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -11,6 +9,8 @@ import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.UUID;
 
 public class Quickstep extends WeaponInnateSkill {
     private static final UUID CONSUME_EVENT_UUID = UUID.fromString("d4a7e913-6b20-4c58-9f1e-3a85c2b70e64");

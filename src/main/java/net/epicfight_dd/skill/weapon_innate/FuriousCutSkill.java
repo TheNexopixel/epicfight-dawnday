@@ -1,7 +1,7 @@
 package net.epicfight_dd.skill.weapon_innate;
 
-import net.epicfight_dd.skill.DawnDaySkills;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
+import net.epicfight_dd.skill.DawnDaySkills;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;

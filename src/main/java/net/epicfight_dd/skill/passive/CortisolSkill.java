@@ -1,8 +1,5 @@
 package net.epicfight_dd.skill.passive;
 
-import java.util.List;
-import java.util.UUID;
-
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.minecraft.client.gui.GuiGraphics;
@@ -21,6 +18,9 @@ import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.capabilities.entitypatch.EntityDecorations;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+
+import java.util.List;
+import java.util.UUID;
 
 // CODE MADE BY AI (gez. Nexo)
 

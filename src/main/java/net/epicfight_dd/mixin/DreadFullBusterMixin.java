@@ -22,6 +22,9 @@ public class DreadFullBusterMixin{
         if (capabilityItem.getWeaponCollider() == DawnDayCollider.POLEBLADE) {
             cir.setReturnValue(WoMCompatAnimations.POLEBLADE_BUSTER_WINDUP);
         }
+        if (capabilityItem.getWeaponCollider() == DawnDayCollider.ATHENA) {
+            cir.setReturnValue(WoMCompatAnimations.ATHENA_DFB_WINDUP);
+        }
         if (capabilityItem.getWeaponCollider() == DawnDayCollider.IRON_FIST) {
             cir.setReturnValue(WoMCompatAnimations.HOOKCLAWS_DFB_WINDUP);
         }
@@ -59,6 +62,9 @@ public class DreadFullBusterMixin{
     private void BusterRelease(CapabilityItem capabilityItem, PlayerPatch<?> playerPatch, CallbackInfoReturnable<AnimationManager.AnimationAccessor<? extends StaticAnimation>> cir){
         if(capabilityItem.getWeaponCollider() == DawnDayCollider.POLEBLADE){
             cir.setReturnValue(WoMCompatAnimations.POLEBLADE_BUSTER_RELEASE);
+        }
+        if (capabilityItem.getWeaponCollider() == DawnDayCollider.ATHENA) {
+            cir.setReturnValue(WoMCompatAnimations.ATHENA_DFB_RELEASE);
         }
         if (capabilityItem.getWeaponCollider() == DawnDayCollider.GLORIA) {
             cir.setReturnValue(WoMCompatAnimations.GLORIA_DFB_RELEASE);

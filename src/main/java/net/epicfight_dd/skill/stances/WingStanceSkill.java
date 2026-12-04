@@ -7,11 +7,9 @@ import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import yesman.epicfight.client.ClientEngine;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
 import yesman.epicfight.skill.*;
-
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
 
 import java.util.UUID;
-
 
 
 public class WingStanceSkill extends Skill {

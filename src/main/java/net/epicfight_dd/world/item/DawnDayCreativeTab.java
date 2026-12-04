@@ -36,7 +36,6 @@ public class DawnDayCreativeTab {
                 output.accept(DawnDayItems.BLOOD_RITUS_DAGGER.get());
                 output.accept(DawnDayItems.NIGHT_RITUS_DAGGER.get());
                 output.accept(DawnDayItems.SABER.get());
-                output.accept(DawnDayItems.BACKHAND_BLADE.get());
                 output.accept(DawnDayItems.HORUS_FANG.get());
                 output.accept(DawnDayItems.WAR_SICKLE.get());
                 output.accept(DawnDayItems.SPIKED_BAT.get());
