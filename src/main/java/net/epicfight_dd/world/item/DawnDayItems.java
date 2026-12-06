@@ -81,6 +81,12 @@ public class DawnDayItems {
             tip("crescendo_passive", WHITE),
             tip("crescendo", GRAY));
 
+    public static final RegistryObject<Item> ATHENA = registerTooltip("athena", Tiers.NETHERITE, -2, -1.9F,
+            () -> new Item.Properties().rarity(Rarity.EPIC),
+            tip("weapon_passive", WHITE, BOLD),
+            tip("athena_passive", WHITE),
+            tip("athena", GRAY));
+
     public static final RegistryObject<Item> HORUS_FANG = registerTooltip("horus_fang", Tiers.IRON, 3, -2.2F,
             () -> gear(Rarity.COMMON, 1205),
             tip("horus_fang", GRAY));

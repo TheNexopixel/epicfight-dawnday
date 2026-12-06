@@ -1,7 +1,7 @@
 package net.epicfight_dd.client.input;
 
-import net.epicfight_dd.EpicFightDawnDay;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.epicfight_dd.EpicFightDawnDay;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;

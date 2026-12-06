@@ -1,9 +1,5 @@
 package net.epicfight_dd.skill.identity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
 import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -29,6 +25,10 @@ import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.effect.EpicFightMobEffects;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener.EventType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 // THIS CODE WAS MADE MOSTLY BY AI
 // gez. Nexo

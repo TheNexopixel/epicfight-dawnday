@@ -76,6 +76,16 @@ public class DawnDayExecution_TYPES {
             DawnDayExecAnims.RUSTY_AXE_EXECUTED,
             new Vec3(3.3, 0.0F, 0.0F), 0.0F, 172
     );
+    public static final Type GRIMM = new Type(
+            DawnDayExecAnims.GRIMM_EXECUTE,
+            DawnDayExecAnims.RUSTY_AXE_EXECUTED,
+            new Vec3(3.3, 0.0F, 0.0F), 0.0F, 172
+    );
+    public static final Type TWINBLADE = new Type(
+            DawnDayExecAnims.TWINBLADE_EXECUTE,
+            DawnDayExecAnims.TWINBLADE_EXECUTED,
+            new Vec3(2.7, 0.0F, 0.0F), 0.0F, 90
+    );
     public static final Type LIGHTGREATSWORD_SWORD = new Type(
             DawnDayExecAnims.LG_SW_EXECUTE,
             DawnDayExecAnims.LG_SW_EXECUTED,

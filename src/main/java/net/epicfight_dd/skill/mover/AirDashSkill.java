@@ -1,23 +1,16 @@
 package net.epicfight_dd.skill.mover;
 
-import java.util.Map;
-import java.util.UUID;
-import java.util.WeakHashMap;
-
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.network.AirDashPacket;
 import net.epicfight_dd.network.DDNetworkHandler;
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
-
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
 import yesman.epicfight.api.client.input.InputManager;
 import yesman.epicfight.api.client.input.action.MinecraftInputAction;
 import yesman.epicfight.skill.Skill;
@@ -26,6 +19,10 @@ import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
 import yesman.epicfight.world.entity.eventlistener.PlayerEventListener.EventType;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
 
 // THIS CODE WAS MADE MOSTLY BY AI
 // gez. Nexo

@@ -3,7 +3,6 @@ package net.epicfight_dd.world.entity.decoration;
 import net.epicfight_dd.EpicFightDawnDay;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.decoration.PaintingVariant;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 

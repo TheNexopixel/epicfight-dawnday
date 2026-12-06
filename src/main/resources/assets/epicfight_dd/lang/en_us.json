@@ -154,6 +154,14 @@
   "skill.epicfight_dd.heated_steps.tooltip": "Chargable dodge, that errupts fire when used.",
   "skill.epicfight_dd.cortisol": "Cortisol",
   "skill.epicfight_dd.cortisol.tooltip": "Every hit you take raises your stress level by %1$s%%, reduced by %2$s%% for each armor piece you wear, to a maximum of %3$s%%.\n\nIncreased Stress Level will increase your attack power, but it will make you more vulnerable.\nAfter %4$s seconds without taking damage, your stress level decreases.",
+  "skill.epicfight_dd.wisdom_of_the_ancients":"Wisdom of Ancients",
+  "skill.epicfight_dd.wisdom_of_the_ancients.tooltip": "For 30 seconds, all entities nearby are illuminated. Illuminated enemies take more damage. While active, you take 50% less damage.",
+  "item.epicfight_dd.athena": "Athena",
+  "skill.epicfight_dd.athena": "Athena Passive",
+  "skill.epicfight_dd.athena.tooltip": "Hits have a 15% chance to cripple enemies to a maximum of 3, +10% per level of Sweeping Edge. Crippled enemies take 10% more damage per level.",
+  "tooltip.epicfight_dd.athena_passive": "Hits have a 15% chance to cripple enemies to a maximum of 3, +10% per level of Sweeping Edge. Crippled enemies take 10% more damage per level.",
+
+
   "item.epicfight_dd.stone_knife": "Stone Knife",
   "item.epicfight_dd.diamond_knife": "Diamond Knife",
   "item.epicfight_dd.netherite_knife": "Netherite Knife",
@@ -416,5 +424,6 @@
   "tooltip.epicfight_dd.blood_knife":"These knives were used in the past by the Blood Cult. Because of their light weight and the properties of the blade, these knives were very popular. This popularity reached such a point that the gemstones from which the blade is made no longer exist today.",
   "tooltip.epicfight_dd.sanguineus":"A unique variation of the double-edged sword, made from a giant ruby that glows so purplely that some might think it were drenched in blood.",
   "tooltip.epicfight_dd.twinblade":"A very elegant and lightweight weapon, though it also requires precision and agility.",
-  "tooltip.epicfight_dd.rusty_axe": "An old axe that hasn't been in good condition for a long time. But it's heavy and can surely split a few more heads."
+  "tooltip.epicfight_dd.rusty_axe": "An old axe that hasn't been in good condition for a long time. But it's heavy and can surely split a few more heads.",
+  "tooltip.epicfight_dd.athena":"A light dagger, made of pure gold, and yet it is as light as a feather.\n\nAthena Ignores Armor"
 }

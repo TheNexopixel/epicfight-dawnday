@@ -1,11 +1,12 @@
 package net.epicfight_dd.gameasset;
 
-import java.util.concurrent.ThreadLocalRandom;
 import net.epicfight_dd.network.UnstoppableVisualPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class SkillSoundEffects {
     private record Layer(SoundEvent sound, float volume, float pitch) { }

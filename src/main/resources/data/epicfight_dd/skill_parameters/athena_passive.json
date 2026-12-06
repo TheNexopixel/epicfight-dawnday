@@ -1,0 +1,10 @@
+{
+  "effect_id": "epicfight_dd:bruising",
+  "base_chance": 0.15,
+  "chance_per_sweeping": 0.10,
+  "max_sweeping_levels": 4,
+  "max_amplifier": 2,
+  "duration_ticks": 200,
+  "max_duration_ticks": 0,
+  "damage_bonus_per_level": 0.10
+}

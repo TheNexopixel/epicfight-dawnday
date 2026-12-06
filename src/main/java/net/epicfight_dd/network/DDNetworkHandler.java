@@ -1,11 +1,10 @@
 package net.epicfight_dd.network;
 
 import net.epicfight_dd.EpicFightDawnDay;
-import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.NetworkDirection;
-
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 
 
 public class DDNetworkHandler {

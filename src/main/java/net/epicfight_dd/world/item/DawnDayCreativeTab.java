@@ -25,6 +25,7 @@ public class DawnDayCreativeTab {
                 output.accept(DawnDayItems.MILADY.get());
                 output.accept(DawnDayItems.BONECUTTING_SAW.get());
                 output.accept(DawnDayItems.POLEBLADE.get());
+                output.accept(DawnDayItems.ATHENA.get());
                 output.accept(DawnDayItems.VITREUS.get());
                 output.accept(DawnDayItems.CRESCENDO.get());
              //   output.accept(DawnDayItems.ECLIPSE.get());
@@ -35,7 +36,6 @@ public class DawnDayCreativeTab {
                 output.accept(DawnDayItems.BLOOD_RITUS_DAGGER.get());
                 output.accept(DawnDayItems.NIGHT_RITUS_DAGGER.get());
                 output.accept(DawnDayItems.SABER.get());
-                output.accept(DawnDayItems.BACKHAND_BLADE.get());
                 output.accept(DawnDayItems.HORUS_FANG.get());
                 output.accept(DawnDayItems.WAR_SICKLE.get());
                 output.accept(DawnDayItems.SPIKED_BAT.get());

@@ -1,8 +1,8 @@
 package net.epicfight_dd.events;
 
 import net.epicfight_dd.EpicFightDawnDay;
-import net.epicfight_dd.client.particle.HungerIndicatorParticle;
 import net.epicfight_dd.client.particle.DawnDayParticles;
+import net.epicfight_dd.client.particle.HungerIndicatorParticle;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
