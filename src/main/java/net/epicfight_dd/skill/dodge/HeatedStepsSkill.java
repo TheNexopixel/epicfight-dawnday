@@ -20,6 +20,7 @@ import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.EpicFightSkills;
 import yesman.epicfight.network.client.CPSkillRequest;
 import yesman.epicfight.network.server.SPSkillExecutionFeedback;
+import yesman.epicfight.skill.Skill;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.skill.dodge.DodgeSkill;
@@ -301,6 +302,10 @@ public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkil
         var container = player.getSkill(SkillSlots.DODGE);
         if (container == null || !(container.getSkill() instanceof HeatedStepsSkill)) return 1;
         return HeatedStepsRules.distance(container.getDataManager().getDataValue(DawnDaySkillDataKeys.HEATED_STEPS_TIER.get()));
+    }
+    @Override
+    public Skill getPriorSkill() {
+        return EpicFightSkills.STEP;
     }
 
     @Override public int getMinChargingTicks() { return -1; }

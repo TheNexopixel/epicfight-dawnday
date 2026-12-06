@@ -43,8 +43,7 @@ public final class JointTrack {
     public static Vec3 getJoint(LivingEntity ent, Joint joint, float partialTick) {
         return getJointWithTranslation(ent, ZERO, joint, partialTick);
     }
-
-    @Deprecated
+    // Do not use this anymore
     public static Vec3 getJointWithTranslation(LocalPlayer renderer, LivingEntity ent, Vec3f translation, Joint joint) {
         return getJointWithTranslation(ent, translation, joint, 1.0F);
     }
