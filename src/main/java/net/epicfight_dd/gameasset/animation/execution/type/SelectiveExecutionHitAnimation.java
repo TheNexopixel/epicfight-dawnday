@@ -1,4 +1,4 @@
-package net.epicfight_dd.gameasset.animation.optional.type;
+package net.epicfight_dd.gameasset.animation.execution.type;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

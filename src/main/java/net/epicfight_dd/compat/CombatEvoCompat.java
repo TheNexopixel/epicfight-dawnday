@@ -1,7 +1,7 @@
 package net.epicfight_dd.compat;
 
 import net.epicfight_dd.config.DawnDayConfigs;
-import net.epicfight_dd.gameasset.animation.optional.DawnDayExecution_TYPES;
+import net.epicfight_dd.gameasset.animation.execution.DawnDayExecution_TYPES;
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
 import net.epicfight_dd.world.item.DawnDayItems;
 import net.minecraft.world.InteractionHand;

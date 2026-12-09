@@ -1,6 +1,6 @@
 package net.epicfight_dd.gameasset.animation;
 
-import net.epicfight_dd.gameasset.animation.optional.DawnDayExecAnims;
+import net.epicfight_dd.gameasset.animation.execution.DawnDayExecAnims;
 import net.minecraftforge.fml.ModList;
 import net.shelmarow.combat_evolution.CombatEvolution;
 import reascer.wom.main.WeaponsOfMinecraft;

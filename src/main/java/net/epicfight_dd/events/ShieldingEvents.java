@@ -119,7 +119,7 @@ public final class ShieldingEvents {
         double cy = player.getY() + player.getBbHeight() * 0.5D;
         double cz = player.getZ();
 
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 70, 0.4D, 0.6D, 0.4D, 1.7D);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 70, 0.9D, 0.9D, 0.4D, 2.7D);
         level.playSound(null, cx, cy, cz, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
         level.playSound(null, cx, cy, cz, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.57F);
     }

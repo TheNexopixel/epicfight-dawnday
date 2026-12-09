@@ -1,11 +1,11 @@
-package net.epicfight_dd.gameasset.animation.optional;
+package net.epicfight_dd.gameasset.animation.execution;
 
 import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.DawnDayCollider;
-import net.epicfight_dd.gameasset.animation.optional.type.SelectiveExecutionAttackProxy;
-import net.epicfight_dd.gameasset.animation.optional.type.SelectiveExecutionHitAnimation;
+import net.epicfight_dd.gameasset.animation.execution.type.SelectiveExecutionAttackProxy;
+import net.epicfight_dd.gameasset.animation.execution.type.SelectiveExecutionHitAnimation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

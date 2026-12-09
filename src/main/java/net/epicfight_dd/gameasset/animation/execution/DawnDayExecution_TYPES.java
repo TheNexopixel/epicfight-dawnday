@@ -1,4 +1,4 @@
-package net.epicfight_dd.gameasset.animation.optional;
+package net.epicfight_dd.gameasset.animation.execution;
 
 
 
@@ -6,17 +6,10 @@ import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.shelmarow.combat_evolution.CombatEvolution;
 import net.shelmarow.combat_evolution.execution.ExecutionTypeManager;
 import  net.shelmarow.combat_evolution.execution.ExecutionTypeManager.Type;
-import net.shelmarow.combat_evolution.gameassets.ExecutionSkillAnimations;
-import net.shelmarow.combat_evolution.gameassets.animation.ExecutionAttackAnimation;
-import net.shelmarow.combat_evolution.gameassets.animation.ExecutionHitAnimation;
-import yesman.epicfight.api.animation.AnimationManager;
-import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.Armatures;
 
-import java.util.HashMap;
 import java.util.Map;
 @SuppressWarnings({"removal", "deprecation"})
 public class DawnDayExecution_TYPES {
@@ -128,6 +121,13 @@ public class DawnDayExecution_TYPES {
             DawnDayExecAnims.POLEBLADE_EXECUTE,
             DawnDayExecAnims.POLEBLADE_EXECUTED,
             new Vec3(2.55, 0.0F, 0.0F), 0.0F, 130,
+            Map.of(Armatures.BIPED.registryName(), QoLMiscAnimations.DEATH_MOB_GENERIC11)
+    );
+    public static final Type TEST_ASSASINATION = ExecutionTypeManager.creatAssassinationType(
+            ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"test_assasination"),
+            DawnDayExecAnims.POLEBLADE_EXECUTE,
+            DawnDayExecAnims.POLEBLADE_EXECUTED,
+            new Vec3(2.55, 0.0F, 0.0F), 0.0F, 70,
             Map.of(Armatures.BIPED.registryName(), QoLMiscAnimations.DEATH_MOB_GENERIC11)
     );
 
