@@ -60,6 +60,7 @@ import java.util.*;
 
 import static net.epicfight_dd.api.animation.JointTrack.getJointWithTranslation;
 
+@SuppressWarnings({"removal", "deprecation"})
 public class DawnDayAnimations {
 
     public static final AnimationEvent.E0 SUPREME_LIGHTNING_STRIKE = (entitypatch, animation, params) -> {
@@ -451,19 +452,19 @@ public class DawnDayAnimations {
 
     // MILDAY
 
-    public static AnimationAccessor<StaticAnimation> MILADY_IS_IDLE;
+    public static AnimationAccessor<StaticAnimation> MILADY_ONEHAND_IDLE;
     public static AnimationAccessor<StaticAnimation> MILADY_DUAL_IS_IDLE;
     public static AnimationAccessor<StaticAnimation> MILADY_TWOHANDED_IS_IDLE;
     public static AnimationAccessor<StaticAnimation> MILADY_TWOHANDED_WALK;
     public static AnimationAccessor<StaticAnimation> MILADY_SPECIAL_WALK;
     public static AnimationAccessor<StaticAnimation> MILADY_WALK;
-    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONE_HANDED_AUTO_1;
-    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONE_HANDED_AUTO_2;
-    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONE_HANDED_AUTO_3;
-    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONE_HANDED_AUTO_4;
-    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONE_HANDED_AUTO_5;
-    public static AnimationAccessor<DashAttackAnimation> milady_onehanded_dash;
-    public static AnimationAccessor<AirSlashAnimation> MILADY_AIR_SLASH;
+    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONEHAND_AUTO1;
+    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONEHAND_AUTO2;
+    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONEHAND_AUTO3;
+    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONEHAND_AUTO4;
+    public static AnimationAccessor<BasicAttackAnimation> MILADY_ONEHAND_AUTO5;
+    public static AnimationAccessor<DashAttackAnimation> MILADY_ONEHAND_DASH;
+    public static AnimationAccessor<AirSlashAnimation> MILADY_ONEHAND_AIRSLASH;
     public static AnimationAccessor<StaticAnimation> MILADY_SPECIAL_IDLE;
     public static AnimationAccessor<StaticAnimation> MILADY_ONEHANDED_RUN;
     public static AnimationAccessor<BasicAttackAnimation> MILADY_TWOHANDED_AUTO1;
@@ -474,6 +475,7 @@ public class DawnDayAnimations {
     public static AnimationAccessor<DashAttackAnimation> MILADY_DASH_NEW;
     public static AnimationAccessor<AirSlashAnimation> MILADY_TWOHANDED_AIRSLASH;
     public static AnimationAccessor<AttackAnimation> MILADY_KNUCKLE_INNATE;
+    public static AnimationAccessor<AttackAnimation> KNAUFSCHLAG;
     public static AnimationAccessor<AttackAnimation> PIERCING_FANG;
     public static AnimationAccessor<AttackAnimation> FURIOUS_CUT;
     public static AnimationAccessor<AttackAnimation> IMPAILING_THRUST;
@@ -3268,7 +3270,7 @@ public class DawnDayAnimations {
                                 .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F)),
 
-                        new AttackAnimation.Phase(1.8f, 0.3f, 1.85f, 1.96f, 2.8f, 50.0f, InteractionHand.MAIN_HAND, biped.get().rootJoint, DawnDayCollider.TORNADO)
+                        new AttackAnimation.Phase(1.8f, 0.3f, 2.05f, 2.1f, 2.8f, 50.0f, InteractionHand.MAIN_HAND, biped.get().rootJoint, DawnDayCollider.TORNADO)
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(7.1F))
                                 .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.KNOCKDOWN)
                                 .addProperty(AttackPhaseProperty.SWING_SOUND,EpicFightSounds.WHOOSH_SHARP.get())
@@ -3775,7 +3777,7 @@ public class DawnDayAnimations {
         MILADY_TWOHANDED_WALK = builder.nextAccessor("biped/living/milady_twohanded_walk", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
-        MILADY_IS_IDLE = builder.nextAccessor("biped/living/milady_onehanded_idle", ac ->
+        MILADY_ONEHAND_IDLE = builder.nextAccessor("biped/living/milady_onehand_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
         MILADY_DUAL_IS_IDLE = builder.nextAccessor("biped/living/milady_dual_idle", ac ->
@@ -4304,46 +4306,52 @@ public class DawnDayAnimations {
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
 
-        MILADY_ONE_HANDED_AUTO_1 = builder.nextAccessor("biped/combat/milady_onehanded_auto1", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.3F, 0.25F, 0.52F, 0.75F, null, biped.get().toolR, accessor, biped)
+        MILADY_ONEHAND_AUTO1 = builder.nextAccessor("biped/combat/milady_onehand_auto1", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.3F, 0.38F, 0.52F, 0.65F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.SWING_SOUND, DawnDaySounds.milady_light_sweep.get())
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
         );
 
-        MILADY_ONE_HANDED_AUTO_2 = builder.nextAccessor("biped/combat/milady_onehanded_auto2", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.3F, 0.25F, 0.5F, 0.78F, null, biped.get().toolR, accessor, biped)
+        MILADY_ONEHAND_AUTO2 = builder.nextAccessor("biped/combat/milady_onehand_auto2", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.3F, 0.55F, 0.7F, 0.8F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        MILADY_ONE_HANDED_AUTO_3 = builder.nextAccessor("biped/combat/milady_onehanded_auto3", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.1F, 0.2F, 0.48F, 0.54F, null, biped.get().toolR, accessor, biped)
+        MILADY_ONEHAND_AUTO3 = builder.nextAccessor("biped/combat/milady_onehand_auto3", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.1F, 0.28F, 0.48F, 0.54F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        MILADY_ONE_HANDED_AUTO_4 = builder.nextAccessor("biped/combat/milady_onehanded_auto4", (accessor) ->
-                new BasicAttackAnimation(0.12F, 0.1F, 0.2F, 0.41F, 0.5F, null, biped.get().toolR, accessor, biped)
+        MILADY_ONEHAND_AUTO4 = builder.nextAccessor("biped/combat/milady_onehand_auto4", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.1F, 0.42F, 0.6F, 0.68F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        //the method changes if there has to be more than one phases
-        MILADY_ONE_HANDED_AUTO_5 = builder.nextAccessor("biped/combat/milady_onehanded_auto5", (accessor) ->
+        MILADY_ONEHAND_DASH = builder.nextAccessor("biped/combat/milady_onehand_dash", (accessor) ->
+                new DashAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.05f, 0.12f, 0.35f, 0.7f, 5.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier( 1.1083F)))
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        MILADY_ONEHAND_AUTO5 = builder.nextAccessor("biped/combat/milady_onehand_auto5", (accessor) ->
                 new BasicAttackAnimation(0.12F, accessor, biped,
-                        new AttackAnimation.Phase(0.0f, 0.1f, 0.2f, 0.4f, 1.5f, 0.48f, InteractionHand.MAIN_HAND, biped.get().toolR, null),
+                        new AttackAnimation.Phase(0.0f, 0.2f, 0.3f, 0.46f, 1.4F, 0.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null),
 
-                        new AttackAnimation.Phase(0.481f, 0.5f, 0.6f, 1.0f, 1.3f, 2.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
-                                .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
-                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier((float) 1.23)))
+                        new AttackAnimation.Phase(0.7f, 0.2f, 1.05f, 1.2f, 1.4f, 5.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier( 1.183F)))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        milady_onehanded_dash = builder.nextAccessor("biped/combat/milady_onehanded_dash", (accessor) ->
-                new DashAttackAnimation(0.12F, 0.0f, 0.1f, 0.3f, 0.8F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
+        MILADY_ONEHAND_AIRSLASH = builder.nextAccessor("biped/combat/milady_onehand_airslash", (accessor) ->
+                new AirSlashAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.2f, 0.43f, 0.6f, 0.9f, 5.5f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
 
-        MILADY_AIR_SLASH = builder.nextAccessor("biped/combat/milady_onehanded_airslash", ac ->
-                new AirSlashAnimation(0.12F, 0.1f, 0.3f, 0.8f, null, biped.get().toolR, ac, biped));
+                       )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.1f,0.36f))
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
 
         SKULL_RUPTURE = builder.nextAccessor("biped/skill/skull_rupture", ac ->
@@ -4369,6 +4377,18 @@ public class DawnDayAnimations {
                         .addEvents(StaticAnimationProperty.ON_BEGIN_EVENTS, AnimationEvent.SimpleEvent.create(
                                 (e, s, p) ->
                                         e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), 25, 60)), AnimationEvent.Side.SERVER
+                        ))
+        );
+        KNAUFSCHLAG = builder.nextAccessor("biped/skill/knaufschlag", ac ->
+                new AttackAnimation(0.12f, 0.4f, 0.61f, 0.685f, 1.2f, InteractionHand.MAIN_HAND, ColliderPreset.HEAD, biped.get().elbowR, ac, biped)
+                        .addProperty(AttackPhaseProperty.HIT_SOUND, EpicFightSounds.NEUTRALIZE_BOSSES.get())
+                        .addProperty(AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_ROD.get())
+                        .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+                        .addProperty(AttackAnimationProperty.CANCELABLE_MOVE, false)
+                        .addEvents(StaticAnimationProperty.ON_BEGIN_EVENTS, AnimationEvent.SimpleEvent.create(
+                                (e, s, p) ->
+                                        e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), 30, 0, true, false, false)), AnimationEvent.Side.SERVER
                         ))
         );
         PIERCING_FANG = builder.nextAccessor("biped/skill/piercing_fang", ac ->

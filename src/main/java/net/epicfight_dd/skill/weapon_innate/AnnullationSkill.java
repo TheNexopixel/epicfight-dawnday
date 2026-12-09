@@ -242,7 +242,7 @@ public class AnnullationSkill extends WeaponInnateSkill {
         }
     }
 
-    private static void spawnShield(ServerPlayer player, int count, double outwardSpeed) {
+    public static void spawnShield(ServerPlayer player, int count, double outwardSpeed) {
         if (!(player.level() instanceof ServerLevel level)) return;
 
         RandomSource random = player.getRandom();
@@ -265,7 +265,7 @@ public class AnnullationSkill extends WeaponInnateSkill {
         }
     }
 
-    private static void react(ServerPlayer player) {
+    public static void react(ServerPlayer player) {
         long now = player.level().getGameTime();
         Long last = LAST_REACTION.get(player.getUUID());
         if (last != null && now - last < REACTION_COOLDOWN_TICKS) return;

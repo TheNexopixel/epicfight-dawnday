@@ -1,4 +1,4 @@
-package net.epicfight_dd.skill.skill_compats;
+package net.epicfight_dd.compat;
 
 import com.hm.efn.gameasset.animations.EFNSkillAnimations;
 import net.epicfight_dd.gameasset.animation.DawnDayAnimations;

@@ -22,6 +22,7 @@ import yesman.epicfight.api.animation.Joint;
 import yesman.epicfight.api.animation.property.AnimationEvent;
 import yesman.epicfight.api.animation.property.AnimationProperty;
 import yesman.epicfight.api.animation.property.AnimationProperty.AttackPhaseProperty;
+import yesman.epicfight.api.animation.types.ActionAnimation;
 import yesman.epicfight.api.collider.Collider;
 import yesman.epicfight.api.collider.MultiCollider;
 import yesman.epicfight.api.collider.MultiOBBCollider;
@@ -59,6 +60,7 @@ public class DawnDayExecAnims {
     public static AnimationAccessor<ExecutionHitAnimation> RUSTY_AXE_EXECUTED;
     public static AnimationAccessor<ExecutionAttackAnimation> RUSTY_AXE_EXECUTE;
     public static AnimationAccessor<ExecutionAttackAnimation> GRIMM_EXECUTE;
+    public static AnimationAccessor<ActionAnimation> RUSTY_AXE_EXECUTED_KILLED;
 
     public static AnimationAccessor<ExecutionHitAnimation> SCYTHE_EXECUTED;
     public static AnimationAccessor<ExecutionAttackAnimation> SCYTHE_EXECUTE;
@@ -367,6 +369,11 @@ public class DawnDayExecAnims {
                                         )
                                 , AnimationEvent.Side.SERVER)));
         RUSTY_AXE_EXECUTED = executedAt(builder, "biped/execution/rusty_axe_executed", 0.0F, SPEED_NORMAL);
+        RUSTY_AXE_EXECUTED_KILLED = builder.nextAccessor("biped/execution/rusty_axe_executed_killed", ac ->
+                new ActionAnimation(0.0F, ac, Armatures.BIPED)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.PLAY_SPEED_MODIFIER, SPEED_NORMAL)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.IS_DEATH_ANIMATION, true)
+        );
         RUSTY_AXE_EXECUTE = builder.nextAccessor("biped/execution/rusty_axe_execute", ac ->
                 execution(ac,
                         hit(COLLIDER, 0.0F, 0.85F, 0.9F, 1.0F)

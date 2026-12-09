@@ -1,4 +1,4 @@
-package net.epicfight_dd.skill.skill_compats;
+package net.epicfight_dd.compat;
 
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
 import net.epicfight_dd.world.item.DawnDayItems;

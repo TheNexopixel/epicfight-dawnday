@@ -12,6 +12,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import yesman.epicfight.world.item.WeaponItem;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
@@ -25,6 +27,9 @@ public class DawnDayItems {
     private static final ChatFormatting WHITE = ChatFormatting.WHITE;
     private static final ChatFormatting GRAY = ChatFormatting.GRAY;
     private static final ChatFormatting BOLD = ChatFormatting.BOLD;
+
+    public static final int SHIELDING_MAX_AMPLIFIER = 9;
+    private static final int SHIELDING_BASE_MINUTES = 10;
 
     private static TooltipLine tip(String key, ChatFormatting... formats) {
         return new TooltipLine("tooltip.epicfight_dd." + key, formats);
@@ -297,6 +302,25 @@ public class DawnDayItems {
     public static final RegistryObject<Potion> CURSED = registerPotion("cursed", DawnDayEffects.CURSED, 2960, 0);
     public static final RegistryObject<Potion> CURSED_LONG = registerPotion("cursed_long", DawnDayEffects.CURSED, 6666, 0);
     public static final RegistryObject<Potion> CURSED_STRONG = registerPotion("cursed_strong", DawnDayEffects.CURSED, 1929, 1);
+
+
+
+    public static final List<RegistryObject<Potion>> SHIELDING = registerShielding();
+
+    private static List<RegistryObject<Potion>> registerShielding() {
+        List<RegistryObject<Potion>> list = new ArrayList<>();
+        for (int level = 0; level <= SHIELDING_MAX_AMPLIFIER; level++) {
+            list.add(registerPotion("shielding_" + level, DawnDayEffects.SHIELDING,
+                    (SHIELDING_BASE_MINUTES - level) * 1200, level));
+        }
+        return list;
+    }
+    private static RegistryObject<Potion> registerNamedPotion(String registryName, String baseName,
+                                                              Supplier<? extends MobEffect> effect, int duration, int amplifier) {
+        return POTIONS.register(registryName,
+                () -> new Potion(baseName, new MobEffectInstance(effect.get(), duration, amplifier)));
+    }
+
 
     // ------------------------------------------------------------ misc
 

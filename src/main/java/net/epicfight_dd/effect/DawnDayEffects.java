@@ -53,6 +53,9 @@ public class DawnDayEffects {
     public static final RegistryObject<MobEffect> UNSTOPPABLE_BARRIER =
             register("unstoppable_barrier", PlayerOnlyEffect::new, MobEffectCategory.BENEFICIAL, 0xD8B85A);
 
+    public static final RegistryObject<MobEffect> SHIELDING = EFFECTS.register("shielding",
+            () -> new ShieldingEffect(MobEffectCategory.BENEFICIAL, 0x4FD1C5));
+
     public static final RegistryObject<MobEffect> ENDURANCE =
             registerEffect("endurance", MobEffectCategory.BENEFICIAL, 0xffe100,
                     mod(EpicFightAttributes.STAMINA_REGEN, "3f7c9c7e-8c4d-4c4a-a2d7-5c6b9f2a1e8d", 0.33, AttributeModifier.Operation.ADDITION));

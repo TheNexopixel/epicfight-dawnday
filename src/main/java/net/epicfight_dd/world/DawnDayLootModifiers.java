@@ -151,6 +151,7 @@ public class DawnDayLootModifiers {
                                 LootItem.lootTableItem(DawnDayItems.NAILS.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1f,5f))))
                         .add(LootItem.lootTableItem(DawnDayItems.METAL_PLATE.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1f,2f))))
                         .add(LootItem.lootTableItem(DawnDayItems.WAR_SICKLE.get()))
+                        .add(LootItem.lootTableItem(DawnDayItems.TWINBLADE.get()))
                         .name("nail")
                         .build();
 

@@ -1,19 +1,17 @@
 package net.epicfight_dd.client.input;
 
-
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.gameasset.animation.WingStanceAnims;
 import net.epicfight_dd.network.ChangeLivingModifierPacket;
 import net.epicfight_dd.network.DDNetworkHandler;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
-import net.epicfight_dd.skill.DawnDaySkills;
 import net.epicfight_dd.world.item.DawnDayItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,83 +19,77 @@ import net.minecraftforge.fml.common.Mod;
 import yesman.epicfight.api.animation.AnimationPlayer;
 import yesman.epicfight.api.animation.types.AttackAnimation;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
+import yesman.epicfight.skill.SkillContainer;
+import yesman.epicfight.skill.SkillDataManager;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-public class KeyMapHandler {
+public final class KeyMapHandler {
+    private static final int PARTICLE_COUNT = 20;
+    private static final double PARTICLE_RADIUS = 0.3D;
+
+    private KeyMapHandler() {}
 
     @SubscribeEvent
-    public static void onKeyInput(TickEvent.ClientTickEvent event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (event.phase == TickEvent.Phase.END && mc.player != null) {
-            if (DawnKeymappings.SWITCH_STANCE.consumeClick()) {
-                LocalPlayerPatch localPlayerPatch = EpicFightCapabilities.getLocalPlayerPatch(mc.player);
-                if (localPlayerPatch != null && localPlayerPatch.isEpicFightMode()
-                        && localPlayerPatch.getSkill(SkillSlots.WEAPON_PASSIVE).getDataManager().hasData(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get())) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
 
-                    AnimationPlayer animationPlayer = localPlayerPatch.getAnimator().getPlayerFor(null);
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null || !DawnKeymappings.SWITCH_STANCE.consumeClick()) return;
 
-                    ItemStack offhand = localPlayerPatch.getValidItemInHand(InteractionHand.OFF_HAND);
-                    boolean isHoldingMiladyOffhand = offhand == DawnDayItems.MILADY.get().getDefaultInstance();
+        LocalPlayerPatch patch = EpicFightCapabilities.getLocalPlayerPatch(player);
+        if (patch == null || !patch.isEpicFightMode()) return;
 
+        SkillContainer container = patch.getSkill(SkillSlots.WEAPON_PASSIVE);
+        if (container == null) return;
 
-                    if (    animationPlayer != null
-                            && !(animationPlayer.getAnimation().checkType(AttackAnimation.class))
-                            && !isHoldingMiladyOffhand) {
+        SkillDataManager data = container.getDataManager();
+        if (!data.hasData(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get())) return;
 
-                        if (localPlayerPatch.getSkill(SkillSlots.WEAPON_PASSIVE).getDataManager().getDataValue(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get()) == false) {
-                            localPlayerPatch.getSkill(DawnDaySkills.WINGSTANCE).getDataManager().setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), true);
+        if (patch.getValidItemInHand(InteractionHand.OFF_HAND).is(DawnDayItems.MILADY.get())) return;
 
-                            localPlayerPatch.getOriginal().playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 150f, 0.85f);
+        AnimationPlayer animationPlayer = patch.getAnimator().getPlayerFor(null);
+        if (animationPlayer == null || animationPlayer.getAnimation().checkType(AttackAnimation.class)) return;
 
-                            localPlayerPatch.getOriginal().playSound(SoundEvents.BEACON_ACTIVATE, 150f, 0.25f);
-
-
-                            RandomSource rand =  mc.player.getRandom();
-
-                            for (int i = 0; i < 20; i++) {
-
-                                double angle = (2 * Math.PI / 5) * i;
-                                double radius = 0.3;
-
-                                double offsetX = Math.cos(angle) * radius;
-                                double offsetZ = Math.sin(angle) * radius;
-
-
-                                double velX = offsetX * 0.05;
-                                double velY = 0.09 + rand.nextFloat() * 0.2;
-                                double velZ = offsetZ * 0.05;
-
-                                mc.player.level().addParticle(
-                                        ParticleTypes.END_ROD,
-                                        mc.player.getX() + offsetX,
-                                        mc.player.getY() + 0.1,
-                                        mc.player.getZ() + offsetZ,
-                                        velX, velY, velZ
-                                );
-                            }
-
-                            localPlayerPatch.playAnimationSynchronized(WingStanceAnims.WINGSTANCE_TRANSITION, 0.0f);
-
-                            ChangeLivingModifierPacket modifierPacket = new ChangeLivingModifierPacket(false);
-                            DDNetworkHandler.INSTANCE.sendToServer(modifierPacket);
-
-
-                        } else {
-                            localPlayerPatch.getSkill(DawnDaySkills.WINGSTANCE).getDataManager().setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), false);
-                            localPlayerPatch.getOriginal().playSound(SoundEvents.BEACON_DEACTIVATE, 70f, 1.0f);
-
-                            ChangeLivingModifierPacket modifierPacket = new ChangeLivingModifierPacket(true);
-                            DDNetworkHandler.INSTANCE.sendToServer(modifierPacket);
-
-
-                        }
-                    }
-                }
-            }
+        boolean active = Boolean.TRUE.equals(data.getDataValue(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get()));
+        if (active) {
+            deactivate(player, data);
+        } else {
+            activate(player, patch, data);
         }
     }
 
+    private static void activate(LocalPlayer player, LocalPlayerPatch patch, SkillDataManager data) {
+        patch.playAnimationSynchronized(WingStanceAnims.WINGSTANCE_TRANSITION, 0.0F);
+        data.setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), true);
 
+        player.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 150.0F, 0.85F);
+        player.playSound(SoundEvents.BEACON_ACTIVATE, 150.0F, 0.25F);
+        spawnRing(player);
+
+        DDNetworkHandler.INSTANCE.sendToServer(new ChangeLivingModifierPacket(false));
+    }
+
+    private static void deactivate(LocalPlayer player, SkillDataManager data) {
+        data.setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), false);
+        player.playSound(SoundEvents.BEACON_DEACTIVATE, 70.0F, 1.0F);
+
+        DDNetworkHandler.INSTANCE.sendToServer(new ChangeLivingModifierPacket(true));
+    }
+
+    private static void spawnRing(LocalPlayer player) {
+        RandomSource random = player.getRandom();
+        double step = (2.0D * Math.PI) / PARTICLE_COUNT;
+
+        for (int i = 0; i < PARTICLE_COUNT; i++) {
+            double angle = step * i;
+            double offsetX = Math.cos(angle) * PARTICLE_RADIUS;
+            double offsetZ = Math.sin(angle) * PARTICLE_RADIUS;
+
+            player.level().addParticle(ParticleTypes.ELECTRIC_SPARK,
+                    player.getX() + offsetX, player.getY() + 0.1D, player.getZ() + offsetZ,
+                    offsetX * 0.05D, 0.09D + random.nextFloat() * 0.2D, offsetZ * 0.05D);
+        }
+    }
 }

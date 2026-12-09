@@ -2,6 +2,7 @@ package net.epicfight_dd.events;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.world.item.DawnDayItems;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -302,6 +303,23 @@ public class ModEvents {
                             PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.FORTIFIED.get())),
                     Ingredient.of(Items.GLOWSTONE_DUST),
                     PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.FORTIFIED_STRONG.get()));
+
+            // SHIELDING
+            BrewingRecipeRegistry.addRecipe(
+                    StrictNBTIngredient.of(thickpotion),
+                    Ingredient.of(DawnDayItems.JADE.get()),
+                    PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.SHIELDING.get(0).get()));
+
+            for (Item container : new Item[]{Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION}) {
+                for (int level = 0; level < DawnDayItems.SHIELDING_MAX_AMPLIFIER; level++) {
+                    BrewingRecipeRegistry.addRecipe(
+                            StrictNBTIngredient.of(PotionUtils.setPotion(new ItemStack(container),
+                                    DawnDayItems.SHIELDING.get(level).get())),
+                            Ingredient.of(Items.GLOWSTONE_DUST),
+                            PotionUtils.setPotion(new ItemStack(container),
+                                    DawnDayItems.SHIELDING.get(level + 1).get()));
+                }
+            }
         });
     }
 }

@@ -14,7 +14,6 @@ import net.minecraftforge.fml.common.Mod;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.forgeevent.WeaponCapabilityPresetRegistryEvent;
 import yesman.epicfight.gameasset.Animations;
-import yesman.epicfight.gameasset.ColliderPreset;
 import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.skill.SkillSlots;
@@ -56,18 +55,18 @@ public class DawnDayWeaponCapabilityPreset {
             .swingSound(DawnDaySounds.Milady_light_slash.get())
             .hitSound(EpicFightSounds.BLADE_HIT.get())
             .canBePlacedOffhand(true)
-            .innateSkill(CapabilityItem.Styles.ONE_HAND, ip -> DawnDaySkills.PIERCING_STRIKE)
+            .innateSkill(CapabilityItem.Styles.ONE_HAND, ip -> DawnDaySkills.KNAUFSCHLAG)
             .innateSkill(CapabilityItem.Styles.TWO_HAND, ip -> DawnDaySkills.GENTLE_NUDGE)
             .innateSkill(CapabilityItem.Styles.OCHS, ip -> DawnDaySkills.FURIOUS_CUT)
 
             .newStyleCombo(CapabilityItem.Styles.ONE_HAND,
-                    DawnDayAnimations.MILADY_ONE_HANDED_AUTO_1,
-                    DawnDayAnimations.MILADY_ONE_HANDED_AUTO_2,
-                    DawnDayAnimations.MILADY_ONE_HANDED_AUTO_3,
-                    DawnDayAnimations.MILADY_ONE_HANDED_AUTO_4,
-                    DawnDayAnimations.MILADY_ONE_HANDED_AUTO_5,
-                    DawnDayAnimations.MILADY_DASH_NEW,
-                    DawnDayAnimations.MILADY_AIR_SLASH)
+                    DawnDayAnimations.MILADY_ONEHAND_AUTO1,
+                    DawnDayAnimations.MILADY_ONEHAND_AUTO2,
+                    DawnDayAnimations.MILADY_ONEHAND_AUTO3,
+                    DawnDayAnimations.MILADY_ONEHAND_AUTO4,
+                    DawnDayAnimations.MILADY_ONEHAND_AUTO5,
+                    DawnDayAnimations.MILADY_ONEHAND_DASH,
+                    DawnDayAnimations.MILADY_ONEHAND_AIRSLASH)
 
             .newStyleCombo(CapabilityItem.Styles.TWO_HAND,
                     DawnDayAnimations.MILADY_SPECIAL_AUTO1,
@@ -88,12 +87,11 @@ public class DawnDayWeaponCapabilityPreset {
                     WingStanceAnims.WINGSTANCE_AIRSLASH
             )
 
-            .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, DawnDayAnimations.MILADY_IS_IDLE)
+            .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, DawnDayAnimations.MILADY_ONEHAND_IDLE)
             .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.RUN, Animations.BIPED_RUN_LONGSWORD)
             .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.MILADY_SPECIAL_IDLE)
             .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
             .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
-            .livingMotionModifier(CapabilityItem.Styles.COMMON, LivingMotions.DEATH, QoLMiscAnimations.EXPRESSIVE_DEATH)
             .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_LONGSWORD)
             .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.BLOCK, Animations.LONGSWORD_GUARD)
             .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.SWORD_DUAL_GUARD)
@@ -141,7 +139,7 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.MILADY_TWOHANDED_AUTO3,
                             DawnDayAnimations.MILADY_TWOHANDED_AUTO4,
                             DawnDayAnimations.MILADY_DASH_NEW,
-                            DawnDayAnimations.MILADY_AIR_SLASH
+                            DawnDayAnimations.MILADY_ONEHAND_AIRSLASH
                     )
                     .newStyleCombo(CapabilityItem.Styles.TWO_HAND,
                             DawnDayAnimations.MILADY_DUAL_AUTO1,
@@ -544,12 +542,6 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.KNIFE_DUAL_DASH,
                             DawnDayAnimations.KNIFE_DUAL_AIRSLASH)
 
-                    .newStyleCombo(CapabilityItem.Styles.OCHS,
-                            DawnDayAnimations.MILADY_ONE_HANDED_AUTO_1,
-                            DawnDayAnimations.MILADY_ONE_HANDED_AUTO_2,
-                            DawnDayAnimations.KNIFE_DUAL_DASH,
-                            DawnDayAnimations.KNIFE_DUAL_AIRSLASH)
-
 
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, DawnDayAnimations.MESSER_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, Animations.BIPED_WALK)
@@ -614,8 +606,8 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.SAW_AUTO2,
                             DawnDayAnimations.SAW_AUTO3,
                             DawnDayAnimations.SAW_AUTO4,
-                            DawnDayAnimations.BAT_DASH,
-                            DawnDayAnimations.BAT_AIRSLASH)
+                            DawnDayAnimations.RUSTY_AXE_DASH,
+                            DawnDayAnimations.RUSTY_AXE_AIRSLASH)
 
 
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.SAW_IDLE)
@@ -1051,7 +1043,7 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.REVENANT_AUTO2,
                             DawnDayAnimations.REVENANT_AUTO3,
                             DawnDayAnimations.REVENANT_AUTO4,
-                            DawnDayAnimations.GRIMM_AUTO3,
+                            DawnDayAnimations.RUSTY_AXE_DASH,
                             DawnDayAnimations.GRIMM_AIRSLASH
                     )
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.REVENANT_IDLE)
@@ -1124,7 +1116,7 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.CRESCENDO_AUTO3,
                             DawnDayAnimations.CRESCENDO_AUTO4,
                             DawnDayAnimations.CRESCENDO_DASH,
-                            DawnDayAnimations.CRESCENDO_AIRSLASH
+                            DawnDayAnimations.MILADY_ONEHAND_AIRSLASH
                     )
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, DawnDayAnimations.CRESCENDO_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, DawnDayAnimations.VITR_WALK)

@@ -139,11 +139,11 @@ dependencies {
 dependencies {
     // Custom Mod Dependencies
     modImplementation("curse.maven:epic-fight-mod-405076:8049910")
-    modImplementation("curse.maven:combat-evolution-1377795:8164342")
+    modImplementation("curse.maven:combat-evolution-1377795:10130990")
     modImplementation("curse.maven:wom-918614:8539798")
     modCompileOnly("curse.maven:timeless-and-classics-zero-1028108:7401617")
     modCompileOnly("curse.maven:epicfight-nightfall-1307848:7670480")
-    modImplementation("curse.maven:epicfight-extra-1434276:7961244")
+  //  modImplementation("curse.maven:epicfight-extra-1434276:7961244")
     modImplementation("curse.maven:dummmmmmy-multi-225738:6860192")
     modImplementation("curse.maven:moonlight-499980:7664875")
     modImplementation("curse.maven:epic-fight-better-axe-1823216:9855733")

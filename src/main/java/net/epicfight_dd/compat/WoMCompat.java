@@ -1,4 +1,4 @@
-package net.epicfight_dd.skill.skill_compats;
+package net.epicfight_dd.compat;
 
 import java.lang.reflect.Field;
 import java.util.HashMap;

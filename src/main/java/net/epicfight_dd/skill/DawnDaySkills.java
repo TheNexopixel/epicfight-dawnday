@@ -85,6 +85,7 @@ public class DawnDaySkills {
     public static Skill FURIOUS_CUT;
     public static Skill GREATER_HARVEST;
     public static Skill SHARP_STABS;
+    public static Skill KNAUFSCHLAG;
     public static Skill TORNADO;
     public static Skill WINGSTANCE;
     public static Skill TREMEDEOUS_RETALIATION;
@@ -258,12 +259,12 @@ public class DawnDaySkills {
         CHAMPIONS_MIGHT = champmight;
 
 
-            WeaponInnateSkill gentlenudge = modRegistry.build("gentle_nudge", SimpleWeaponInnateSkill::new, SimpleWeaponInnateSkill.createSimpleWeaponInnateBuilder()
+            WeaponInnateSkill gentlenudge = modRegistry.build("gentle_nudge", SkullRuptureSkill::new, SkullRuptureSkill.createSimpleWeaponInnateBuilder()
                     .setAnimations(DawnDayAnimations.MILADY_KNUCKLE_INNATE)
                     .setCategory(SkillCategories.WEAPON_INNATE));
             gentlenudge.newProperty()
                     .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
-                    .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.adder(1.0F))
+                    .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(2.0F))
                     .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(0.01F))
                     .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.setter(100.0F))
                     .addProperty(AttackPhaseProperty.HIT_SOUND, DawnDaySounds.poise_break.get())
@@ -274,6 +275,22 @@ public class DawnDaySkills {
                     .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.UNBLOCKALBE))
                     .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.WEAPON_INNATE));
             GENTLE_NUDGE = gentlenudge;
+
+        WeaponInnateSkill knaufschlag = modRegistry.build("knaufschlag", SkullRuptureSkill::new, SkullRuptureSkill.createSimpleWeaponInnateBuilder()
+                .setAnimations(DawnDayAnimations.KNAUFSCHLAG)
+                .setCategory(SkillCategories.WEAPON_INNATE));
+        knaufschlag.newProperty()
+                .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.AIR_BURST)
+                .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(1.0F))
+                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(0.01F))
+                .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.setter(100.0F))
+                .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(8.0F))
+                .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.NEUTRALIZE)
+                .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.BYPASS_DODGE))
+                .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE))
+                .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.UNBLOCKALBE))
+                .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.WEAPON_INNATE));
+        KNAUFSCHLAG = knaufschlag;
 /*
         WeaponInnateSkill blooddance = modRegistry.build("blood_dance", SimpleWeaponInnateSkill::new, SimpleWeaponInnateSkill.createSimpleWeaponInnateBuilder()
                 .setAnimations(DawnDayAnimations.BLOOD_DANCE)
