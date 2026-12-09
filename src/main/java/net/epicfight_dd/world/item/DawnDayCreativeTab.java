@@ -95,6 +95,10 @@ public class DawnDayCreativeTab {
                 output.accept(DawnDayItems.METAL_PLATE.get());
                 output.accept(DawnDayItems.RUSTED_METAL_PLATE.get());
 
+                ItemStack book_honor_guard = new ItemStack(EpicFightItems.SKILLBOOK.get());
+                SkillBookItem.setContainingSkill(DawnDaySkills.HONOR_GUARD, book_honor_guard);
+                output.accept(book_honor_guard);
+
                 ItemStack book_heated_steps = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.HEATED_STEPS, book_heated_steps);
                 output.accept(book_heated_steps);

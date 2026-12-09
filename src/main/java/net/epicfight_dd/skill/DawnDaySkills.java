@@ -9,6 +9,7 @@ import java.util.Set;
 import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
+import net.epicfight_dd.skill.guard.HonorGuardSkill;
 import net.epicfight_dd.skill.identity.GorgedBulwarkSkill;
 import net.epicfight_dd.skill.identity.RedemptionSkill;
 import net.epicfight_dd.skill.mover.AirDashSkill;
@@ -47,6 +48,10 @@ public class DawnDaySkills {
 
     public static Skill REDEMPTION;
     public static Skill GORGED_BULWARK;
+
+    // GUARD
+
+    public static Skill HONOR_GUARD;
 
     // MOVER
 
@@ -113,7 +118,8 @@ public class DawnDaySkills {
         SkillBuildEvent.ModRegistryWorker modRegistry = build.createRegistryWorker(EpicFightDawnDay.MODID);
 
 
-
+        HONOR_GUARD = modRegistry.build("honor_guard", HonorGuardSkill::new,
+                HonorGuardSkill.createHonorGuardBuilder());
 
         DIVINE_PUNISHMENT = modRegistry.build("divine_punishment", DivinePunishmentSkill::new,
                     PassiveSkill.createPassiveBuilder()
