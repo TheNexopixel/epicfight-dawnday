@@ -3,15 +3,23 @@ package net.epicfight_dd.skill.guard;
 import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.DawnDayAnimations;
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import yesman.epicfight.api.animation.AnimationManager.AnimationAccessor;
 import yesman.epicfight.api.animation.types.StaticAnimation;
-import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.particle.HitParticleType;
 import yesman.epicfight.skill.Skill;
@@ -24,34 +32,32 @@ import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.CapabilityItem.WeaponCategories;
+import yesman.epicfight.world.capabilities.item.WeaponCapability;
 import yesman.epicfight.world.entity.eventlistener.TakeDamageEvent;
 
 public class HonorGuardSkill extends GuardSkill {
-    private float buildupPerDamage = 1.0F;
+    private static final float MIN_RESOURCE = 0.001F;
+
+    private float buildupPerDamage = 1.6F;
+    private float minStamina = 1.0F;
 
     public static GuardSkill.Builder createHonorGuardBuilder() {
         return new GuardSkill.Builder()
-                .addGuardMotion(WeaponCategories.FIST,
-                        (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_HIT)
-
-                .addGuardMotion(DawnDayWeaponCategories.IRON_FIST,
-                        (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_HIT)
-
-                .addGuardMotion(DawnDayWeaponCategories.CLAWS,
-                        (item, player) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT)
-
-                .addGuardBreakMotion(WeaponCategories.FIST,
-                        (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
-
-                .addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST,
-                        (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
-
-                .addGuardBreakMotion(DawnDayWeaponCategories.CLAWS,
-                        (item, player) -> DawnDayAnimations.HOOKCLAWS_NEUTRALIZE)
-
+                .addGuardMotion(WeaponCategories.FIST, (item, player) ->
+                        isArmedFist(item, player) ? DawnDayAnimations.IRON_FIST_GUARD_HIT : null)
+                .addGuardMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_HIT)
+                .addGuardMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT)
+                .addGuardBreakMotion(WeaponCategories.FIST, (item, player) ->
+                        isArmedFist(item, player) ? DawnDayAnimations.IRON_FIST_GUARD_BREAK : null)
+                .addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
+                .addGuardBreakMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_NEUTRALIZE)
                 .setCategory(SkillCategories.GUARD)
                 .setActivateType(ActivateType.HELD)
                 .setResource(Resource.STAMINA);
+    }
+
+    private static boolean isArmedFist(CapabilityItem item, PlayerPatch<?> player) {
+        return !player.getOriginal().getMainHandItem().isEmpty() && item instanceof WeaponCapability;
     }
 
     public HonorGuardSkill(GuardSkill.Builder builder) {
@@ -62,6 +68,46 @@ public class HonorGuardSkill extends GuardSkill {
     public void setParams(CompoundTag parameters) {
         super.setParams(parameters);
         this.buildupPerDamage = parameters.contains("buildup_per_damage") ? parameters.getFloat("buildup_per_damage") : 1.0F;
+        this.minStamina = parameters.contains("min_stamina") ? parameters.getFloat("min_stamina") : 1.0F;
+    }
+
+    @Override
+    public boolean canExecute(SkillContainer container) {
+        PlayerPatch<?> patch = container.getExecutor();
+        return super.canExecute(container)
+                && patch.getStamina() >= this.minStamina
+                && !prefersInteraction(patch.getOriginal());
+    }
+
+    private static boolean prefersInteraction(Player player) {
+        if (player.isSecondaryUseActive()) return false;
+
+        HitResult hit = player.pick(player.getBlockReach(), 1.0F, false);
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return false;
+
+        Level level = player.level();
+        BlockPos pos = blockHit.getBlockPos();
+        BlockState state = level.getBlockState(pos);
+
+        return state.getMenuProvider(level, pos) != null
+                || level.getBlockEntity(pos) != null
+                || state.is(BlockTags.DOORS)
+                || state.is(BlockTags.TRAPDOORS)
+                || state.is(BlockTags.FENCE_GATES)
+                || state.is(BlockTags.BUTTONS)
+                || state.is(BlockTags.BEDS)
+                || state.is(Blocks.LEVER);
+    }
+
+    @Override
+    public void updateContainer(SkillContainer container) {
+        super.updateContainer(container);
+
+        if (!container.getExecutor().isLogicalClient()
+                && container.isActivated()
+                && container.getExecutor().getStamina() <= 0.0F) {
+            this.cancelOnServer(container, null);
+        }
     }
 
     @Override
@@ -79,9 +125,9 @@ public class HonorGuardSkill extends GuardSkill {
             return;
         }
 
-        playerpatch.playSound(DawnDaySounds.GUARD_COUNTER.get(), -0.05F, 0.1F);
+        playerpatch.playSound(SoundEvents.PLAYER_BURP, -0.05F, 0.1F);
         ServerPlayer serverPlayer = playerpatch.getOriginal();
-        EpicFightParticles.HIT_BLUNT.get().spawnParticleWithArgument(serverPlayer.serverLevel(),
+        EpicFightParticles.AIR_BURST.get().spawnParticleWithArgument(serverPlayer.serverLevel(),
                 HitParticleType.FRONT_OF_EYES, HitParticleType.ZERO, serverPlayer, offender);
 
         if (offender instanceof LivingEntity livingEntity) {
@@ -104,22 +150,27 @@ public class HonorGuardSkill extends GuardSkill {
 
     private void addBuildup(PlayerPatch<?> playerpatch, float damage) {
         SkillContainer innate = playerpatch.getSkill(SkillSlots.WEAPON_INNATE);
-        if (innate == null || innate.isEmpty() || innate.isFull()) return;
+        if (innate == null || innate.getSkill() == null || innate.isFull()) return;
 
-        float max = innate.getMaxResource();
         int maxStack = innate.getSkill().getMaxStack();
+        float max = innate.getMaxResource();
+        int stack = innate.getStack();
 
         if (max <= 0.0F) {
-            Skill.setSkillStackSynchronize(innate, Math.min(maxStack, innate.getStack() + 1));
+            Skill.setSkillStackSynchronize(innate, Math.min(maxStack, stack + 1));
             return;
         }
 
         float value = innate.getResource() + damage * this.buildupPerDamage;
-        if (value >= max) {
-            Skill.setSkillStackSynchronize(innate, Math.min(maxStack, innate.getStack() + 1));
-            Skill.setSkillConsumptionSynchronize(innate, 0.0F);
-        } else {
-            Skill.setSkillConsumptionSynchronize(innate, value);
+
+        if (value < max) {
+            Skill.setSkillConsumptionSynchronize(innate, Math.max(MIN_RESOURCE, value));
+            return;
         }
+
+        stack = Math.min(maxStack, stack + 1);
+        Skill.setSkillStackSynchronize(innate, stack);
+        Skill.setSkillConsumptionSynchronize(innate,
+                stack >= maxStack ? max : Math.max(MIN_RESOURCE, Math.min(value - max, max - MIN_RESOURCE)));
     }
 }
