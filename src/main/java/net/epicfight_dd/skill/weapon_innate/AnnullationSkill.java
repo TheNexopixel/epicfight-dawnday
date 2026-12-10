@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -242,13 +243,14 @@ public class AnnullationSkill extends WeaponInnateSkill {
         }
     }
 
-    public static void spawnShield(ServerPlayer player, int count, double outwardSpeed) {
-        if (!(player.level() instanceof ServerLevel level)) return;
+    public static void spawnShield(LivingEntity entity, int count, double outwardSpeed) {
+        if (!(entity.level() instanceof ServerLevel level)) return;
 
-        RandomSource random = player.getRandom();
-        double cx = player.getX();
-        double cy = player.getY() + player.getBbHeight() * 0.5D;
-        double cz = player.getZ();
+        RandomSource random = entity.getRandom();
+        double cx = entity.getX();
+        double cy = entity.getY() + entity.getBbHeight() * 0.5D;
+        double cz = entity.getZ();
+        double radius = SHIELD_RADIUS * Math.max(1.0D, entity.getBbWidth());
 
         for (int i = 0; i < count; i++) {
             double theta = random.nextDouble() * Math.PI * 2.0D;
@@ -260,24 +262,26 @@ public class AnnullationSkill extends WeaponInnateSkill {
             double uz = sinPhi * Math.sin(theta);
 
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
-                    cx + ux * SHIELD_RADIUS, cy + uy * SHIELD_RADIUS * 0.9D, cz + uz * SHIELD_RADIUS,
+                    cx + ux * radius, cy + uy * radius * 0.9D, cz + uz * radius,
                     0, ux, uy, uz, outwardSpeed);
         }
     }
 
-    public static void react(ServerPlayer player) {
-        long now = player.level().getGameTime();
-        Long last = LAST_REACTION.get(player.getUUID());
+    public static void react(LivingEntity entity) {
+        long now = entity.level().getGameTime();
+        Long last = LAST_REACTION.get(entity.getUUID());
         if (last != null && now - last < REACTION_COOLDOWN_TICKS) return;
-        LAST_REACTION.put(player.getUUID(), now);
+        LAST_REACTION.put(entity.getUUID(), now);
 
-        spawnShield(player, HIT_PARTICLES, HIT_SPEED);
+        spawnShield(entity, HIT_PARTICLES, HIT_SPEED);
 
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                 SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.2F, 1.6F);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                 SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.25F, 2.0F);
     }
+
+    
 
     private static void endEffect(SkillContainer container, ServerPlayer player, boolean playSound) {
         storeTimer(container, 0, true);

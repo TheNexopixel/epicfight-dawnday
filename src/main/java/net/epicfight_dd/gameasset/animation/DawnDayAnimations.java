@@ -258,6 +258,15 @@ public class DawnDayAnimations {
     public static AnimationAccessor<BasicAttackAnimation> NAILBAT_DUAL_AIRSLASH;
     public static AnimationAccessor<AttackAnimation> HEAD_KNOCKER;
 
+    // BRONZE SCYTHE
+
+    public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_IDLE;
+    public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_WALK;
+    public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK1;
+    public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK2;
+    public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK3;
+    public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK4;
+
     // CRESCENDO
 
     public static AnimationAccessor<StaticAnimation> CRESCENDO_IDLE;
@@ -941,6 +950,11 @@ public class DawnDayAnimations {
                 new StaticAnimation(0.12F, true, ac, biped));
 
         CRESCENDO_IDLE = builder.nextAccessor("biped/living/crescendo_idle", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+
+        BRONZE_SCYTHE_IDLE = builder.nextAccessor("biped/living/bronze_scythe_idle", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+        BRONZE_SCYTHE_WALK = builder.nextAccessor("biped/living/bronze_scythe_walk", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
         TWINBLADE_IDLE = builder.nextAccessor("biped/living/twinblade_idle", ac ->
@@ -2144,6 +2158,38 @@ public class DawnDayAnimations {
                                         Animations.ReusableSources.FRACTURE_GROUND_SIMPLE,
                                         AnimationEvent.Side.CLIENT
                                 ).params(new Vec3f(-2.0F, -3.0F, -4.0F), Armatures.BIPED.get().rootJoint, 2.5D, 2.0F))
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        BRONZE_SCYTHE_ATTACK1 = builder.nextAccessor("biped/combat/bronze_scythe_attack1", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.21F, 0.88F, 1.05F, 1.15F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        BRONZE_SCYTHE_ATTACK2 = builder.nextAccessor("biped/combat/bronze_scythe_attack2", (accessor) ->
+                new BasicAttackAnimation(0.12F, accessor, biped,
+                        new AttackAnimation.Phase(0.0f, 0.20f, 0.58f, 0.75f, 1.7f, 0.8f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(0.7f))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        ,
+                        new AttackAnimation.Phase(0.6f, 0.6f, 1.4f, 1.6f, 1.7f, 5.75f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
+                                .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.2f))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+
+                )
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
+                        .addProperty(AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.43f,1.38f))
+                        .addProperty(AttackAnimationProperty.MOVE_VERTICAL,true)
+                        .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true)
+        );
+
+        BRONZE_SCYTHE_ATTACK3 = builder.nextAccessor("biped/combat/bronze_scythe_attack3", (accessor) ->
+                new BasicAttackAnimation(0.12F, 0.21F, 0.75F, 0.97F, 1.15F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
 

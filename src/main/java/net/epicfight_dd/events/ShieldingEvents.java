@@ -16,6 +16,8 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -38,24 +40,24 @@ public final class ShieldingEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttack(LivingAttackEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide) return;
         if (event.getAmount() <= 0.0F) return;
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-        if (AnnullationSkill.isAnnulled(player)) return;
+        if (entity instanceof ServerPlayer player && AnnullationSkill.isAnnulled(player)) return;
 
         MobEffect effect = DawnDayEffects.SHIELDING.get();
-        MobEffectInstance instance = player.getEffect(effect);
+        MobEffectInstance instance = entity.getEffect(effect);
         if (instance == null) return;
 
         event.setCanceled(true);
-        AnnullationSkill.react(player);
+        AnnullationSkill.react(entity);
 
-
-
-        long now = player.level().getGameTime();
-        Long last = LAST_CONSUMED.get(player.getUUID());
+        UUID id = entity.getUUID();
+        long now = entity.level().getGameTime();
+        Long last = LAST_CONSUMED.get(id);
         if (last != null && now >= last && now - last < GRACE_TICKS) return;
-        LAST_CONSUMED.put(player.getUUID(), now);
+        LAST_CONSUMED.put(id, now);
 
         int amplifier = instance.getAmplifier();
         int duration = instance.getDuration();
@@ -63,40 +65,40 @@ public final class ShieldingEvents {
         boolean visible = instance.isVisible();
         boolean icon = instance.showIcon();
 
-        if (amplifier > 0) REFRESHING.add(player.getUUID());
+        if (amplifier > 0) REFRESHING.add(id);
         try {
-            player.removeEffect(effect);
+            entity.removeEffect(effect);
             if (amplifier > 0) {
-                player.addEffect(new MobEffectInstance(effect, duration, amplifier - 1, ambient, visible, icon));
+                entity.addEffect(new MobEffectInstance(effect, duration, amplifier - 1, ambient, visible, icon));
             }
         } finally {
-            REFRESHING.remove(player.getUUID());
+            REFRESHING.remove(id);
         }
     }
     @SubscribeEvent
-    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+    public static void onEntityLeave(EntityLeaveLevelEvent event) {
         LAST_CONSUMED.remove(event.getEntity().getUUID());
+        REFRESHING.remove(event.getEntity().getUUID());
     }
     @SubscribeEvent
     public static void onEffectAdded(MobEffectEvent.Added event) {
         if (event.getEffectInstance().getEffect() != DawnDayEffects.SHIELDING.get()) return;
         if (event.getOldEffectInstance() != null) return;
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!(player.level() instanceof ServerLevel level)) return;
-        if (REFRESHING.contains(player.getUUID())) return;
+        LivingEntity entity = event.getEntity();
+        if (!(entity.level() instanceof ServerLevel level)) return;
+        if (REFRESHING.contains(entity.getUUID())) return;
 
-        double cx = player.getX();
-        double cy = player.getY() + player.getBbHeight() * 0.5D;
-        double cz = player.getZ();
+        double cx = entity.getX();
+        double cy = entity.getY() + entity.getBbHeight() * 0.5D;
+        double cz = entity.getZ();
 
         level.sendParticles(ParticleTypes.FLASH, cx, cy, cz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-
-        spawnRing(level, player.getRandom(), cx, cy, cz, 1.0D);
-        spawnRing(level, player.getRandom(), cx, cy, cz, -1.0D);
+        spawnRing(level, entity.getRandom(), cx, cy, cz, 0.5D, entity.getBbWidth());
+        spawnRing(level, entity.getRandom(), cx, cy, cz, -0.5D, entity.getBbWidth());
 
         level.playSound(null, cx, cy, cz, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
+        level.playSound(null, cx, cy, cz, SoundEvents.VEX_AMBIENT, SoundSource.PLAYERS, 2.0F, 0.4F);
         level.playSound(null, cx, cy, cz, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2F, 1.4F);
-
     }
 
     @SubscribeEvent
@@ -109,23 +111,25 @@ public final class ShieldingEvents {
         handleEnd(event.getEntity(), event.getEffectInstance());
     }
 
-    private static void handleEnd(net.minecraft.world.entity.LivingEntity entity, MobEffectInstance instance) {
+    private static void handleEnd(LivingEntity entity, MobEffectInstance instance) {
         if (instance == null || instance.getEffect() != DawnDayEffects.SHIELDING.get()) return;
-        if (!(entity instanceof ServerPlayer player)) return;
-        if (!(player.level() instanceof ServerLevel level)) return;
-        if (REFRESHING.contains(player.getUUID())) return;
+        if (!(entity.level() instanceof ServerLevel level)) return;
+        if (REFRESHING.contains(entity.getUUID())) return;
 
-        double cx = player.getX();
-        double cy = player.getY() + player.getBbHeight() * 0.5D;
-        double cz = player.getZ();
+        double cx = entity.getX();
+        double cy = entity.getY() + entity.getBbHeight() * 0.5D;
+        double cz = entity.getZ();
 
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 70, 0.9D, 0.9D, 0.4D, 2.7D);
+        level.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 220, 0.9D, 0.9D, 0.4D, 0.7D);
+        level.sendParticles(ParticleTypes.FLASH, cx, cy, cz, 1, 0.0D, 1.0D, 0.0D, 0.0D);
         level.playSound(null, cx, cy, cz, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
+        level.playSound(null, cx, cy, cz, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 2.0F, 0.5F);
         level.playSound(null, cx, cy, cz, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.57F);
     }
 
     private static void spawnRing(ServerLevel level, RandomSource random,
-                                  double cx, double cy, double cz, double verticalDirection) {
+                                  double cx, double cy, double cz, double verticalDirection, double width) {
+        double radius = RING_RADIUS * Math.max(1.0D, width);
         for (int i = 0; i < RING_PARTICLES; i++) {
             double angle = (Math.PI * 2.0D * i) / RING_PARTICLES;
             double dx = Math.cos(angle);
@@ -133,7 +137,7 @@ public final class ShieldingEvents {
             double speed = RING_MIN_SPEED + random.nextDouble() * (RING_MAX_SPEED - RING_MIN_SPEED);
 
             level.sendParticles(ParticleTypes.END_ROD,
-                    cx + dx * RING_RADIUS, cy, cz + dz * RING_RADIUS,
+                    cx + dx * radius, cy, cz + dz * radius,
                     0, dx * 0.15D, verticalDirection, dz * 0.15D, speed);
         }
     }

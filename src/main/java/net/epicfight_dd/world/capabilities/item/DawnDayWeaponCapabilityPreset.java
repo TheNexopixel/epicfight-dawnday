@@ -1123,6 +1123,28 @@ public class DawnDayWeaponCapabilityPreset {
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.RUN, DawnDayAnimations.SICKLE_ONEHAND_RUN)
                     .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.BLOCK, Animations.SWORD_GUARD);
 
+    public static final Function<Item, CapabilityItem.Builder> BRONZE_SCYTHE = (item) ->
+            WeaponCapability.builder()
+                    .category(DawnDayWeaponCategories.GREAT_SCYTHE)
+                    .styleProvider((pp) -> CapabilityItem.Styles.TWO_HAND)
+                    .collider(DawnDayCollider.SCYTHE)
+                    .swingSound(DawnDaySounds.SCYTHE_SWING_HEAVY.get())
+                    .hitParticle(EpicFightParticles.HIT_BLADE.get())
+                    .hitSound(EpicFightSounds.BLADE_HIT.get())
+                    .canBePlacedOffhand(false)
+                    .innateSkill(CapabilityItem.Styles.TWO_HAND, ip -> DawnDaySkills.GREATER_HARVEST)
+                    .newStyleCombo(CapabilityItem.Styles.TWO_HAND,
+                            DawnDayAnimations.BRONZE_SCYTHE_ATTACK1,
+                            DawnDayAnimations.BRONZE_SCYTHE_ATTACK2,
+                            DawnDayAnimations.BRONZE_SCYTHE_ATTACK3,
+                            DawnDayAnimations.SCYTHE_AUTO3,
+                            DawnDayAnimations.SCYTHE_AUTO4
+                    )
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.BRONZE_SCYTHE_IDLE)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.BRONZE_SCYTHE_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_GREATSWORD)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.SPEAR_GUARD);
+
     public static final Function<Item, CapabilityItem.Builder> ATHENA = (item) ->
             WeaponCapability.builder()
                     .category(CapabilityItem.WeaponCategories.DAGGER)
@@ -1159,6 +1181,7 @@ public class DawnDayWeaponCapabilityPreset {
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "rusty_axe"), RUSTY_AXE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "crescendo"), CRESCENDO);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "twinblade"), TWINBLADE);
+        event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "bronze_scythe"), BRONZE_SCYTHE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "revenant"), REVENANT);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "horus_fang"), HORUS_FANG);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "nightingale"), NIGHTINGALE);

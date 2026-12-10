@@ -1,6 +1,5 @@
 package net.epicfight_dd.skill.guard;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.DawnDayAnimations;
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
 import net.minecraft.core.BlockPos;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import yesman.epicfight.api.animation.AnimationManager.AnimationAccessor;
+import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.particle.HitParticleType;
@@ -44,20 +44,32 @@ public class HonorGuardSkill extends GuardSkill {
     public static GuardSkill.Builder createHonorGuardBuilder() {
         return new GuardSkill.Builder()
                 .addGuardMotion(WeaponCategories.FIST, (item, player) ->
-                        isArmedFist(item, player) ? DawnDayAnimations.IRON_FIST_GUARD_HIT : null)
+                        !isFistAllowed(item, player) ? null
+                                : player.getOriginal().getMainHandItem().isEmpty()
+                                ? DawnDayAnimations.IRON_FIST_GUARD
+                                : DawnDayAnimations.IRON_FIST_GUARD_HIT)
+
                 .addGuardMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_HIT)
+
                 .addGuardMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT)
-                .addGuardBreakMotion(WeaponCategories.FIST, (item, player) ->
-                        isArmedFist(item, player) ? DawnDayAnimations.IRON_FIST_GUARD_BREAK : null)
+
+                .addGuardMotion(WeaponCategories.FIST, (item, player) ->
+                        !isFistAllowed(item, player) ? null
+                                : player.getOriginal().getMainHandItem().isEmpty()
+                                ? DawnDayAnimations.IRON_FIST_GUARD
+                                : DawnDayAnimations.IRON_FIST_GUARD_HIT)
+
                 .addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
+
                 .addGuardBreakMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_NEUTRALIZE)
+
                 .setCategory(SkillCategories.GUARD)
                 .setActivateType(ActivateType.HELD)
                 .setResource(Resource.STAMINA);
     }
 
-    private static boolean isArmedFist(CapabilityItem item, PlayerPatch<?> player) {
-        return !player.getOriginal().getMainHandItem().isEmpty() && item instanceof WeaponCapability;
+    private static boolean isFistAllowed(CapabilityItem item, PlayerPatch<?> player) {
+        return player.getOriginal().getMainHandItem().isEmpty() || item instanceof WeaponCapability;
     }
 
     public HonorGuardSkill(GuardSkill.Builder builder) {
@@ -71,13 +83,24 @@ public class HonorGuardSkill extends GuardSkill {
         this.minStamina = parameters.contains("min_stamina") ? parameters.getFloat("min_stamina") : 1.0F;
     }
 
+    private boolean hasEnoughStamina(PlayerPatch<?> patch) {
+        if (patch.getOriginal().isCreative()) return true;
+        return patch.getStamina() >= Math.max(this.minStamina, 0.01F);
+    }
+
+    @Override
+    public boolean isExecutableState(PlayerPatch<?> executor) {
+        return super.isExecutableState(executor) && this.hasEnoughStamina(executor);
+    }
+
     @Override
     public boolean canExecute(SkillContainer container) {
         PlayerPatch<?> patch = container.getExecutor();
         return super.canExecute(container)
-                && patch.getStamina() >= this.minStamina
+                && this.hasEnoughStamina(patch)
                 && !prefersInteraction(patch.getOriginal());
     }
+
 
     private static boolean prefersInteraction(Player player) {
         if (player.isSecondaryUseActive()) return false;
@@ -103,9 +126,21 @@ public class HonorGuardSkill extends GuardSkill {
     public void updateContainer(SkillContainer container) {
         super.updateContainer(container);
 
-        if (!container.getExecutor().isLogicalClient()
-                && container.isActivated()
-                && container.getExecutor().getStamina() <= 0.0F) {
+        PlayerPatch<?> patch = container.getExecutor();
+        boolean empty = patch.getOriginal().getMainHandItem().isEmpty();
+
+        if (patch.isLogicalClient()) {
+            if (container.isActivated() && empty) {
+                patch.getAnimator().addLivingAnimation(LivingMotions.BLOCK, DawnDayAnimations.IRON_FIST_GUARD);
+            }
+            if (container.isActivated() && !this.hasEnoughStamina(patch)) {
+                container.deactivate();
+                patch.resetHolding();
+            }
+            return;
+        }
+
+        if (container.isActivated() && !this.hasEnoughStamina(patch)) {
             this.cancelOnServer(container, null);
         }
     }
@@ -121,11 +156,11 @@ public class HonorGuardSkill extends GuardSkill {
         float penalty = container.getDataManager().getDataValue(SkillDataKeys.PENALTY.get()) + this.getPenalizer(itemCapability);
         float consumeAmount = penalty * impact;
 
-        if (playerpatch.getStamina() <= 0.0F || !playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount)) {
+        if (!this.hasEnoughStamina(playerpatch) || !playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount)) {
             return;
         }
 
-        playerpatch.playSound(SoundEvents.PLAYER_BURP, -0.05F, 0.1F);
+        playerpatch.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, -0.05F, 0.1F);
         ServerPlayer serverPlayer = playerpatch.getOriginal();
         EpicFightParticles.AIR_BURST.get().spawnParticleWithArgument(serverPlayer.serverLevel(),
                 HitParticleType.FRONT_OF_EYES, HitParticleType.ZERO, serverPlayer, offender);
@@ -147,6 +182,7 @@ public class HonorGuardSkill extends GuardSkill {
         this.addBuildup(playerpatch, event.getDamage());
         this.dealEvent(playerpatch, event, advanced);
     }
+
 
     private void addBuildup(PlayerPatch<?> playerpatch, float damage) {
         SkillContainer innate = playerpatch.getSkill(SkillSlots.WEAPON_INNATE);

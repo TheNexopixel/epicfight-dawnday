@@ -1,4 +1,5 @@
 {
+  "consumption": 1.0,
   "penalizer": 0.6,
   "buildup_per_damage": 1.6,
   "min_stamina": 1.0

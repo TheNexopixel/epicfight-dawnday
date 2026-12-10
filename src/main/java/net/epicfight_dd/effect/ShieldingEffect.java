@@ -21,8 +21,9 @@ public class ShieldingEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        if (entity instanceof ServerPlayer player && !AnnullationSkill.isAnnulled(player)) {
-            AnnullationSkill.spawnShield(player, SHIELD_PARTICLES, 0.0D);
-        }
+        if (entity.level().isClientSide) return;
+        if (entity instanceof ServerPlayer player && AnnullationSkill.isAnnulled(player)) return;
+        AnnullationSkill.spawnShield(entity, SHIELD_PARTICLES, 0.0D);
     }
+
 }
