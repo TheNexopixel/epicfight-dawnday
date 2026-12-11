@@ -266,8 +266,8 @@ public class HonorGuardSkill extends GuardSkill {
         }
 
         level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.5D, player.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.2D, player.getZ(),
-                40, radius * 0.25D, 0.1D, radius * 0.25D, 0.15D);
+        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5D, player.getZ(),
+                60, radius * 0.55D, 0.3D, radius * 0.5D, 0.55D);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8F, 1.4F);
     }
