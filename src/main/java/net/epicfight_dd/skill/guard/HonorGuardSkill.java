@@ -53,7 +53,7 @@ public class HonorGuardSkill extends GuardSkill {
     public static GuardSkill.Builder createHonorGuardBuilder() {
         return new GuardSkill.Builder()
                 .addGuardMotion(WeaponCategories.FIST, (item, player) ->
-                        !isFistAllowed(item, player) ? null
+                        isFistAllowed(item, player) ? null
                                 : player.getOriginal().getMainHandItem().isEmpty()
                                 ? DawnDayAnimations.IRON_FIST_GUARD
                                 : DawnDayAnimations.IRON_FIST_GUARD_HIT)
@@ -63,7 +63,7 @@ public class HonorGuardSkill extends GuardSkill {
                 .addGuardMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT)
 
                 .addGuardMotion(WeaponCategories.FIST, (item, player) ->
-                        !isFistAllowed(item, player) ? null
+                        isFistAllowed(item, player) ? null
                                 : player.getOriginal().getMainHandItem().isEmpty()
                                 ? DawnDayAnimations.IRON_FIST_GUARD
                                 : DawnDayAnimations.IRON_FIST_GUARD_HIT)
@@ -78,7 +78,7 @@ public class HonorGuardSkill extends GuardSkill {
     }
 
     private static boolean isFistAllowed(CapabilityItem item, PlayerPatch<?> player) {
-        return player.getOriginal().getMainHandItem().isEmpty() || item instanceof WeaponCapability;
+        return !player.getOriginal().getMainHandItem().isEmpty() && !(item instanceof WeaponCapability);
     }
 
     public HonorGuardSkill(GuardSkill.Builder builder) {
