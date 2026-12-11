@@ -3,9 +3,12 @@ package net.epicfight_dd.skill.guard;
 import net.epicfight_dd.gameasset.animation.DawnDayAnimations;
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -28,6 +31,7 @@ import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.SkillDataKeys;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.skill.guard.GuardSkill;
+import yesman.epicfight.skill.passive.ForbiddenStrengthSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.capabilities.item.CapabilityItem;
@@ -35,10 +39,15 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem.WeaponCategories;
 import yesman.epicfight.world.capabilities.item.WeaponCapability;
 import yesman.epicfight.world.entity.eventlistener.TakeDamageEvent;
 
+import java.util.List;
+
 public class HonorGuardSkill extends GuardSkill {
     private static final float MIN_RESOURCE = 0.001F;
 
     private float buildupPerDamage = 1.6F;
+    private float shockwaveRadius = 4.0F;
+    private float shockwaveStrengthPerPenalty = 0.6F;
+    private float shockwaveMaxStrength = 3.0F;
     private float minStamina = 1.0F;
 
     public static GuardSkill.Builder createHonorGuardBuilder() {
@@ -79,12 +88,25 @@ public class HonorGuardSkill extends GuardSkill {
     @Override
     public void setParams(CompoundTag parameters) {
         super.setParams(parameters);
+        this.shockwaveRadius = parameters.contains("shockwave_radius") ? parameters.getFloat("shockwave_radius") : 4.0F;
+        this.shockwaveStrengthPerPenalty = parameters.contains("shockwave_strength_per_penalty") ? parameters.getFloat("shockwave_strength_per_penalty") : 0.6F;
+        this.shockwaveMaxStrength = parameters.contains("shockwave_max_strength") ? parameters.getFloat("shockwave_max_strength") : 3.0F;
         this.buildupPerDamage = parameters.contains("buildup_per_damage") ? parameters.getFloat("buildup_per_damage") : 1.0F;
         this.minStamina = parameters.contains("min_stamina") ? parameters.getFloat("min_stamina") : 1.0F;
     }
 
+    private static boolean hasForbiddenStrength(PlayerPatch<?> patch) {
+        boolean[] found = {false};
+        patch.getSkillCapability().listSkillContainers().forEach(skillContainer -> {
+            if (skillContainer.getSkill() instanceof ForbiddenStrengthSkill) {
+                found[0] = true;
+            }
+        });
+        return found[0];
+    }
+
     private boolean hasEnoughStamina(PlayerPatch<?> patch) {
-        if (patch.getOriginal().isCreative()) return true;
+        if (patch.getOriginal().isCreative() || hasForbiddenStrength(patch)) return true;
         return patch.getStamina() >= Math.max(this.minStamina, 0.01F);
     }
 
@@ -156,9 +178,18 @@ public class HonorGuardSkill extends GuardSkill {
         float penalty = container.getDataManager().getDataValue(SkillDataKeys.PENALTY.get()) + this.getPenalizer(itemCapability);
         float consumeAmount = penalty * impact;
 
-        if (!this.hasEnoughStamina(playerpatch) || !playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount)) {
-            return;
+        ServerPlayer owner = playerpatch.getOriginal();
+        float staminaBefore = playerpatch.getStamina();
+
+        boolean afforded = this.hasEnoughStamina(playerpatch)
+                && playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount);
+
+        if (!owner.isCreative() && staminaBefore > 0.0F && playerpatch.getStamina() <= 0.0F) {
+            this.shockwave(owner, penalty);
         }
+
+        if (!afforded) return;
+
 
         playerpatch.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, -0.05F, 0.1F);
         ServerPlayer serverPlayer = playerpatch.getOriginal();
@@ -208,5 +239,26 @@ public class HonorGuardSkill extends GuardSkill {
         Skill.setSkillStackSynchronize(innate, stack);
         Skill.setSkillConsumptionSynchronize(innate,
                 stack >= maxStack ? max : Math.max(MIN_RESOURCE, Math.min(value - max, max - MIN_RESOURCE)));
+    }
+    private void shockwave(ServerPlayer player, float penalty) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+
+        float strength = Math.min(this.shockwaveMaxStrength, this.shockwaveStrengthPerPenalty * penalty);
+        double radius = this.shockwaveRadius;
+
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
+                player.getBoundingBox().inflate(radius),
+                entity -> entity != player && entity.isAlive() && entity.distanceToSqr(player) <= radius * radius);
+
+        for (LivingEntity target : targets) {
+            target.knockback(strength, player.getX() - target.getX(), player.getZ() - target.getZ());
+            target.hurtMarked = true;
+        }
+
+        level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.5D, player.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.2D, player.getZ(),
+                40, radius * 0.25D, 0.1D, radius * 0.25D, 0.15D);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8F, 1.4F);
     }
 }

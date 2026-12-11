@@ -2,5 +2,8 @@
   "consumption": 1.0,
   "penalizer": 0.6,
   "buildup_per_damage": 1.6,
-  "min_stamina": 1.0
+  "min_stamina": 1.0,
+  "shockwave_radius": 4.0,
+  "shockwave_strength_per_penalty": 0.6,
+  "shockwave_max_strength": 3.0
 }
