@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import yesman.epicfight.api.animation.AnimationManager.AnimationAccessor;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.animation.types.StaticAnimation;
@@ -32,6 +33,8 @@ import yesman.epicfight.skill.SkillDataKeys;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.skill.guard.GuardSkill;
 import yesman.epicfight.skill.passive.ForbiddenStrengthSkill;
+import yesman.epicfight.world.capabilities.EpicFightCapabilities;
+import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.capabilities.item.CapabilityItem;
@@ -46,8 +49,8 @@ public class HonorGuardSkill extends GuardSkill {
 
     private float buildupPerDamage = 1.6F;
     private float shockwaveRadius = 4.0F;
-    private float shockwaveStrengthPerPenalty = 0.6F;
-    private float shockwaveMaxStrength = 3.0F;
+    private float shockwaveStrengthPerPenalty = 1.0F;
+    private float shockwaveMaxStrength = 4.0F;
     private float minStamina = 1.0F;
 
     public static GuardSkill.Builder createHonorGuardBuilder() {
@@ -179,12 +182,13 @@ public class HonorGuardSkill extends GuardSkill {
         float consumeAmount = penalty * impact;
 
         ServerPlayer owner = playerpatch.getOriginal();
+        boolean creative = owner.isCreative();
+        boolean forbidden = hasForbiddenStrength(playerpatch);
         float staminaBefore = playerpatch.getStamina();
 
-        boolean afforded = this.hasEnoughStamina(playerpatch)
-                && playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount);
+        boolean afforded = playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount, !forbidden && !creative, null);
 
-        if (!owner.isCreative() && staminaBefore > 0.0F && playerpatch.getStamina() <= 0.0F) {
+        if (!creative && staminaBefore > 0.0F && playerpatch.getStamina() <= 0.0F) {
             this.shockwave(owner, penalty);
         }
 
@@ -245,13 +249,19 @@ public class HonorGuardSkill extends GuardSkill {
 
         float strength = Math.min(this.shockwaveMaxStrength, this.shockwaveStrengthPerPenalty * penalty);
         double radius = this.shockwaveRadius;
+        Vec3 origin = player.position();
 
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(radius),
                 entity -> entity != player && entity.isAlive() && entity.distanceToSqr(player) <= radius * radius);
 
         for (LivingEntity target : targets) {
-            target.knockback(strength, player.getX() - target.getX(), player.getZ() - target.getZ());
+            LivingEntityPatch<?> targetPatch = EpicFightCapabilities.getEntityPatch(target, LivingEntityPatch.class);
+            if (targetPatch != null) {
+                targetPatch.knockBackEntity(origin, strength);
+            } else {
+                target.knockback(strength, player.getX() - target.getX(), player.getZ() - target.getZ());
+            }
             target.hurtMarked = true;
         }
 
