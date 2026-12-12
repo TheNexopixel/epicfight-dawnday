@@ -8,6 +8,7 @@ import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsChargeAnimation;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsDodgeAnimation;
 import net.epicfight_dd.gameasset.animation.types.SelectiveAnimationProxy;
+import net.epicfight_dd.skill.identity.SanctuarySkill;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -44,6 +45,7 @@ public class QoLMiscAnimations {
     public static AnimationAccessor<SelectiveAnimationProxy> EXPRESSIVE_DEATH;
     public static AnimationAccessor<ActionAnimation> HEATED_STEP_CHARGING;
     public static AnimationAccessor<DodgeAnimation> HEATED_STEP_FORWARD, HEATED_STEP_BACKWARD;
+    public static AnimationAccessor<ActionAnimation> SANCTUARY_CAST;
 
     public static AnimationAccessor<LongHitAnimation> BATTLE$TAFF_PARRIED;
     public static AnimationAccessor<KnockdownAnimation> DAWNDAY_KNOCKDOWN, BREAKDOWN;
@@ -296,6 +298,13 @@ public class QoLMiscAnimations {
                 .addProperty(AnimationProperty.StaticAnimationProperty.FIXED_HEAD_ROTATION, true)
                 .addEvents(AnimationEvent.InTimeEvent.create(0.15F, Animations.ReusableSources.PLAY_SOUND,
                         AnimationEvent.Side.CLIENT).params(DawnDaySounds.soft_wipe.get())));
+
+        SANCTUARY_CAST = builder.nextAccessor("biped/skill/sanctuary", ac -> new ActionAnimation(0.12F, Float.MAX_VALUE, ac, Armatures.BIPED)
+                .newTimePair(0.0F, Float.MAX_VALUE)
+                .addStateRemoveOld(EntityState.CAN_SWITCH_HAND_ITEM, false)
+                .addEvents(AnimationEvent.InTimeEvent.create(1.5F,
+                        (patch, animation, params) -> SanctuarySkill.applyFromAnimation(patch),
+                        AnimationEvent.Side.SERVER)));
 
         AIR_DASH = builder.nextAccessor("biped/skill/air_dash", ac -> new StaticAnimation(0.02F, false, ac, Armatures.BIPED)
                 .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)

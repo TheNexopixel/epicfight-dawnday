@@ -1,6 +1,7 @@
 package net.epicfight_dd.world.item;
 
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
+import net.epicfight_dd.skill.CustomCooldownSkill;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -74,26 +75,7 @@ public class SpecialDrinkItem extends PotionItem {
             patch.playAnimation(QoLMiscAnimations.WIPE_MOUTH, 0.0f);
 
             if (patch instanceof PlayerPatch<?> playerPatch && !level.isClientSide) {
-                skillSlotSet.forEach(skillSlot -> {
-                    SkillContainer container = playerPatch.getSkill(skillSlot);
-                    Skill skill = container.getSkill();
-
-                    if (skill == null
-                            || skill.getResourceType() != Skill.Resource.COOLDOWN
-                            || container.isActivated()
-                            || container.getStack() >= skill.getMaxStack()
-                            || container.getResource() >= container.getMaxResource()) {
-                        return;
-                    } {
-
-                        float cooldown = container.getResource();
-                        float max = container.getMaxResource();
-
-                        if (cooldown < max) {
-                            skill.setConsumptionSynchronize(container, cooldown * 2.0f);
-                        }
-                    }
-                });
+                skillSlotSet.forEach(slot -> scaleCooldown(playerPatch.getSkill(slot), COOLDOWN_FACTOR));
             }
         }
 
@@ -115,6 +97,25 @@ public class SpecialDrinkItem extends PotionItem {
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         PotionUtils.addPotionTooltip(this.effects, tooltip, 1.0F);
+    }
+    private static final float COOLDOWN_FACTOR = 0.5F;
+
+    private static void scaleCooldown(SkillContainer container, float factor) {
+        if (container == null || container.getSkill() == null) return;
+        Skill skill = container.getSkill();
+
+        if (skill instanceof CustomCooldownSkill custom) {
+            custom.scaleCooldown(container, factor);
+            return;
+        }
+
+        if (skill.getResourceType() != Skill.Resource.COOLDOWN
+                || container.isActivated() || container.isFull()
+                || container.getMaxResource() <= 0.0F) return;
+
+        // The resource counts up to its maximum, so the missing part is the remaining cooldown.
+        float remaining = container.getNeededResource() * factor;
+        skill.setConsumptionSynchronize(container, container.getMaxResource() - remaining);
     }
 
 

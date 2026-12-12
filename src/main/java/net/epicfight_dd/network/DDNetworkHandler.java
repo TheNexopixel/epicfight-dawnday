@@ -8,7 +8,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 
 public class DDNetworkHandler {
-    private static final String PROTOCOL_VERSION = "3";
+    private static final String PROTOCOL_VERSION = "4";
 
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID, "main"),
@@ -40,6 +40,18 @@ public class DDNetworkHandler {
                 .encoder(AirDashPacket::encode)
                 .decoder(AirDashPacket::new)
                 .consumerMainThread(AirDashPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(SanctuaryPacket.class, incrementID(), NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SanctuaryPacket::encode)
+                .decoder(SanctuaryPacket::new)
+                .consumerMainThread(SanctuaryPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(SanctuaryVisualPacket.class, incrementID(), NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SanctuaryVisualPacket::encode)
+                .decoder(SanctuaryVisualPacket::new)
+                .consumerMainThread(SanctuaryVisualPacket::handle)
                 .add();
 
         INSTANCE.messageBuilder(UnstoppableVisualPacket.class, incrementID(), NetworkDirection.PLAY_TO_CLIENT)

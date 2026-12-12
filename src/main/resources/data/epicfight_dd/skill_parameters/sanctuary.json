@@ -1,0 +1,8 @@
+{
+  "duration_ticks": 1440,
+  "cooldown_ticks": 3600,
+  "interrupt_cooldown_ticks": 200,
+  "combat_lock_ticks": 160,
+  "cast_timeout_ticks": 60,
+  "hold_ticks": 10
+}

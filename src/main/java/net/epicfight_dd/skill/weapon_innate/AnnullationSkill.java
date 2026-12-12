@@ -2,6 +2,7 @@ package net.epicfight_dd.skill.weapon_innate;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.epicfight_dd.EpicFightDawnDay;
+import net.epicfight_dd.skill.CustomCooldownSkill;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.ParticleTypes;
@@ -39,7 +40,7 @@ import java.util.concurrent.ConcurrentHashMap;
 // CODE WRITTEN BY AI (gez. Nexo)
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID)
-public class AnnullationSkill extends WeaponInnateSkill {
+public class AnnullationSkill extends WeaponInnateSkill implements CustomCooldownSkill {
     private static final String COOLDOWN_UNTIL = "epicfight_dd.annullation.cooldown_until";
 
     private static final Map<UUID, SkillContainer> CONTAINERS = new ConcurrentHashMap<>();
@@ -276,7 +277,9 @@ public class AnnullationSkill extends WeaponInnateSkill {
         spawnShield(entity, HIT_PARTICLES, HIT_SPEED);
 
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-                SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.2F, 1.6F);
+                SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 1.6F);
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                SoundEvents.VEX_HURT, SoundSource.PLAYERS, 2F, 0.4F);
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                 SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.25F, 2.0F);
     }
@@ -375,5 +378,15 @@ public class AnnullationSkill extends WeaponInnateSkill {
         String text = String.valueOf((ticks + 19) / 20);
         graphics.drawString(gui.getFont(), text,
                 (int) x + TEXT_OFFSET_X - gui.getFont().width(text) / 2, (int) y + TEXT_OFFSET_Y, 0xFFFFFF, true);
+    }
+    @Override
+    public void scaleCooldown(SkillContainer container, float factor) {
+        if (!(container.getExecutor().getOriginal() instanceof ServerPlayer player)) return;
+        int left = remainingCooldown(player);
+        if (left <= 0) return;
+
+        int reduced = Math.round(left * factor);
+        player.getPersistentData().putLong(COOLDOWN_UNTIL, player.level().getGameTime() + reduced);
+        storeCooldown(container, reduced, true);
     }
 }

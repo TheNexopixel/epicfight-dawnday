@@ -2,6 +2,7 @@ package net.epicfight_dd.skill.weapon_innate;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.epicfight_dd.EpicFightDawnDay;
+import net.epicfight_dd.skill.CustomCooldownSkill;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +41,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID)
-public class WisdomOfTheAncientsSkill extends WeaponInnateSkill {
+public class WisdomOfTheAncientsSkill extends WeaponInnateSkill implements CustomCooldownSkill {
     private static final String COOLDOWN_UNTIL = "epicfight_dd.wisdom.cooldown_until";
     private static final UUID CONSUME_EVENT_UUID = UUID.fromString("4c9e2b60-7a13-4d85-b2f1-9e6a0d3c5b74");
     private static final UUID REDUCTION_UUID = UUID.fromString("a17d5c38-2e94-4b60-8f13-d6c0e9b25a71");
@@ -406,5 +407,15 @@ public class WisdomOfTheAncientsSkill extends WeaponInnateSkill {
                     player.getX() + Math.cos(angle) * r, y, player.getZ() + Math.sin(angle) * r,
                     0, 0.0D, 1.0D, 0.0D, 0.03D);
         }
+    }
+    @Override
+    public void scaleCooldown(SkillContainer container, float factor) {
+        if (!(container.getExecutor().getOriginal() instanceof ServerPlayer player)) return;
+        int left = remainingCooldown(player);
+        if (left <= 0) return;
+
+        int reduced = Math.round(left * factor);
+        player.getPersistentData().putLong(COOLDOWN_UNTIL, player.level().getGameTime() + reduced);
+        storeCooldown(container, reduced, true);
     }
 }

@@ -23,6 +23,8 @@ public class DawnDaySounds {
     public static final RegistryObject<SoundEvent> poise_break = registerSound("sfx.poise_break");
     public static final RegistryObject<SoundEvent> GUARD_COUNTER = registerSound("sfx.guard_counter");
     public static final RegistryObject<SoundEvent> REDEMPTION = registerSound("sfx.redemption");
+    public static final RegistryObject<SoundEvent> SHIELD_APPLY = registerSound("sfx.shield_apply");
+    public static final RegistryObject<SoundEvent> SHIELD_WORN_OFF = registerSound("sfx.shield_worn_off");
     public static final RegistryObject<SoundEvent> GRAB_MOB = registerSound("sfx.grab_mob");
     public static final RegistryObject<SoundEvent> SCYTHE_SWING = registerSound("sfx.scythe_swing");
     public static final RegistryObject<SoundEvent> SCYTHE_SWING_HEAVY = registerSound("sfx.scythe_swing_heavy");

@@ -70,6 +70,16 @@
     "subtitle": "subtitles.epicfight_dd.guard_counter",
     "sounds": [{"name": "epicfight_dd:sfx/guard_counter", "stream": false}]
   },
+  "sfx.shield_worn_off": {
+    "category": "player",
+    "subtitle": "subtitles.epicfight_dd.shield_worn_off",
+    "sounds": [{"name": "epicfight_dd:sfx/shield_worn_off", "stream": false}]
+  },
+  "sfx.shield_apply": {
+    "category": "player",
+    "subtitle": "subtitles.epicfight_dd.shield_apply",
+    "sounds": [{"name": "epicfight_dd:sfx/shield_apply", "stream": false}]
+  },
   "sfx.redemption": {
     "category": "player",
     "subtitle": "subtitles.epicfight_dd.redemption",

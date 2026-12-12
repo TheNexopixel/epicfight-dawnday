@@ -26,6 +26,7 @@ public final class DawnDaySkillBookLootModifiers {
             EpicFightDawnDay.MODID + ":outlasting",
             EpicFightDawnDay.MODID + ":rapid_retreat",
             EpicFightDawnDay.MODID + ":cortisol",
+            EpicFightDawnDay.MODID + ":reciprocal",
             EpicFightDawnDay.MODID + ":restocking",
             EpicFightDawnDay.MODID + ":air_dash"
     };
@@ -37,6 +38,9 @@ public final class DawnDaySkillBookLootModifiers {
     private static final String[] RIPOSTE = {
             EpicFightDawnDay.MODID + ":riposte"
     };
+    private static final String[] HONOR_GUARD = {
+            EpicFightDawnDay.MODID + ":honor_guard"
+    };
     private static final String[] ENDER_DRAGON = {
             EpicFightDawnDay.MODID + ":redemption"
     };
@@ -44,7 +48,8 @@ public final class DawnDaySkillBookLootModifiers {
             EpicFightDawnDay.MODID + ":unstoppable"
     };
     private static final String[] DIVINE_PUNISHMENT = {
-            EpicFightDawnDay.MODID + ":divine_punishment"
+            EpicFightDawnDay.MODID + ":divine_punishment",
+            EpicFightDawnDay.MODID + ":sanctuary"
     };
     private static final String[] HEATED_STEP = {
             EpicFightDawnDay.MODID + ":heated_step"
@@ -74,8 +79,11 @@ public final class DawnDaySkillBookLootModifiers {
 
     private static final List<MobEntry> MOBS = List.of(
             new MobEntry(mob("skeleton"), 0.006F, true, RIPOSTE),
-            new MobEntry(mob("zombie"), 0.005F, true, RIPOSTE),
-            new MobEntry(mob("stray"), 0.007F, true, COMMON),
+            new MobEntry(mob("zombie"), 0.02F, true, RIPOSTE),
+            new MobEntry(mob("husk"), 0.01F, true, COMMON),
+            new MobEntry(mob("evoker"), 0.1F, true, DIVINE_PUNISHMENT),
+            new MobEntry(mob("goat"), 0.04F, true, HONOR_GUARD),
+            new MobEntry(mob("stray"), 0.01F, true, COMMON),
             new MobEntry(mob("hoglin"), 0.05F, true, HOGLIN),
             new MobEntry(mob("ravager"), 0.09F, true, RAVAGER),
             new MobEntry(mob("strider"), 0.05F, true, HEATED_STEP),

@@ -102,6 +102,7 @@ public class DawnDayCreativeTab {
                 ItemStack book_heated_steps = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.HEATED_STEPS, book_heated_steps);
                 output.accept(book_heated_steps);
+
                 ItemStack book_cortisol = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.CORTISOL, book_cortisol);
                 output.accept(book_cortisol);
@@ -120,24 +121,38 @@ public class DawnDayCreativeTab {
                 ItemStack book_rapid_retreat = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.RAPID_RETREAT, book_rapid_retreat);
                 output.accept(book_rapid_retreat);
+
+                ItemStack book_reciprocal = new ItemStack(EpicFightItems.SKILLBOOK.get());
+                SkillBookItem.setContainingSkill(DawnDaySkills.RECIPROCAL, book_reciprocal);
+                output.accept(book_reciprocal);
+
                 ItemStack book_unstoppable = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.UNSTOPPABLE, book_unstoppable);
                 output.accept(book_unstoppable);
+
                 ItemStack book_iron_will = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.RIPOSTE, book_iron_will);
                 output.accept(book_iron_will);
+
                 ItemStack boock_restocking = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.RESTOCKING, boock_restocking);
                 output.accept(boock_restocking);
+
                 ItemStack book_air_dash = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.AIR_DASH, book_air_dash);
                 output.accept(book_air_dash);
+
                 ItemStack book_gorged_bulwark = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.GORGED_BULWARK, book_gorged_bulwark);
                 output.accept(book_gorged_bulwark);
+
                 ItemStack book_red = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.REDEMPTION, book_red);
                 output.accept(book_red);
+
+                ItemStack book_sanctuary = new ItemStack(EpicFightItems.SKILLBOOK.get());
+                SkillBookItem.setContainingSkill(DawnDaySkills.SANCTUARY, book_sanctuary);
+                output.accept(book_sanctuary);
 
 
                 // Potions

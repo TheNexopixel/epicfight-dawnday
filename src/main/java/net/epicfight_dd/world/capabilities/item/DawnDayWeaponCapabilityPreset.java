@@ -1126,6 +1126,7 @@ public class DawnDayWeaponCapabilityPreset {
     public static final Function<Item, CapabilityItem.Builder> BRONZE_SCYTHE = (item) ->
             WeaponCapability.builder()
                     .category(DawnDayWeaponCategories.GREAT_SCYTHE)
+                    .passiveSkill(DawnDaySkills.NEEDLE_PASSIVE)
                     .styleProvider((pp) -> CapabilityItem.Styles.TWO_HAND)
                     .collider(DawnDayCollider.SCYTHE)
                     .swingSound(DawnDaySounds.SCYTHE_SWING_HEAVY.get())
@@ -1137,11 +1138,13 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.BRONZE_SCYTHE_ATTACK1,
                             DawnDayAnimations.BRONZE_SCYTHE_ATTACK2,
                             DawnDayAnimations.BRONZE_SCYTHE_ATTACK3,
+                            DawnDayAnimations.BRONZE_SCYTHE_ATTACK4,
                             DawnDayAnimations.SCYTHE_AUTO3,
                             DawnDayAnimations.SCYTHE_AUTO4
                     )
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.BRONZE_SCYTHE_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.BRONZE_SCYTHE_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.KNEEL, DawnDayAnimations.BRONZE_SCYTHE_KNEEL)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_GREATSWORD)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.SPEAR_GUARD);
 

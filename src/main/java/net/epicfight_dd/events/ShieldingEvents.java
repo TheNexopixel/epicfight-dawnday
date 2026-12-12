@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.effect.DawnDayEffects;
+import net.epicfight_dd.gameasset.DawnDaySounds;
 import net.epicfight_dd.skill.weapon_innate.AnnullationSkill;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -96,8 +97,7 @@ public final class ShieldingEvents {
         spawnRing(level, entity.getRandom(), cx, cy, cz, 0.5D, entity.getBbWidth());
         spawnRing(level, entity.getRandom(), cx, cy, cz, -0.5D, entity.getBbWidth());
 
-        level.playSound(null, cx, cy, cz, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
-        level.playSound(null, cx, cy, cz, SoundEvents.VEX_AMBIENT, SoundSource.PLAYERS, 2.0F, 0.4F);
+        level.playSound(null, cx, cy, cz, DawnDaySounds.SHIELD_APPLY.get(), SoundSource.PLAYERS, 1.4F, 1.2F);
         level.playSound(null, cx, cy, cz, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2F, 1.4F);
     }
 
@@ -122,7 +122,7 @@ public final class ShieldingEvents {
 
         level.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 220, 0.9D, 0.9D, 0.4D, 0.7D);
         level.sendParticles(ParticleTypes.FLASH, cx, cy, cz, 1, 0.0D, 1.0D, 0.0D, 0.0D);
-        level.playSound(null, cx, cy, cz, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
+        level.playSound(null, cx, cy, cz, SoundEvents.ALLAY_DEATH, SoundSource.PLAYERS, 0.4F, 0.3F);
         level.playSound(null, cx, cy, cz, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 2.0F, 0.5F);
         level.playSound(null, cx, cy, cz, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.57F);
     }

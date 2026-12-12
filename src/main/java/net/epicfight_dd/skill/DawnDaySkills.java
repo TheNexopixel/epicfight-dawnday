@@ -12,6 +12,7 @@ import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.guard.HonorGuardSkill;
 import net.epicfight_dd.skill.identity.GorgedBulwarkSkill;
 import net.epicfight_dd.skill.identity.RedemptionSkill;
+import net.epicfight_dd.skill.identity.SanctuarySkill;
 import net.epicfight_dd.skill.mover.AirDashSkill;
 import net.epicfight_dd.skill.passive.*;
 import net.epicfight_dd.skill.passive.unstoppable.UnstoppableSkill;
@@ -47,6 +48,7 @@ public class DawnDaySkills {
     // IDENTITY
 
     public static Skill REDEMPTION;
+    public static Skill SANCTUARY;
     public static Skill GORGED_BULWARK;
 
     // GUARD
@@ -62,6 +64,7 @@ public class DawnDaySkills {
 
     public static Skill CORTISOL;
     public static Skill RIPOSTE;
+    public static Skill RECIPROCAL;
     public static Skill FINAL_STRENGTH;
     public static Skill OUTLASTING;
     public static Skill DIVINE_PUNISHMENT;
@@ -71,6 +74,7 @@ public class DawnDaySkills {
 
     // WEAPON PASSIVE
     public static Skill ATHENA_PASSIVE;
+    public static Skill NEEDLE_PASSIVE;
     public static Skill BLOOD_LOSS_PASSIVE;
     public static Skill CRESCENDO_PASSIVE;
     public static Skill NIGHT_RITUAL_PASSIVE;
@@ -125,6 +129,10 @@ public class DawnDaySkills {
                     PassiveSkill.createPassiveBuilder()
                             .setCategory(SkillCategories.PASSIVE));
 
+        SANCTUARY = modRegistry.build("sanctuary", SanctuarySkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setCategory(SkillCategories.IDENTITY));
+
         CORTISOL = modRegistry.build("cortisol", CortisolSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.PASSIVE));
@@ -132,23 +140,37 @@ public class DawnDaySkills {
         CRESCENDO_PASSIVE = modRegistry.build("crescendo_passive", CrescendoSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.WEAPON_PASSIVE));
+
+        NEEDLE_PASSIVE = modRegistry.build("needle_passive", CrumblingStrikeSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setCategory(SkillCategories.WEAPON_PASSIVE));
+
         ATHENA_PASSIVE = modRegistry.build("athena_passive", AthenaSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.WEAPON_PASSIVE));
+
         ANNULATION = modRegistry.build("annulation", AnnullationSkill::new,
                 WeaponInnateSkill.createWeaponInnateBuilder()
                         .setResource(Skill.Resource.COOLDOWN)
                         .setCategory(SkillCategories.WEAPON_INNATE));
+
         WISDOM_OF_ANCIENTS = modRegistry.build("wisdom_of_the_ancients", WisdomOfTheAncientsSkill::new,
                 WeaponInnateSkill.createWeaponInnateBuilder()
                         .setResource(Skill.Resource.COOLDOWN)
                         .setCategory(SkillCategories.WEAPON_INNATE));
+
         OUTLASTING = modRegistry.build("outlasting", OutlastingSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.PASSIVE));
+
         FINAL_STRENGTH = modRegistry.build("final_strength", FinalStrengthSkill::new,
                 PassiveSkill.createPassiveBuilder()
                         .setCategory(SkillCategories.PASSIVE));
+
+        RECIPROCAL = modRegistry.build("reciprocal", ReciprocalSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setCategory(SkillCategories.PASSIVE));
+
         GORGED_BULWARK = modRegistry.build("gorged_bulwark", GorgedBulwarkSkill::new,
                 PassiveSkill.createPassiveBuilder().setCategory(SkillCategories.IDENTITY)
                         .setResource(Skill.Resource.COOLDOWN));

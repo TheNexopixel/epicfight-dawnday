@@ -1,0 +1,9 @@
+{
+  "base_chance": 0.1,
+  "chance_per_sweeping": 0.05,
+  "duration_ticks": 100,
+  "extension_ticks": 100,
+  "max_duration_ticks": 0,
+  "particle_count": 12,
+  "particle_speed": 0.08
+}

@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import yesman.epicfight.api.animation.AnimationManager.AnimationAccessor;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.animation.types.StaticAnimation;
+import yesman.epicfight.gameasset.EpicFightSkills;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.particle.HitParticleType;
 import yesman.epicfight.skill.Skill;
@@ -216,6 +217,11 @@ public class HonorGuardSkill extends GuardSkill {
 
         this.addBuildup(playerpatch, event.getDamage());
         this.dealEvent(playerpatch, event, advanced);
+    }
+
+    @Override
+    public Skill getPriorSkill() {
+        return EpicFightSkills.GUARD;
     }
 
 
