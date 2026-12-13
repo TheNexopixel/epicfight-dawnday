@@ -2,7 +2,7 @@ package net.epicfight_dd.world.capabilities.item;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.gameasset.animation.*;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.skill.DawnDaySkills;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.minecraft.resources.ResourceLocation;
@@ -1144,8 +1144,8 @@ public class DawnDayWeaponCapabilityPreset {
                     )
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.BRONZE_SCYTHE_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.BRONZE_SCYTHE_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, DawnDayAnimations.BRONZE_SCYTHE_RUN)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.KNEEL, DawnDayAnimations.BRONZE_SCYTHE_KNEEL)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_GREATSWORD)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.SPEAR_GUARD);
 
     public static final Function<Item, CapabilityItem.Builder> ATHENA = (item) ->

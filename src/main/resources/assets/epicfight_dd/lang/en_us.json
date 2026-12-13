@@ -170,6 +170,8 @@
   "message.epicfight_dd.sanctuary.interrupted": "Sanctuary interrupted.",
   "message.epicfight_dd.sanctuary.expired": "Your Sanctuary fades...",
 
+  "item.epicfight_dd.bronze_scythe": "Bronze Scythe",
+  "item.epicfight_dd.needle": "Needle",
   "item.epicfight_dd.stone_knife": "Stone Knife",
   "item.epicfight_dd.diamond_knife": "Diamond Knife",
   "item.epicfight_dd.netherite_knife": "Netherite Knife",
@@ -344,6 +346,26 @@
   "item.minecraft.potion.effect.shielding_7": "Potion of Shielding",
   "item.minecraft.potion.effect.shielding_8": "Potion of Shielding",
   "item.minecraft.potion.effect.shielding_9": "Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_0": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_1": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_2": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_3": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_4": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_5": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_6": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_7": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_8": "Splash Potion of Shielding",
+  "item.minecraft.splash_potion.effect.shielding_9": "Splash Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_0":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_1":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_2":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_3":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_4":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_5":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_6":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_7":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_8":"Lingering Potion of Shielding",
+  "item.minecraft.lingering_potion.effect.shielding_9":"Lingering Potion of Shielding",
 
   "item.minecraft.splash_potion.effect.shielding": "Splash Potion of Shielding",
   "item.minecraft.lingering_potion.effect.shielding": "Lingering Potion of Shielding",
@@ -451,5 +473,6 @@
   "tooltip.epicfight_dd.sanguineus":"A unique variation of the double-edged sword, made from a giant ruby that glows so purplely that some might think it were drenched in blood.",
   "tooltip.epicfight_dd.twinblade":"A very elegant and lightweight weapon, though it also requires precision and agility.",
   "tooltip.epicfight_dd.rusty_axe": "An old axe that hasn't been in good condition for a long time. But it's heavy and can surely split a few more heads.",
-  "tooltip.epicfight_dd.athena":"A light dagger, made of pure gold, and yet it is as light as a feather.\n\nAthena Ignores Armor"
+  "tooltip.epicfight_dd.athena":"A light dagger, made of pure gold, and yet it is as light as a feather.\n\nAthena Ignores Armor",
+  "tooltip.epicfight_dd.bronze_scythe":"Made of solid bronze. It's pretty heavy. But just as deadly."
 }

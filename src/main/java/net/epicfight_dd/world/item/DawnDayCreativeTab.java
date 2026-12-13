@@ -31,6 +31,7 @@ public class DawnDayCreativeTab {
              //   output.accept(DawnDayItems.ECLIPSE.get());
                 output.accept(DawnDayItems.IRON_FIST.get());
                 output.accept(DawnDayItems.GLORIA.get());
+                output.accept(DawnDayItems.BRONZE_SCYTHE.get());
                 output.accept(DawnDayItems.SCYTHE.get());
                 output.accept(DawnDayItems.IUDEX_HALBERD.get());
                 output.accept(DawnDayItems.BLOOD_RITUS_DAGGER.get());

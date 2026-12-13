@@ -3,7 +3,7 @@ package net.epicfight_dd.gameasset.animation;
 import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.api.animation.JointTrack;
 import net.epicfight_dd.effect.DawnDayEffects;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
@@ -263,6 +263,7 @@ public class DawnDayAnimations {
     public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_IDLE;
     public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_KNEEL;
     public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_WALK;
+    public static AnimationAccessor<StaticAnimation> BRONZE_SCYTHE_RUN;
     public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK1;
     public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK2;
     public static AnimationAccessor<BasicAttackAnimation> BRONZE_SCYTHE_ATTACK3;
@@ -958,6 +959,8 @@ public class DawnDayAnimations {
         BRONZE_SCYTHE_KNEEL = builder.nextAccessor("biped/living/bronze_scythe_kneel", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
         BRONZE_SCYTHE_WALK = builder.nextAccessor("biped/living/bronze_scythe_walk", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+        BRONZE_SCYTHE_RUN = builder.nextAccessor("biped/living/bronze_scythe_run", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
         TWINBLADE_IDLE = builder.nextAccessor("biped/living/twinblade_idle", ac ->
@@ -2026,6 +2029,7 @@ public class DawnDayAnimations {
 
         HORUS_AUTO1 = builder.nextAccessor("biped/combat/horus_auto1", (accessor) ->
                 new AttackAnimation(0.12F, 0.21F, 0.3F, 0.54F, 0.8F, DawnDayCollider.HORUS_FANG_HUGE, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(4, 10, 1.0F))
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
                         // .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
                      //   .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
@@ -2034,8 +2038,6 @@ public class DawnDayAnimations {
                         .addProperty(AttackAnimationProperty.MOVE_VERTICAL,true)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
                         .addProperty(AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.4f,1.9f))
-                        .addEvents(
-                                AnimUtils.launchEnemyAirSlash(1.0F, 6,16,0.4f))
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HORUS_AUTO2 = builder.nextAccessor("biped/combat/horus_auto2", (accessor) ->
@@ -2484,6 +2486,7 @@ public class DawnDayAnimations {
 
         BLOOD_DANCE_3 = builder.nextAccessor("biped/skill/blood_dance_3", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.21F, 0.38F, 0.6F, 0.80F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(6, 5, 2.0F))
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.6F))
                         .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(50F))
                         .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
@@ -2492,8 +2495,6 @@ public class DawnDayAnimations {
                         .addProperty(AttackAnimationProperty.MOVE_VERTICAL,true)
                         .addProperty(AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.25f,1.1f))
                         .addProperty(AttackAnimationProperty.RESET_PLAYER_COMBO_COUNTER,false)
-                        .addEvents(
-                                AnimUtils.launchEnemyAirSlash(2.0F, 10,5,0.45f))
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         BLOOD_DANCE_3B = builder.nextAccessor("biped/skill/blood_dance_3b", (accessor) ->

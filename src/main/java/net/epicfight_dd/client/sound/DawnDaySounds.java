@@ -1,4 +1,4 @@
-package net.epicfight_dd.gameasset;
+package net.epicfight_dd.client.sound;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.minecraft.resources.ResourceLocation;

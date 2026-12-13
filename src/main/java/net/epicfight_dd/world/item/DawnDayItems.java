@@ -76,8 +76,10 @@ public class DawnDayItems {
             tip("poleblade_text1", GRAY),
             tip("poleblade_text2", GRAY));
 
-    public static final RegistryObject<Item> BRONZE_SCYTHE = registerTooltip("bronze_scythe", Tiers.NETHERITE, 2, -2.3F,
+    public static final RegistryObject<Item> BRONZE_SCYTHE = registerTooltip("bronze_scythe", Tiers.NETHERITE, 3, -2.3F,
             () -> new Item.Properties().rarity(Rarity.RARE).defaultDurability(2031),
+            tip("weapon_passive", WHITE, BOLD),
+            tip("needle_passive", WHITE),
             tip("bronze_scythe", GRAY));
 
     public static final RegistryObject<Item> RUSTY_LUMBERJACK_AXE = registerTooltip("rusty_axe", Tiers.IRON, 5, -2.6F,

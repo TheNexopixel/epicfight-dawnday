@@ -1,6 +1,6 @@
 package net.epicfight_dd.gameasset.animation;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.world.InteractionHand;
 import yesman.epicfight.api.animation.AnimationManager;
 import yesman.epicfight.api.animation.LivingMotions;

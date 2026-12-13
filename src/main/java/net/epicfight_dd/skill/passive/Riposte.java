@@ -3,7 +3,7 @@ package net.epicfight_dd.skill.passive;
 import java.util.List;
 import java.util.UUID;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.ParticleTypes;

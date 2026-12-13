@@ -1,6 +1,6 @@
 package net.epicfight_dd.skill.identity;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;

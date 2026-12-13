@@ -1,7 +1,7 @@
 package net.epicfight_dd.skill.identity;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.network.SanctuaryVisualPacket;
 import net.epicfight_dd.skill.CustomCooldownSkill;

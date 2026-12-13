@@ -6,7 +6,7 @@ import net.epicfight_dd.gameasset.animation.DawnDayAnimations;
 
 import java.util.Set;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.guard.HonorGuardSkill;

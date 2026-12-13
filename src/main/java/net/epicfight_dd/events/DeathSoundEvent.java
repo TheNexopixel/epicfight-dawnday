@@ -5,7 +5,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.config.DawnDayConfigs;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;

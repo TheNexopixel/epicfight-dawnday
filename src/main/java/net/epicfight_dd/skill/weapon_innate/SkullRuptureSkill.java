@@ -1,6 +1,6 @@
 package net.epicfight_dd.skill.weapon_innate;
 
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;

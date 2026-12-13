@@ -2,7 +2,6 @@ package net.epicfight_dd;
 
 import net.epicfight_dd.compat.DawnDayCompatibilities;
 import net.epicfight_dd.config.DawnDayConfigs;
-import net.epicfight_dd.gameasset.DawnDayRegisters;
 import net.epicfight_dd.network.DDNetworkHandler;
 import net.epicfight_dd.world.capabilities.item.DawnDayWeaponCategories;
 import net.minecraft.network.chat.Component;

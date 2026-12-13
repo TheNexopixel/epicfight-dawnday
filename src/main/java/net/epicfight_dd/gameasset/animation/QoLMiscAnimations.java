@@ -4,7 +4,7 @@ import com.tacz.guns.GunMod;
 import com.tacz.guns.init.ModDamageTypes;
 import net.epicfight_dd.client.particle.DeathParticles;
 import net.epicfight_dd.config.DawnDayConfigs;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsChargeAnimation;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsDodgeAnimation;
 import net.epicfight_dd.gameasset.animation.types.SelectiveAnimationProxy;

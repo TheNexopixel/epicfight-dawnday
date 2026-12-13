@@ -151,6 +151,7 @@ public class DawnDayLootModifiers {
                                 LootItem.lootTableItem(DawnDayItems.NAILS.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1f,5f))))
                         .add(LootItem.lootTableItem(DawnDayItems.METAL_PLATE.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(1f,2f))))
                         .add(LootItem.lootTableItem(DawnDayItems.WAR_SICKLE.get()))
+                        .add(LootItem.lootTableItem(DawnDayItems.BRONZE_SCYTHE.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.TWINBLADE.get()))
                         .name("nail")
                         .build();
@@ -301,6 +302,7 @@ public class DawnDayLootModifiers {
                                 LootItemRandomChanceCondition.randomChance(0.45f)
                         )
                         .add(LootItem.lootTableItem(DawnDayItems.IRON_SICKLE.get()))
+                        .add(LootItem.lootTableItem(DawnDayItems.BRONZE_SCYTHE.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.IRON_FIST.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.RUSTY_LUMBERJACK_AXE.get()))
                         .add(LootItem.lootTableItem(DawnDayItems.REVENANT.get()))

@@ -1,7 +1,7 @@
 package net.epicfight_dd.events;
 
 import net.epicfight_dd.effect.DawnDayEffects;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

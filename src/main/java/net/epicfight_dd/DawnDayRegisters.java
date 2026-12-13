@@ -1,8 +1,8 @@
-package net.epicfight_dd.gameasset;
+package net.epicfight_dd;
 
-import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.attribute.DawnDayAttributes;
 import net.epicfight_dd.client.particle.DawnDayParticles;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.epicfight_dd.world.entity.decoration.DawnDayPaintings;

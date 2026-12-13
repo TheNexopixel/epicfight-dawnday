@@ -2,7 +2,7 @@ package net.epicfight_dd.gameasset.animation.execution;
 
 import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.effect.DawnDayEffects;
-import net.epicfight_dd.gameasset.DawnDaySounds;
+import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.DawnDayCollider;
 import net.epicfight_dd.gameasset.animation.execution.type.SelectiveExecutionAttackProxy;
 import net.epicfight_dd.gameasset.animation.execution.type.SelectiveExecutionHitAnimation;
