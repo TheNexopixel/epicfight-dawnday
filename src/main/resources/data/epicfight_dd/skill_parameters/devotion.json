@@ -1,0 +1,23 @@
+{
+  "range": 8.0,
+  "leash_range": 24.0,
+  "reduction": 0.7,
+  "reduction_per_armor": 0.025,
+  "max_stolen_per_target": 8.0,
+  "stamina_per_health": 0.05,
+  "max_bonus": 8.0,
+  "stamina_per_second": 1.5,
+  "consumption": 25.0,
+  "hold_ticks": 10,
+  "endurance_multiplier": 0.5,
+  "health_per_second": 0.5,
+  "attribute_modifiers": [
+    {
+      "attribute": "epicfight_dd:healing",
+      "name": "devotion_skill_stat",
+      "uuid": "c41e91b0-3a1d-4f28-8e6b-1d90a7c3e5f4",
+      "operation": "multiply_base",
+      "amount": -0.2
+    }
+  ]
+}

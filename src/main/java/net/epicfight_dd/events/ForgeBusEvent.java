@@ -39,6 +39,12 @@ public class ForgeBusEvent {
         }
 
     }
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void rememberDeathSource(LivingDeathEvent event) {
+        if (event.getEntity().level().isClientSide) return;
+        QoLMiscAnimations.rememberDeathSource(event.getEntity(), event.getSource());
+    }
+
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void giveDeathAnimationToMob(LivingDeathEvent event){

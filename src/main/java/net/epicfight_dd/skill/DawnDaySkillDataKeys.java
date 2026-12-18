@@ -2,7 +2,8 @@ package net.epicfight_dd.skill;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
-import net.epicfight_dd.skill.identity.SanctuarySkill;
+import net.epicfight_dd.skill.identity.DevotionSkill;
+import net.epicfight_dd.skill.identity.sanctuary.SanctuarySkill;
 import net.epicfight_dd.skill.passive.CortisolSkill;
 import net.epicfight_dd.skill.passive.RapidRetreatSkill;
 import net.epicfight_dd.skill.passive.RestockingSkill;
@@ -82,7 +83,10 @@ public class DawnDaySkillDataKeys {
             DATA_KEYS.register("wisdom_cooldown", () ->
                     SkillDataKey.createSkillDataKey(PacketBufferCodec.INTEGER, 0, WisdomOfTheAncientsSkill.class));
 
-
+    // Devotion
+    public static final RegistryObject<SkillDataKey<Integer>> DEVOTION_MARKS = register("devotion_marks", PacketBufferCodec.INTEGER, 0, DevotionSkill.class);
+    public static final RegistryObject<SkillDataKey<Float>> DEVOTION_BONUS = register("devotion_bonus", PacketBufferCodec.FLOAT, 0.0F, DevotionSkill.class);
+    public static final RegistryObject<SkillDataKey<Integer>> DEVOTION_COOLDOWN = register("devotion_cooldown", PacketBufferCodec.INTEGER, 0, DevotionSkill.class);
     // Sanctuary
     public static final RegistryObject<SkillDataKey<Integer>> SANCTUARY_TICKS = register("sanctuary_ticks", PacketBufferCodec.INTEGER, 0, SanctuarySkill.class);
     public static final RegistryObject<SkillDataKey<Integer>> SANCTUARY_CAST = register("sanctuary_cast", PacketBufferCodec.INTEGER, 0, SanctuarySkill.class);

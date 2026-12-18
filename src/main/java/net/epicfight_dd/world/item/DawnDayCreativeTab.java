@@ -147,6 +147,14 @@ public class DawnDayCreativeTab {
                 SkillBookItem.setContainingSkill(DawnDaySkills.GORGED_BULWARK, book_gorged_bulwark);
                 output.accept(book_gorged_bulwark);
 
+                ItemStack book_bull_force = new ItemStack(EpicFightItems.SKILLBOOK.get());
+                SkillBookItem.setContainingSkill(DawnDaySkills.BULL_FORCE, book_bull_force);
+                output.accept(book_bull_force);
+
+                ItemStack book_devotion = new ItemStack(EpicFightItems.SKILLBOOK.get());
+                SkillBookItem.setContainingSkill(DawnDaySkills.DEVOTION, book_devotion);
+                output.accept(book_devotion);
+
                 ItemStack book_red = new ItemStack(EpicFightItems.SKILLBOOK.get());
                 SkillBookItem.setContainingSkill(DawnDaySkills.REDEMPTION, book_red);
                 output.accept(book_red);

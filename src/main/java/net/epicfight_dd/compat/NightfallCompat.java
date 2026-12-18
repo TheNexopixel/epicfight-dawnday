@@ -53,6 +53,11 @@ public class NightfallCompat implements ICompatModule {
                             (i, p) -> DawnDayAnimations.IRON_FIST_GUARD_HIT
                     ).addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST,
                             (i, p) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
+                    .addGuardMotion(
+                            DawnDayWeaponCategories.GLORIA,
+                            (i, p) -> DawnDayAnimations.GLORIA_GUARD_HIT
+                    ).addGuardBreakMotion(DawnDayWeaponCategories.GLORIA,
+                            (i, p) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
 
 
                     .addGuardMotion(
@@ -73,6 +78,8 @@ public class NightfallCompat implements ICompatModule {
 
 
                     .addAdvancedGuardMotion(DawnDayWeaponCategories.SICKLE, ((capabilityItem, pp) ->
+                            List.of(EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT1, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT2, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT3)))
+                    .addAdvancedGuardMotion(DawnDayWeaponCategories.GLORIA, ((capabilityItem, pp) ->
                             List.of(EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT1, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT2, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT3)))
 
                     .addAdvancedGuardMotion(DawnDayWeaponCategories.IRON_FIST, ((capabilityItem, pp) ->

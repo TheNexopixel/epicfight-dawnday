@@ -2,6 +2,7 @@ package net.epicfight_dd.gameasset.animation;
 
 import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.api.animation.JointTrack;
+import net.epicfight_dd.client.particle.GloriaGuardParticles;
 import net.epicfight_dd.effect.DawnDayEffects;
 import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.client.Minecraft;
@@ -324,6 +325,8 @@ public class DawnDayAnimations {
     // GLORIA
 
     public static AnimationAccessor<StaticAnimation> GLORIA_IDLE;
+    public static AnimationAccessor<StaticAnimation> GLORIA_GUARD;
+    public static AnimationAccessor<GuardAnimation> GLORIA_GUARD_HIT;
     public static AnimationAccessor<BasicAttackAnimation> GLORIA_AUTO1;
     public static AnimationAccessor<BasicAttackAnimation> GLORIA_AUTO2;
     public static AnimationAccessor<BasicAttackAnimation> GLORIA_AUTO3;
@@ -549,6 +552,7 @@ public class DawnDayAnimations {
 
     // REVENANT
     public static AnimationAccessor<StaticAnimation> REVENANT_IDLE;
+    public static AnimationAccessor<StaticAnimation> REVENANT_WALK;
     public static AnimationAccessor<BasicAttackAnimation> REVENANT_AUTO1;
     public static AnimationAccessor<BasicAttackAnimation> REVENANT_AUTO2;
     public static AnimationAccessor<BasicAttackAnimation> REVENANT_AUTO3;
@@ -972,7 +976,21 @@ public class DawnDayAnimations {
         GLORIA_IDLE = builder.nextAccessor("biped/living/gloria_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
+        GLORIA_GUARD = builder.nextAccessor("biped/living/gloria_guard", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+
+        GLORIA_GUARD_HIT = builder.nextAccessor("biped/living/gloria_guard_hit", ac ->
+                new GuardAnimation(0.12F, ac, biped)
+                        .addEvents(AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS, AnimationEvent.SimpleEvent.create(
+                                (e, s, p) -> GloriaGuardParticles.spawnShield(e.getOriginal()),
+                                AnimationEvent.Side.CLIENT
+                        ))
+        );
+
         REVENANT_IDLE = builder.nextAccessor("biped/living/revenant_idle", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+
+        REVENANT_WALK = builder.nextAccessor("biped/living/revenant_walk", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
 
         HORUS_IDLE = builder.nextAccessor("biped/living/horus_idle", ac ->
@@ -1438,6 +1456,7 @@ public class DawnDayAnimations {
                 new AttackAnimation(0.12F, 0.2F, 0.34F, 0.57F, 0.8F, DawnDayCollider.IRON_FIST_KICK, biped.get().kneeR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.5F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackPhaseProperty.HIT_SOUND,EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(2F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -1555,12 +1574,14 @@ public class DawnDayAnimations {
                         new AttackAnimation.Phase(0.0f, 0.20f, 0.23f, 0.32f, 1.11f, 0.4f, InteractionHand.MAIN_HAND, biped.get().kneeL, DawnDayCollider.IRON_FIST_KICK)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.75f))
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(2F))
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                                 .addProperty(AttackPhaseProperty.HIT_SOUND,EpicFightSounds.BLUNT_HIT_HARD.get())
                         ,
 
                         new AttackAnimation.Phase(0.5f, 0.2f, 0.68f, 0.73f, 1.1f, 5.75f, InteractionHand.MAIN_HAND, biped.get().kneeL, DawnDayCollider.IRON_FIST_KICK)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(2.92f))
                                 .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(2F))
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
                                 .addProperty(AttackPhaseProperty.HIT_SOUND,EpicFightSounds.BLUNT_HIT_HARD.get())
 
                 )
@@ -1587,6 +1608,7 @@ public class DawnDayAnimations {
                                 .addProperty(AttackPhaseProperty.SOURCE_TAG,Set.of(EpicFightDamageTypeTags.BYPASS_DODGE))
                                 .addProperty(AttackPhaseProperty.SOURCE_TAG,Set.of(EpicFightDamageTypeTags.WEAPON_INNATE))
                                 .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.KNOCKDOWN)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_UPPERCUT)
                                 .addProperty(AttackPhaseProperty.SWING_SOUND, SoundEvents.WITHER_BREAK_BLOCK)
                                 .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.setter(100.0F))
                                 .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.adder(15.2F))
@@ -2030,10 +2052,9 @@ public class DawnDayAnimations {
         HORUS_AUTO1 = builder.nextAccessor("biped/combat/horus_auto1", (accessor) ->
                 new AttackAnimation(0.12F, 0.21F, 0.3F, 0.54F, 0.8F, DawnDayCollider.HORUS_FANG_HUGE, biped.get().toolR, accessor, biped)
                         .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(4, 10, 1.0F))
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
-                        // .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
-                     //   .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
-                     //   .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
+                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AttackAnimationProperty.MOVE_VERTICAL,true)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
@@ -2047,10 +2068,13 @@ public class DawnDayAnimations {
                         ,
                         new AttackAnimation.Phase(0.5f, 0.2f, 0.55f, 0.7f, 1.3f, 0.8f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(0.9f))
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         ,
 
                         new AttackAnimation.Phase(1.0f, 0.2f, 1.0f, 1.1f, 1.3f, 5.75f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(0.9f))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
 
                 )
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -2070,6 +2094,8 @@ public class DawnDayAnimations {
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.2f))
                                 .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                                 .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(40F))
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
 
                 )
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -2081,6 +2107,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.42F, 0.65F, 1.0F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
                          .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                         //   .addProperty(AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                            .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -2102,7 +2129,8 @@ public class DawnDayAnimations {
         RUSTY_AXE_ATTACK2 = builder.nextAccessor("biped/combat/rusty_axe_attack2", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.21F, 0.7F, 0.9F, 1.0F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
-                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addEvents(
                                 AnimationEvent.InTimeEvent.create(
@@ -2116,6 +2144,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.65F, 0.79F, 0.95F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addEvents(
                                 AnimationEvent.InTimeEvent.create(
@@ -2129,6 +2158,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.67F, 0.8F, 0.95F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addEvents(
                                 AnimationEvent.InTimeEvent.create(
@@ -2154,7 +2184,8 @@ public class DawnDayAnimations {
         RUSTY_AXE_AIRSLASH = builder.nextAccessor("biped/combat/rusty_axe_airslash", (accessor) ->
                 new AirSlashAnimation(0.12F, 0.7F, 1.0F, 1.2F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(2.5F))
-                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_MOW_DOWN)
                         .addProperty(AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.1f,0.8f))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addEvents(
@@ -2168,7 +2199,8 @@ public class DawnDayAnimations {
         BRONZE_SCYTHE_ATTACK1 = builder.nextAccessor("biped/combat/bronze_scythe_attack1", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.21F, 0.88F, 1.05F, 1.15F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
-                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -2177,10 +2209,13 @@ public class DawnDayAnimations {
                         new AttackAnimation.Phase(0.0f, 0.20f, 0.58f, 0.75f, 1.7f, 0.8f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(0.7f))
                                 .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
                         ,
                         new AttackAnimation.Phase(0.6f, 0.6f, 1.4f, 1.6f, 1.7f, 5.75f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.2f))
-                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
 
                 )
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -2193,14 +2228,16 @@ public class DawnDayAnimations {
         BRONZE_SCYTHE_ATTACK3 = builder.nextAccessor("biped/combat/bronze_scythe_attack3", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.21F, 0.75F, 0.97F, 1.15F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
-                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_UPPERCUT)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         BRONZE_SCYTHE_ATTACK4 = builder.nextAccessor("biped/combat/bronze_scythe_attack4", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.21F, 0.57F, 0.75F, 0.95F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.2F))
-                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_MOW_DOWN)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -2309,6 +2346,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.48F, 0.67F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                         //   .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
@@ -2324,6 +2362,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.49F, 0.65F, 0.65F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_STAGGER)
                         //   .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
@@ -2339,6 +2378,8 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.4F, 0.65F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
+                      //  .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         //   .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
@@ -2354,6 +2395,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.21F, 0.67F, 0.87F, 1.0F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
                         .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         //   .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(23F))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
@@ -2403,10 +2445,12 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, accessor, biped,
                         new AttackAnimation.Phase(0.0f, 0.20f, 0.3f, 0.55f, 1.35f, 0.7f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(0.7f))
+                                .addProperty(AnimUtils.HIT_ANIMATION,QoLMiscAnimations.HIT_FAR)
                         ,
                         new AttackAnimation.Phase(0.9f, 0.6f, 0.9f, 1.2f, 1.3f, 5.75f, InteractionHand.MAIN_HAND, biped.get().toolR, null)
                                 .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.4f))
                                 .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.LONG)
+                                .addProperty(AnimUtils.HIT_ANIMATION,QoLMiscAnimations.HIT_FAR)
 
                 )
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
@@ -3969,6 +4013,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.2F, 0.37F, 0.55F, 0.8F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.4F))
                         .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.5F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -3982,6 +4027,7 @@ public class DawnDayAnimations {
         NIGHTINGALE_AUTO2 = builder.nextAccessor("biped/combat/nightingale_auto2", (accessor) ->
                 new BasicAttackAnimation(0.12F, 0.2F, 0.35F, 0.55F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.5F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -3989,6 +4035,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.2F, 0.35F, 0.55F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.0F))
                         .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
                         .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER,ValueModifier.adder(30f))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.5F)
                         .addProperty(AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
@@ -3998,6 +4045,7 @@ public class DawnDayAnimations {
                 new BasicAttackAnimation(0.12F, 0.2F, 0.65F, 0.85F, 1.1F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.3F))
                         .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_MOW_DOWN)
                         .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER,ValueModifier.adder(30f))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.5F)
                         .addProperty(AttackAnimationProperty.MOVE_VERTICAL,false)
@@ -4014,6 +4062,7 @@ public class DawnDayAnimations {
         NIGHTINGALE_DASH_NEW = builder.nextAccessor("biped/combat/nightingale_dash_new", (accessor) ->
                 new DashAttackAnimation(0.12F, 0.2F, 0.67F, 0.84F, 1.2F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.7F)
                         .addProperty(ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -4756,7 +4805,8 @@ public class DawnDayAnimations {
                                 .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.LONG),
 
                         new AttackAnimation.Phase(0.95f, 1.1f, 1.22f, 1.3f, 1.8f, 20f, InteractionHand.MAIN_HAND, biped.get().rootJoint, DawnDayCollider.GROUNDSLAM)
-                                .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.KNOCKDOWN)
+                                .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.NONE)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_UPPERCUT)
                                 .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE))
                                 .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.FINISHER))
                                 .addProperty(AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.BYPASS_DODGE))

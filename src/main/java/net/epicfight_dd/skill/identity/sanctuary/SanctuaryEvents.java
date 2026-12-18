@@ -1,7 +1,6 @@
-package net.epicfight_dd.skill.identity;
+package net.epicfight_dd.skill.identity.sanctuary;
 
 import net.epicfight_dd.EpicFightDawnDay;
-import net.epicfight_dd.network.SanctuaryVisualPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

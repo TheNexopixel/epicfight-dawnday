@@ -9,6 +9,7 @@ public enum DawnDayWeaponCategories implements WeaponCategory {
     CLAWS,
     HORUS_FANG,
     POLEBLADE,
+    GLORIA,
     BAT,
     GREAT_SCYTHE,
     MORNINGSTAR,

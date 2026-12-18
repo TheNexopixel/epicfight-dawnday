@@ -7,6 +7,7 @@ import net.epicfight_dd.network.DDNetworkHandler;
 import net.epicfight_dd.skill.DawnDaySkillDataKeys;
 import net.epicfight_dd.world.item.DawnDayItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -54,14 +55,13 @@ public final class KeyMapHandler {
 
         boolean active = Boolean.TRUE.equals(data.getDataValue(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get()));
         if (active) {
-            deactivate(player, data);
+            deactivate(player, patch, data);
         } else {
             activate(player, patch, data);
         }
     }
 
     private static void activate(LocalPlayer player, LocalPlayerPatch patch, SkillDataManager data) {
-        patch.playAnimationSynchronized(WingStanceAnims.WINGSTANCE_TRANSITION, 0.0F);
         data.setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), true);
 
         player.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 150.0F, 0.85F);
@@ -69,13 +69,22 @@ public final class KeyMapHandler {
         spawnRing(player);
 
         DDNetworkHandler.INSTANCE.sendToServer(new ChangeLivingModifierPacket(false));
+        patch.playAnimationSynchronized(WingStanceAnims.WINGSTANCE_TRANSITION, 0.0F);
     }
 
-    private static void deactivate(LocalPlayer player, SkillDataManager data) {
+    private static void deactivate(LocalPlayer player, LocalPlayerPatch patch, SkillDataManager data) {
         data.setDataSync(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get(), false);
         player.playSound(SoundEvents.BEACON_DEACTIVATE, 70.0F, 1.0F);
 
         DDNetworkHandler.INSTANCE.sendToServer(new ChangeLivingModifierPacket(true));
+        patch.playAnimationSynchronized(WingStanceAnims.WINGSTANCE_TRANSITION2, 0.0F);
+    }
+    public static void stopSprinting(LocalPlayer player) {
+        Options options = Minecraft.getInstance().options;
+        if (options.keySprint.isDown()) {
+            options.keySprint.setDown(options.toggleSprint().get());
+        }
+        player.setSprinting(false);
     }
 
     private static void spawnRing(LocalPlayer player) {

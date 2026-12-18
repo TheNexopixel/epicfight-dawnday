@@ -25,9 +25,14 @@ public class DawnKeymappings {
         REGISTERED_KEYMAPPINGS.add(keyMapping);
         return keyMapping;
     }
+    private static CombatKeyMapping registerCombatMouse(String description, int button, String category) {
+        CombatKeyMapping keyMapping = new CombatKeyMapping(description, InputConstants.Type.MOUSE, button, category);
+        REGISTERED_KEYMAPPINGS.add(keyMapping);
+        return keyMapping;
+    }
 
     public static final KeyMapping SWITCH_STANCE = registerCombat("WingStance Mode", InputConstants.KEY_Y, EpicFightInputCategories.COMBAT);
-
+    public static final KeyMapping DEVOTION = registerCombatMouse("key.epicfight_dd.devotion", InputConstants.MOUSE_BUTTON_MIDDLE, EpicFightInputCategories.COMBAT);
 
     @SubscribeEvent
     public static void registerKeyZ(RegisterKeyMappingsEvent event){

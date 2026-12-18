@@ -45,7 +45,8 @@ public final class DawnDaySkillBookLootModifiers {
             EpicFightDawnDay.MODID + ":redemption"
     };
     private static final String[] RAVAGER = {
-            EpicFightDawnDay.MODID + ":unstoppable"
+            EpicFightDawnDay.MODID + ":unstoppable",
+            EpicFightDawnDay.MODID + ":bull_force"
     };
     private static final String[] DIVINE_PUNISHMENT = {
             EpicFightDawnDay.MODID + ":divine_punishment",

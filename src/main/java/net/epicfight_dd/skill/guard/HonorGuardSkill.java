@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import yesman.epicfight.api.animation.AnimationManager.AnimationAccessor;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.animation.types.StaticAnimation;
+import yesman.epicfight.api.utils.LevelUtil;
 import yesman.epicfight.gameasset.EpicFightSkills;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.particle.HitParticleType;
@@ -57,24 +58,20 @@ public class HonorGuardSkill extends GuardSkill {
     public static GuardSkill.Builder createHonorGuardBuilder() {
         return new GuardSkill.Builder()
                 .addGuardMotion(WeaponCategories.FIST, (item, player) ->
-                        isFistAllowed(item, player) ? null
-                                : player.getOriginal().getMainHandItem().isEmpty()
-                                ? DawnDayAnimations.IRON_FIST_GUARD
-                                : DawnDayAnimations.IRON_FIST_GUARD_HIT)
+                        isFistAllowed(item, player) ? null : DawnDayAnimations.IRON_FIST_GUARD_HIT)
 
                 .addGuardMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_HIT)
-
+                .addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
                 .addGuardMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT)
 
-                .addGuardMotion(WeaponCategories.FIST, (item, player) ->
-                        isFistAllowed(item, player) ? null
-                                : player.getOriginal().getMainHandItem().isEmpty()
-                                ? DawnDayAnimations.IRON_FIST_GUARD
-                                : DawnDayAnimations.IRON_FIST_GUARD_HIT)
-
-                .addGuardBreakMotion(DawnDayWeaponCategories.IRON_FIST, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
-
                 .addGuardBreakMotion(DawnDayWeaponCategories.CLAWS, (item, player) -> DawnDayAnimations.HOOKCLAWS_NEUTRALIZE)
+
+                .addGuardMotion(DawnDayWeaponCategories.GLORIA, (item, player) -> DawnDayAnimations.GLORIA_GUARD_HIT)
+                .addGuardBreakMotion(DawnDayWeaponCategories.GLORIA, (item, player) -> DawnDayAnimations.IRON_FIST_GUARD_BREAK)
+
+
+
+
 
                 .setCategory(SkillCategories.GUARD)
                 .setActivateType(ActivateType.HELD)
@@ -187,13 +184,18 @@ public class HonorGuardSkill extends GuardSkill {
         boolean forbidden = hasForbiddenStrength(playerpatch);
         float staminaBefore = playerpatch.getStamina();
 
+
         boolean afforded = playerpatch.consumeForSkill(this, Skill.Resource.STAMINA, consumeAmount, !forbidden && !creative, null);
 
-        if (!creative && staminaBefore > 0.0F && playerpatch.getStamina() <= 0.0F) {
+        float threshold = Math.max(this.minStamina, 0.01F);
+        boolean broken = !creative && playerpatch.getStamina() < threshold
+                && (!forbidden || staminaBefore >= threshold);
+
+        if (!afforded && !broken) return;
+
+        if (broken) {
             this.shockwave(owner, penalty);
         }
-
-        if (!afforded) return;
 
 
         playerpatch.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, -0.05F, 0.1F);
@@ -217,6 +219,10 @@ public class HonorGuardSkill extends GuardSkill {
 
         this.addBuildup(playerpatch, event.getDamage());
         this.dealEvent(playerpatch, event, advanced);
+
+        if (broken && !forbidden) {
+            this.cancelOnServer(container, null);
+        }
     }
 
     @Override
@@ -271,10 +277,19 @@ public class HonorGuardSkill extends GuardSkill {
             target.hurtMarked = true;
         }
 
-        level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.5D, player.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5D, player.getZ(),
-                60, radius * 0.55D, 0.3D, radius * 0.5D, 0.55D);
+        LevelUtil.circleSlamFracture(player, level, origin.subtract(0.0D, 1.0D, 0.0D), radius, true, false, false);
+
+        int points = 48;
+        double speed = radius / 8.5D;
+        for (int i = 0; i < points; i++) {
+            double angle = Math.PI * 2.0D * i / points;
+            double x = Math.cos(angle);
+            double z = Math.sin(angle);
+            level.sendParticles(ParticleTypes.POOF, player.getX() + x * 0.6D, player.getY() + 0.15D,
+                    player.getZ() + z * 0.6D, 0, x, 0.02D, z, speed);
+        }
+
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8F, 1.4F);
+                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.0F, 1.1F);
     }
 }

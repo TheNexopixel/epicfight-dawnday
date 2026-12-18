@@ -8,7 +8,7 @@ import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsChargeAnimation;
 import net.epicfight_dd.gameasset.animation.types.HeatedStepsDodgeAnimation;
 import net.epicfight_dd.gameasset.animation.types.SelectiveAnimationProxy;
-import net.epicfight_dd.skill.identity.SanctuarySkill;
+import net.epicfight_dd.skill.identity.sanctuary.SanctuarySkill;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -31,6 +31,9 @@ import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.particle.EpicFightParticles;
 import yesman.epicfight.world.damagesource.EpicFightDamageTypes;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public class QoLMiscAnimations {
 
     public static AnimationAccessor<ActionAnimation> GENERIC_DEATH_1, GENERIC_DEATH_2, GENERIC_DEATH_3, GENERIC_DEATH_4,
@@ -46,6 +49,11 @@ public class QoLMiscAnimations {
     public static AnimationAccessor<ActionAnimation> HEATED_STEP_CHARGING;
     public static AnimationAccessor<DodgeAnimation> HEATED_STEP_FORWARD, HEATED_STEP_BACKWARD;
     public static AnimationAccessor<ActionAnimation> SANCTUARY_CAST;
+    public static AnimationAccessor<LongHitAnimation> HIT_PUSH_BACK;
+    public static AnimationAccessor<LongHitAnimation> HIT_FAR;
+    public static AnimationAccessor<LongHitAnimation> HIT_MOW_DOWN;
+    public static AnimationAccessor<LongHitAnimation> HIT_UPPERCUT;
+    public static AnimationAccessor<LongHitAnimation> HIT_STAGGER;
 
     public static AnimationAccessor<LongHitAnimation> BATTLE$TAFF_PARRIED;
     public static AnimationAccessor<KnockdownAnimation> DAWNDAY_KNOCKDOWN, BREAKDOWN;
@@ -59,6 +67,11 @@ public class QoLMiscAnimations {
             D_MAGIC = 13, D_SAD = 14, D_SEPUKKU = 16, D_FALL_MOB = 17, D_SHOT_MOB = 18, D_MAGIC_MOB = 27, D_WITHER_MOB = 28;
     private static final int[] PLAYER_POOL = {1, 4, 8, 9, 10, 11, 12, 15, 33,34,35};
     private static final int[] MOB_POOL = {19, 20, 11, 12, 10, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 34, 35};
+    private static final Map<LivingEntity, DamageSource> DEATH_SOURCES = new WeakHashMap<>();
+
+    public static void rememberDeathSource(LivingEntity entity, DamageSource source) {
+        DEATH_SOURCES.put(entity, source);
+    }
 
     public static void animBuild(AnimationManager.AnimationBuilder builder) {
         buildDeathSelector(builder);
@@ -116,7 +129,8 @@ public class QoLMiscAnimations {
     }
 
     private static int selectDeath(LivingEntity entity) {
-        DamageSource source = entity.getLastDamageSource();
+        DamageSource source = entity.level().isClientSide ? null : DEATH_SOURCES.remove(entity);
+        if (source == null) source = entity.getLastDamageSource();
         if (source == null) return D_DEFAULT;
 
         boolean mob = entity instanceof Mob;
@@ -244,6 +258,24 @@ public class QoLMiscAnimations {
                 new HeatedStepsDodgeAnimation(0.12F, 0.9F, ac, 0.9F, 1.0F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)
                         .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.1F, 0.4F))
+        );
+
+        HIT_PUSH_BACK = builder.nextAccessor("biped/combat/hit_short", ac ->
+                new LongHitAnimation(0.08F, ac, Armatures.BIPED));
+
+        HIT_FAR = builder.nextAccessor("biped/combat/hit_far", ac ->
+                new LongHitAnimation(0.08F, ac, Armatures.BIPED));
+
+        HIT_STAGGER = builder.nextAccessor("biped/combat/hit_stagger", ac ->
+                new LongHitAnimation(0.08F, ac, Armatures.BIPED));
+
+        HIT_MOW_DOWN = builder.nextAccessor("biped/combat/hit_mow_down", ac ->
+                new LongHitAnimation(0.08F, ac, Armatures.BIPED));
+
+        HIT_UPPERCUT = builder.nextAccessor("biped/combat/hit_uppercut", ac ->
+                new LongHitAnimation(0.08F, ac, Armatures.BIPED)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.1F, 0.74F))
         );
     }
 

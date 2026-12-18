@@ -10,9 +10,11 @@ import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.epicfight_dd.gameasset.animation.QoLMiscAnimations;
 import net.epicfight_dd.skill.dodge.HeatedStepsSkill;
 import net.epicfight_dd.skill.guard.HonorGuardSkill;
+import net.epicfight_dd.skill.identity.DevotionSkill;
 import net.epicfight_dd.skill.identity.GorgedBulwarkSkill;
 import net.epicfight_dd.skill.identity.RedemptionSkill;
-import net.epicfight_dd.skill.identity.SanctuarySkill;
+import net.epicfight_dd.skill.identity.bull_force.BullForceSkill;
+import net.epicfight_dd.skill.identity.sanctuary.SanctuarySkill;
 import net.epicfight_dd.skill.mover.AirDashSkill;
 import net.epicfight_dd.skill.passive.*;
 import net.epicfight_dd.skill.passive.unstoppable.UnstoppableSkill;
@@ -47,6 +49,8 @@ public class DawnDaySkills {
 
     // IDENTITY
 
+    public static Skill BULL_FORCE;
+    public static Skill DEVOTION;
     public static Skill REDEMPTION;
     public static Skill SANCTUARY;
     public static Skill GORGED_BULWARK;
@@ -55,10 +59,12 @@ public class DawnDaySkills {
 
     public static Skill HONOR_GUARD;
 
+    // DODGE
+
+    public static Skill HEATED_STEPS;
     // MOVER
 
     public static Skill AIR_DASH;
-    public static Skill HEATED_STEPS;
 
     // PASSIVE
 
@@ -121,7 +127,15 @@ public class DawnDaySkills {
     public static void buildSkillEvent(SkillBuildEvent build){
         SkillBuildEvent.ModRegistryWorker modRegistry = build.createRegistryWorker(EpicFightDawnDay.MODID);
 
+        DEVOTION = modRegistry.build("devotion", DevotionSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setResource(Skill.Resource.COOLDOWN)
+                        .setCategory(SkillCategories.IDENTITY));
 
+        BULL_FORCE = modRegistry.build("bull_force", BullForceSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setResource(Skill.Resource.COOLDOWN)
+                        .setCategory(SkillCategories.IDENTITY));
         HONOR_GUARD = modRegistry.build("honor_guard", HonorGuardSkill::new,
                 HonorGuardSkill.createHonorGuardBuilder());
 

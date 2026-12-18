@@ -1,6 +1,6 @@
-package net.epicfight_dd.network;
+package net.epicfight_dd.skill.identity.sanctuary;
 
-import net.epicfight_dd.client.particle.SanctuaryParticles;
+import net.epicfight_dd.network.DDNetworkHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;

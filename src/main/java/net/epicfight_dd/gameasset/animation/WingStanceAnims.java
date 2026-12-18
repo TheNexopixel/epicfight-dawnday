@@ -1,5 +1,6 @@
 package net.epicfight_dd.gameasset.animation;
 
+import net.epicfight_dd.api.animation.AnimUtils;
 import net.epicfight_dd.client.sound.DawnDaySounds;
 import net.minecraft.world.InteractionHand;
 import yesman.epicfight.api.animation.AnimationManager;
@@ -8,6 +9,7 @@ import yesman.epicfight.api.animation.property.AnimationProperty;
 import yesman.epicfight.api.animation.types.*;
 import yesman.epicfight.api.utils.TimePairList;
 import yesman.epicfight.api.utils.math.ValueModifier;
+import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.gameasset.ColliderPreset;
 import yesman.epicfight.gameasset.EpicFightSounds;
@@ -24,6 +26,7 @@ public class WingStanceAnims {
     public static AnimationManager.AnimationAccessor<MovementAnimation> WINGSTANCE_RUN;
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> WINGSTANCE_TRANSITION;
+    public static AnimationManager.AnimationAccessor<StaticAnimation> WINGSTANCE_TRANSITION2;
 
     public static AnimationManager.AnimationAccessor<BasicAttackAnimation> WINGSTANCE_ATTACK_1;
     public static AnimationManager.AnimationAccessor<BasicAttackAnimation> WINGSTANCE_ATTACK_2;
@@ -56,40 +59,45 @@ public class WingStanceAnims {
 
         WINGSTANCE_SKILL1 = builder.nextAccessor("biped/skill/wingstance/wingstance_skill1", (accessor) ->
                 new AttackAnimation(0.12F, accessor, biped,
-                        new AttackAnimation.Phase(0.0f, 0.2f, 0.55f, 0.8f, 2.0f, 0.81f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
+                        new AttackAnimation.Phase(0.0f, 0.3f, 0.38f, 0.56f, 2.0f, 0.8f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, DawnDaySounds.Milady_light_slash.get())
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.18f)),
 
-                        new AttackAnimation.Phase(0.81f, 0.87f, 1.10f, 1.4f, 2.0f,1.41f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
+                        new AttackAnimation.Phase(0.8f, 0.3f, 0.91f, 1.05f, 2.0f,1.4f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, DawnDaySounds.Milady_heavy_slash.get())
                                 .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER,ValueModifier.adder(15.55f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.57f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.LONG)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get()),
-                        new AttackAnimation.Phase(1.61f, 1.6f, 1.70f, 1.95f, 2.2f, 20f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK),
+                        new AttackAnimation.Phase(1.41f, 0.3f, 1.4f, 1.55f, 2.0f, 20f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(2.25f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.LONG)
+                                .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
                                 .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND,EpicFightSounds.WHOOSH_SHARP.get())
                 )
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.3F)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,false)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,false)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(0.34f,0.93f))
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
 
         WINGSTANCE_SKILL2 = builder.nextAccessor("biped/skill/wingstance/wingstance_skill2", (accessor) ->
-                new AttackAnimation(0.12F, 0.6F, 0.65F, 1.12F, 1.8F, null, biped.get().toolR, accessor, biped)
+                new AttackAnimation(0.12F, 0.5F, 0.41F, 0.95F, 1.2F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, DawnDaySounds.piercing_fang.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER,ValueModifier.adder(33.33f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier(1.9f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE,StunType.KNOCKDOWN)
+                        .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_FAR)
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
 
 
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.6F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,true)
-                        .addProperty(AnimationProperty.ActionAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.1F,1.1F))
+                        .addProperty(AnimationProperty.ActionAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.0F,0.75F))
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
 
@@ -98,8 +106,15 @@ public class WingStanceAnims {
                 new StaticAnimation(false,accessor,biped)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
                         .addProperty(AnimationProperty.StaticAnimationProperty.RESET_LIVING_MOTION, LivingMotions.ALL)
-                        .addState(EntityState.INACTION, true)
-                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER,(s,r,p,f,k)-> 0.69f)
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+
+
+        );
+        WINGSTANCE_TRANSITION2 = builder.nextAccessor("biped/skill/wingstance/wingstance_transition2", accessor ->
+                new StaticAnimation(false,accessor,biped)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
+                        .addProperty(AnimationProperty.StaticAnimationProperty.RESET_LIVING_MOTION, LivingMotions.ALL)
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
 
 
         );

@@ -1,7 +1,5 @@
-package net.epicfight_dd.network;
+package net.epicfight_dd.skill.identity.sanctuary;
 
-import net.epicfight_dd.skill.identity.SanctuaryEvents;
-import net.epicfight_dd.skill.identity.SanctuarySkill;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;

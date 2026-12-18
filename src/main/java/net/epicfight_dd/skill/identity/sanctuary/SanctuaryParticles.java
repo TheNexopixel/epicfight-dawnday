@@ -1,8 +1,7 @@
-package net.epicfight_dd.client.particle;
+package net.epicfight_dd.skill.identity.sanctuary;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.api.animation.JointTrack;
-import net.epicfight_dd.network.SanctuaryVisualPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;

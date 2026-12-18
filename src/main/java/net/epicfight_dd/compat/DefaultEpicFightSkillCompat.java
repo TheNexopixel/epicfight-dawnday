@@ -41,6 +41,12 @@ public class DefaultEpicFightSkillCompat {
                     (i, p) -> Animations.GREATSWORD_GUARD_BREAK);
 
             builder.addGuardMotion(
+                    DawnDayWeaponCategories.GLORIA,
+                    (i, p) -> DawnDayAnimations.GLORIA_GUARD_HIT
+            ).addGuardBreakMotion(DawnDayWeaponCategories.GLORIA,
+                    (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED);
+
+            builder.addGuardMotion(
                     DawnDayWeaponCategories.CLAWS,
                     (i, p) -> DawnDayAnimations.HOOKCLAWS_GUARD_HIT
             ).addGuardBreakMotion(DawnDayWeaponCategories.CLAWS,
@@ -318,6 +324,7 @@ public class DefaultEpicFightSkillCompat {
         icon.registerCategory(DawnDayWeaponCategories.LIGHT_GREATSWORD, new ItemStack(DawnDayItems.IRON_LIGHT_GREATSWORD.get()));
         icon.registerCategory(DawnDayWeaponCategories.RITUS_DAGGER, new ItemStack(DawnDayItems.BLOOD_RITUS_DAGGER.get()));
         icon.registerCategory(DawnDayWeaponCategories.FLORETT, new ItemStack(DawnDayItems.IRON_FLORETT.get()));
+        icon.registerCategory(DawnDayWeaponCategories.GLORIA, new ItemStack(DawnDayItems.GLORIA.get()));
         icon.registerCategory(DawnDayWeaponCategories.SICKLE, new ItemStack(DawnDayItems.IRON_SICKLE.get()));
         icon.registerCategory(DawnDayWeaponCategories.HORUS_FANG, new ItemStack(DawnDayItems.HORUS_FANG.get()));
         icon.registerCategory(DawnDayWeaponCategories.POLEBLADE, new ItemStack(DawnDayItems.POLEBLADE.get()));

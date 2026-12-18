@@ -11,7 +11,6 @@ import  net.shelmarow.combat_evolution.execution.ExecutionTypeManager.Type;
 import yesman.epicfight.gameasset.Armatures;
 
 import java.util.Map;
-@SuppressWarnings({"removal", "deprecation"})
 public class DawnDayExecution_TYPES {
 
 
@@ -123,6 +122,7 @@ public class DawnDayExecution_TYPES {
             new Vec3(2.55, 0.0F, 0.0F), 0.0F, 130,
             Map.of(Armatures.BIPED.registryName(), QoLMiscAnimations.DEATH_MOB_GENERIC11)
     );
+    /*
     public static final Type TEST_ASSASINATION = ExecutionTypeManager.creatAssassinationType(
             ResourceLocation.fromNamespaceAndPath(EpicFightDawnDay.MODID,"test_assasination"),
             DawnDayExecAnims.POLEBLADE_EXECUTE,
@@ -130,6 +130,8 @@ public class DawnDayExecution_TYPES {
             new Vec3(2.55, 0.0F, 0.0F), 0.0F, 70,
             Map.of(Armatures.BIPED.registryName(), QoLMiscAnimations.DEATH_MOB_GENERIC11)
     );
+
+     */
 
 
 

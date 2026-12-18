@@ -1,5 +1,6 @@
 {
   "attribute.name.epicfight_dd.healing": "Incoming Healing",
+  "attribute.name.epicfight_dd.healing.skillbook_tooltip": "Incoming Healing of all Health Sources",
   "creativetab.dawn_day_tab" : "Epic Fight Dawn Day",
   "painting.epicfight_dd.cultist.title": "Blood Ritus Cultist",
   "painting.epicfight_dd.cultist.author": "Nexo",
@@ -169,6 +170,14 @@
   "message.epicfight_dd.sanctuary.broken": "Your sanctuary was shattered.",
   "message.epicfight_dd.sanctuary.interrupted": "Sanctuary interrupted.",
   "message.epicfight_dd.sanctuary.expired": "Your Sanctuary fades...",
+  "key.epicfight_dd.devotion": "Skill Activate",
+  "skill.epicfight_dd.devotion": "Devotion",
+  "skill.epicfight_dd.devotion.tooltip": "Hold the middle mouse button to activate.\n\nAll Entites in the near proximity have up to 70% reduced attack power. Reduced by armor. Half of it is added to your own.\n\nDrains stamina while active and regenerates some when you kill something.",
+  "message.epicfight_dd.devotion.no_target": "Nothing to mark nearby.",
+  "message.epicfight_dd.devotion.no_stamina": "Insufficient stamina.",
+  "skill.epicfight_dd.bull_force": "Bull Force",
+  "skill.epicfight_dd.bull_force.tooltip": "Hold the middle mouse button to unleash a shockwave that damages, stuns and pushes back nearby enemies in exchange for stamina.\n\nBlast Protection increases its power.\n\nYou take 50% less explosion damage and are not pushed by explosions.",
+  "message.epicfight_dd.bull_force.no_stamina": "Insufficient stamina.",
 
   "item.epicfight_dd.bronze_scythe": "Bronze Scythe",
   "item.epicfight_dd.needle": "Needle",

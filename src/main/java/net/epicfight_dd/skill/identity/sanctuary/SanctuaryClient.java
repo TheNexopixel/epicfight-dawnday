@@ -1,8 +1,7 @@
-package net.epicfight_dd.skill.identity;
+package net.epicfight_dd.skill.identity.sanctuary;
 
 import net.epicfight_dd.EpicFightDawnDay;
 import net.epicfight_dd.network.DDNetworkHandler;
-import net.epicfight_dd.network.SanctuaryPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.api.distmarker.Dist;

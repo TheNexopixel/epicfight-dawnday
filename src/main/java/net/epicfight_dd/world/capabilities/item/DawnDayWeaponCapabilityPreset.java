@@ -1007,7 +1007,7 @@ public class DawnDayWeaponCapabilityPreset {
 
     public static final Function<Item, CapabilityItem.Builder> GLORIA = (item) ->
             WeaponCapability.builder()
-                    .category(DawnDayWeaponCategories.IRON_FIST)
+                    .category(DawnDayWeaponCategories.GLORIA)
                     .styleProvider((pp) -> CapabilityItem.Styles.TWO_HAND)
                     .collider(DawnDayCollider.GLORIA)
                     .swingSound(EpicFightSounds.WHOOSH.get())
@@ -1026,7 +1026,7 @@ public class DawnDayWeaponCapabilityPreset {
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.GLORIA_IDLE)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.IRON_FIST_WALK)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, DawnDayAnimations.IRON_FIST_GUARD);
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, DawnDayAnimations.GLORIA_GUARD);
 
     public static final Function<Item, CapabilityItem.Builder> REVENANT = (item) ->
             WeaponCapability.builder()
@@ -1047,7 +1047,7 @@ public class DawnDayWeaponCapabilityPreset {
                             DawnDayAnimations.GRIMM_AIRSLASH
                     )
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, DawnDayAnimations.REVENANT_IDLE)
-                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, Animations.BIPED_WALK_GREATSWORD)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, DawnDayAnimations.REVENANT_WALK)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, Animations.BIPED_RUN_GREATSWORD)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, Animations.GREATSWORD_GUARD);
 

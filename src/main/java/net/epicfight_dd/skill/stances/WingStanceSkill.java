@@ -1,5 +1,6 @@
 package net.epicfight_dd.skill.stances;
 
+import net.epicfight_dd.client.input.KeyMapHandler;
 import net.epicfight_dd.gameasset.animation.WingStanceAnims;
 import net.epicfight_dd.network.DDNetworkHandler;
 import net.epicfight_dd.network.ServerBoundSkillResourceConsumePacket;
@@ -28,16 +29,26 @@ public class WingStanceSkill extends Skill {
 
         var data_manager = container.getDataManager();
 
+        listener.addEventListener(PlayerEventListener.EventType.MOVEMENT_INPUT_EVENT, EVENT_UUID, (event) -> {
+            if (!data_manager.hasData(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get())) return;
+            if (!Boolean.TRUE.equals(data_manager.getDataValue(DawnDaySkillDataKeys.SPECIAL_STANCE_ACTIVATE.get()))) return;
 
+            KeyMapHandler.stopSprinting(event.getPlayerPatch().getOriginal());
+        });
         listener.addEventListener(PlayerEventListener.EventType.SKILL_CAST_EVENT, EVENT_UUID, (event) -> {
 
-            boolean sprintSpecial = (event.getPlayerPatch().getOriginal().isSprinting());
-            boolean crouchspecial = (event.getPlayerPatch().getOriginal().isCrouching());
+            var original = event.getPlayerPatch().getOriginal();
+            boolean airSpecial = !original.onGround()
+                    && !original.isInWater()
+                    && !original.onClimbable()
+                    && !original.isFallFlying()
+                    && !original.getAbilities().flying;
+
             boolean innate = event.getSkillContainer().getSkill().getCategory() == SkillCategories.WEAPON_INNATE;
 
 
             int innateStackCount = container.getExecutor().getSkill(SkillSlots.WEAPON_INNATE).getStack();
-            Skill innateSkill = container.getExecutor().getSkill(SkillSlots.WEAPON_INNATE).getSkill();
+         //   Skill innateSkill = container.getExecutor().getSkill(SkillSlots.WEAPON_INNATE).getSkill();
             boolean canActivate = innateStackCount >= 1 || container.getExecutor().getOriginal().isCreative();
             boolean isInWingStance = false;
 
@@ -48,33 +59,15 @@ public class WingStanceSkill extends Skill {
             if (!isInWingStance) return;
             if (!(innate && canActivate)) return;
 
-            if (crouchspecial) {
-                if (container.sendCastRequest((LocalPlayerPatch) container.getExecutor(),
-                        ClientEngine.getInstance().controlEngine).isExecutable()) {
+            if (airSpecial && event.getPlayerPatch().getEntityState().canUseSkill()) {
+                event.getPlayerPatch().playAnimationSynchronized(WingStanceAnims.WINGSTANCE_SKILL2, 0.0f);
 
-                    event.getPlayerPatch().playAnimationSynchronized(WingStanceAnims.WINGSTANCE_SKILL2, 0.0f);
-
-                    if (!event.getPlayerPatch().getOriginal().isCreative()) {
-                        DDNetworkHandler.INSTANCE.sendToServer(new ServerBoundSkillResourceConsumePacket(1));
-                    }
-
-                    event.setCanceled(true);
-                    return;
+                if (!original.isCreative()) {
+                    DDNetworkHandler.INSTANCE.sendToServer(new ServerBoundSkillResourceConsumePacket(1));
                 }
-            }
-            if (sprintSpecial) {
-                if (container.sendCastRequest((LocalPlayerPatch) container.getExecutor(),
-                        ClientEngine.getInstance().controlEngine).isExecutable()) {
 
-                    event.getPlayerPatch().playAnimationSynchronized(WingStanceAnims.WINGSTANCE_CROUCH_ATTACK, 0.0f);
-
-                    if (!event.getPlayerPatch().getOriginal().isCreative()) {
-                        DDNetworkHandler.INSTANCE.sendToServer(new ServerBoundSkillResourceConsumePacket(1));
-                    }
-
-                    event.setCanceled(true);
-                    return;
-                }
+                event.setCanceled(true);
+                return;
             }
             if (container.sendCastRequest((LocalPlayerPatch) container.getExecutor(),
                     ClientEngine.getInstance().controlEngine).isExecutable()) {
@@ -96,6 +89,7 @@ public class WingStanceSkill extends Skill {
         super.onRemoved(container);
 
         container.getExecutor().getEventListener().removeListener(PlayerEventListener.EventType.SKILL_CAST_EVENT, EVENT_UUID);
+        container.getExecutor().getEventListener().removeListener(PlayerEventListener.EventType.MOVEMENT_INPUT_EVENT, EVENT_UUID);
 
     }
 

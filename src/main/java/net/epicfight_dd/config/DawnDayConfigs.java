@@ -20,6 +20,11 @@ public class DawnDayConfigs {
                         .comment("Enable Death Sound Effect (Default: true)")
                         .define("deathsound", true);
 
+        public static final ForgeConfigSpec.BooleanValue ENABLE_CUSTOM_STUN_ANIMATIONS =
+                BUILDER
+                        .comment("Enable Custom Stun Animation. Be Aware by disabling this, things may not work well. (Default: true)")
+                        .define("custom_stun", true);
+
         public static final ForgeConfigSpec.BooleanValue ENABLE_DEATH_PARTICLES =
                 BUILDER
                         .comment("Enables the Particles on DawnDays Custom Death Animations (Default: false)")

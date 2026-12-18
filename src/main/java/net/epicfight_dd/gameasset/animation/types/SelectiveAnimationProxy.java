@@ -26,14 +26,25 @@ public class SelectiveAnimationProxy extends StaticAnimation {
 
     @Override
     public void begin(LivingEntityPatch<?> entitypatch) {
+        if (entitypatch.isLogicalClient() && isAlreadyPlaying(entitypatch)) return;
+
         super.begin(entitypatch);
 
-        // Determine which animation at the start
         int selectedIndex = this.selector.apply(entitypatch);
-
         selectedIndex = Math.max(0, Math.min(selectedIndex, this.animationsInEachState.size() - 1));
+        AssetAccessor<? extends StaticAnimation> selected = this.animationsInEachState.get(selectedIndex);
 
-        entitypatch.getAnimator().playAnimation(this.animationsInEachState.get(selectedIndex), 0.0F);
+        if (entitypatch.isLogicalClient()) {
+            entitypatch.getAnimator().playAnimation(selected, 0.0F);
+        } else {
+            entitypatch.playAnimationSynchronized(selected, 0.0F);
+        }
+    }
+
+    private boolean isAlreadyPlaying(LivingEntityPatch<?> entitypatch) {
+        AssetAccessor<? extends StaticAnimation> current =
+                entitypatch.getAnimator().getPlayerFor(null).getRealAnimation();
+        return this.animationsInEachState.stream().anyMatch(animation -> animation.equals(current));
     }
 
     @Override
