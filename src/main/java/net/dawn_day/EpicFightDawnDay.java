@@ -91,6 +91,11 @@ public class EpicFightDawnDay {
             PackLocationInfo packLocation = new PackLocationInfo("Slam High Pitch", Component.translatable("pack.Slam High Pitch.title"), PackSource.BUILT_IN, Optional.empty());
             addPack(event, resourcePath, packLocation);
 
+            Path ddtrailspath = ModList.get().getModFileById(EpicFightDawnDay.MOD_ID).getFile().findResource("packs/16xTrails");
+
+            PackLocationInfo ddtrailpackLocation = new PackLocationInfo("16xTrails", Component.translatable("pack.16xTrails.title"), PackSource.BUILT_IN, Optional.empty());
+            addPack(event, ddtrailspath, ddtrailpackLocation);
+
             Path WEAPON3D = ModList.get().getModFileById(EpicFightDawnDay.MOD_ID).getFile().findResource("packs/DawnDay3D Weapon Pack");
             PackLocationInfo dd3d = new PackLocationInfo("DawnDay3D Weapon Pack", Component.translatable("pack.DawnDay3D Weapon Pack.title"), PackSource.BUILT_IN, Optional.empty());
             addPack(event, WEAPON3D, dd3d);

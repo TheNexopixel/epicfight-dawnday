@@ -58,6 +58,7 @@ public class AnimUtils {
 
         return AnimationEvent.InTimeEvent.create(
                 startTime,
+
                 (livingEntityPatch, assetAccessor, animationParameters) -> {
 
                     if (!livingEntityPatch.isLastAttackSuccess()) {

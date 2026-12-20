@@ -32,10 +32,20 @@ public final class DawnDayItems {
             ));
 
     public static final DeferredItem<Item> BONECUTTING_SAW =
-            REGISTRY.register("bonecutting_saw", () -> new SwordItem(Tiers.NETHERITE,
-                    new Item.Properties().attributes(SwordItem.createAttributes(Tiers.NETHERITE, 2, -2.8f)).stacksTo(1)
-                            .rarity(Rarity.EPIC)
-                            .durability(3680)));
+            REGISTRY.register("bonecutting_saw",() -> new DawnDayTooltips(Tiers.NETHERITE,1,-2.8f,
+                            new Item.Properties().stacksTo(1)
+                                    .rarity(Rarity.EPIC)
+                                    .durability(3680),
+                            new TooltipLine(
+                                    "tooltip.epicfight_dd.bonecutting_saw_text1",
+                                    ChatFormatting.WHITE,
+                                    ChatFormatting.ITALIC),
+                            new TooltipLine(
+                                    "tooltip.epicfight_dd.bonecutting_saw_text2",
+                                    ChatFormatting.GRAY)
+                    )
+
+            );
 
     public static final DeferredItem<Item> POLEBLADE =
             REGISTRY.register("poleblade", () -> new DawnDayTooltips(

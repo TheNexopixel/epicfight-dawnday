@@ -8,7 +8,7 @@ minecraft = "1.21.1"
 parchmentMappings = "2024.11.17"
 
 # NeoForge
-neoforge = "21.1.220"
+neoforge = "21.1.265"
 neoforgeRange = "[21,)"
 moddevgradle = "2.0.134"
 neoform = "1.21.1-20240808.144430"
@@ -21,7 +21,7 @@ mcSafeResources = "0.0.2"
 modPublish = "1.1.0"
 
 # Dependencies
-epic-fight = "21.17.2-mc1.21.1-neoforge"
+epic-fight = "21.17.3.1-mc1.21.1-neoforge"
 epicskills = "21.3.1-1.21.1"
 dummy = "1.21-2.0.12-neoforge"
 moonlight = "1.21-2.29.33-neoforge"

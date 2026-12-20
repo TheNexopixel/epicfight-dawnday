@@ -31,7 +31,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.HALBERD_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.IUDEX_HALBERD_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, DawnDayAnimations.IUDEX_HALBERD_RUN)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.SPEARING_STRIKE.get())
     );
 
@@ -40,7 +40,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.BATTLESTAFF_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN_SPEAR)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.SKULL_RUPTURE.get())
     );
 
@@ -49,7 +49,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.BATTLESTAFF_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN_SPEAR)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.GROUNDSLAM.get())
     );
 
@@ -60,7 +60,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.WALK, Animations.BIPED_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN)
             .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SWORD_GUARD)
-            .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.QUICK_RUSH.get())
+            .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.QUICK_STEP.get())
     );
 
     public static final DeferredMoveset HERB_SICKLE_2H = REGISTRY.registerMoveset("herb_sickle_2h", () -> Moveset.builder()
@@ -75,7 +75,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.STEELAXE_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.MILADY_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN_SPEAR)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.SPEARING_STRIKE.get())
     );
 
@@ -95,7 +95,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.WALK, Animations.BIPED_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN)
             .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SWORD_GUARD)
-            .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.IMPAILING_THRUST.get())
+            .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.QUICK_RUSH.get())
     );
 
     public static final DeferredMoveset KNIFE_2H = REGISTRY.registerMoveset("knife_2h", () -> Moveset.builder()
@@ -193,7 +193,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.IUDEX_HALBERD_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.IUDEX_HALBERD_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, DawnDayAnimations.IUDEX_HALBERD_RUN)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.GENTLE_NUDGE.get()));
 
     public static final DeferredMoveset IUDEX_HALBERD_2H = REGISTRY.registerMoveset("iudex_halberd_2h", () -> Moveset.builder()
@@ -201,7 +201,7 @@ public final class DawnDayMovesets
             .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.IUDEX_HALBERD_IDLE)
             .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.IUDEX_HALBERD_WALK)
             .addLivingMotionModifier(LivingMotions.RUN, DawnDayAnimations.IUDEX_HALBERD_RUN)
-            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SPEAR_GUARD)
+            .addLivingMotionModifier(LivingMotions.BLOCK, Animations.GREATSWORD_GUARD)
             .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.CHAMPIONS_MIGHT.get()));
 
     public static final DeferredMoveset POLEBLADE_2H = REGISTRY.registerMoveset("poleblade_2h", () -> Moveset.builder()
@@ -284,7 +284,7 @@ public final class DawnDayMovesets
                         .addLivingMotionModifier(LivingMotions.RUN, Animations.BIPED_RUN_LONGSWORD)
                         .addLivingMotionModifier(LivingMotions.BLOCK, Animations.LONGSWORD_GUARD)
                         .addLivingMotionModifier(LivingMotions.DEATH, QoLMiscAnimations.EXPRESSIVE_DEATH)
-                        .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.PIERCING_FANG.get())
+                        .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.PIERCING_STRIKE.get())
                         .setPassiveSkill(DawnDaySkills.WINGSTANCE)
         );
 
@@ -329,7 +329,7 @@ public final class DawnDayMovesets
                         .addLivingMotionModifier(LivingMotions.IDLE, DawnDayAnimations.MILADY_TWOHANDED_IS_IDLE)
                         .addLivingMotionModifier(LivingMotions.WALK, DawnDayAnimations.MILADY_TWOHANDED_WALK)
                         .addLivingMotionModifier(LivingMotions.BLOCK, Animations.SWORD_GUARD)
-                        .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.QUICK_RUSH.get())
+                        .addInnateSkill((itemStack, playerPatch) -> DawnDaySkills.PIERCING_STRIKE.get())
         );
 
         public static final DeferredMoveset LIGHT_GREATSWORD_2H = REGISTRY.registerMoveset("light_greatsword_2h",
