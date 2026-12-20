@@ -1,0 +1,18 @@
+{
+  "consumption": 10.0,
+  "break_cooldown": 20.0,
+  "stamina_cost": 6.0,
+  "radius": 5.0,
+  "bonus_radius": 2.0,
+  "damage": 3.0,
+  "strong_damage": 8.0,
+  "attack_scale": 0.2,
+  "strong_attack_scale": 0.6,
+  "push": 1.5,
+  "strong_push": 0.6,
+  "neutralize_push": 0.15,
+  "strong_levels": 12,
+  "neutralize_range": 2.5,
+  "boss_health": 150.0,
+  "explosion_resistance": 0.5
+}

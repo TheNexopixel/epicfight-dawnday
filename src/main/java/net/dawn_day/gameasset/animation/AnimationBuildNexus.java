@@ -1,9 +1,6 @@
 package net.dawn_day.gameasset.animation;
 
-
-
-import net.dawn_day.gameasset.animation.optional.DawnDayExecAnims;
-import net.dawn_day.gameasset.animation.optional.WoMCompatAnimations;
+import net.dawn_day.gameasset.animation.execution.DawnDayExecAnims;
 import net.neoforged.fml.ModList;
 import net.shelmarow.combat_evolution.CombatEvolution;
 import reascer.wom.main.WeaponsOfMinecraft;
@@ -16,19 +13,20 @@ public class AnimationBuildNexus {
     public static void buildAnimations(AnimationManager.AnimationBuilder builder) {
 
         DawnDayAnimations.build(builder); // use this builder from this and put it there
-        QoLMiscAnimations.animBuild(builder);
+
+
+            QoLMiscAnimations.animBuild(builder);
+
+
         WingStanceAnims.build(builder);
 
-        if(ModList.get().isLoaded(CombatEvolution.MOD_ID)) {
+        if (ModList.get().isLoaded(CombatEvolution.MOD_ID)) {
             DawnDayExecAnims.build(builder);
         }
-
-
         if (ModList.get().isLoaded(WeaponsOfMinecraft.MODID)) {
             WoMCompatAnimations.build(builder);
         }
-
-
     }
+
 
 }

@@ -1,22 +1,27 @@
 package net.dawn_day.skill.weapon_innate;
 
+import yesman.epicfight.api.event.EntityEventListener;
+import yesman.epicfight.api.event.EpicFightEventHooks;
+
+import net.dawn_day.client.sound.DawnDaySounds;
 import net.dawn_day.gameasset.animation.QoLMiscAnimations;
-import net.dawn_day.registry.entries.DawnDaySounds;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import yesman.epicfight.api.animation.AnimationPlayer;
-import yesman.epicfight.api.event.EntityEventListener;
-import yesman.epicfight.api.event.EpicFightEventHooks;
-import yesman.epicfight.api.event.IdentifierProvider;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.SimpleWeaponInnateSkill;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 
+import java.util.UUID;
+
 
 public class SkullRuptureSkill extends SimpleWeaponInnateSkill {
+
+    private static final UUID EVENT_UUID = UUID.fromString("14f18523-752f-46ca-9f40-40aba3ad25f0");
+    private static final UUID PP_UUID = UUID.fromString("24a1145e-53da-42fa-bdc8-16da30e34217");
 
     public SkullRuptureSkill(Builder builder) {
         super(builder);
@@ -24,9 +29,11 @@ public class SkullRuptureSkill extends SimpleWeaponInnateSkill {
 
 
     @Override
-    public void onInitiate(SkillContainer container, EntityEventListener listener) {
-        super.onInitiate(container, listener);
-        listener.registerEvent(EpicFightEventHooks.Entity.DELIVER_DAMAGE_INCOME, event -> {
+    public void onInitiate(SkillContainer container, EntityEventListener eventListener) {
+        super.onInitiate(container, eventListener);
+
+        eventListener.registerEvent(EpicFightEventHooks.Entity.DELIVER_DAMAGE_INCOME, (event) -> {
+
             if (event.getTarget() instanceof ServerPlayer targetPlayer) {
 
                 ServerPlayerPatch targetPatch = EpicFightCapabilities.getServerPlayerPatch(targetPlayer);
@@ -39,28 +46,27 @@ public class SkullRuptureSkill extends SimpleWeaponInnateSkill {
                 if (isInExecution) {
                     if (targetPatch != null) {
                         try {
-                            listener.registerEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, (evt) -> {
+                            targetPatch.getEventListener().registerEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, (evt) -> {
                                 if (evt.isParried()) {
                                     serverPlayerPatch.playAnimationSynchronized(QoLMiscAnimations.BATTLE$TAFF_PARRIED,0.1f);
 
                                     serverPlayerPatch.getOriginal().level().playSound(
                                             null,
                                             serverPlayerPatch.getOriginal().getOnPos(),
-                                            DawnDaySounds.GUARD_BREAK.get()
+                                            DawnDaySounds.guard_break.get()
                                             , SoundSource.PLAYERS,
                                             100f,
                                             1f
-                                    );
+                                            );
 
                                 }
 
-                                MinecraftServer server = evt.getEntityPatch().getOriginal().getServer();
-                                if (server == null) return;
+                                MinecraftServer server = targetPatch.getOriginal().server;
                                 int curr_tick_cnt = server.getTickCount();
                                 server.tell(new TickTask(curr_tick_cnt + 20, () ->
-                                        listener.removeListenersBelongTo(IdentifierProvider.constant("lol"))));
+                                        targetPatch.getEventListener().removeListenersBelongTo(this)));
 
-                            }, IdentifierProvider.constant("lol"));
+                            }, this);
 
                         } catch (Exception e) {
                             throw new RuntimeException(e);
@@ -70,6 +76,8 @@ public class SkullRuptureSkill extends SimpleWeaponInnateSkill {
 
 
             }
+
+
         }, this);
 
     }

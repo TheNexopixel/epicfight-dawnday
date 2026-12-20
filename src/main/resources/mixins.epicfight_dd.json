@@ -5,10 +5,16 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "HeatedStepsEmergencyEscapeMixin",
+    "DreadfulBusterSkillRequirementMixin",
     "DreadFullBusterMixin",
-    "PlayerPatchMixin"
+    "EpicFightExtraMixin",
+    "PlayerPatchMixin",
+    "GorgedBulwarkMixin",
+    "TimeTravelMixin",
+    "WeaponCapabilityBuilderMixin"
   ],
-  "client": [],
+  "client": ["HeatedStepsInputMixin"],
   "injectors": {
     "defaultRequire": 1
   }

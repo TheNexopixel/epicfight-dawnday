@@ -1,32 +1,33 @@
 package net.dawn_day.events;
 
-
-import net.dawn_day.EpicFightDawnDay;
-import net.dawn_day.registry.entries.DawnDayItems;
+import net.dawn_day.world.item.DawnDayItems;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
-@EventBusSubscriber(modid = EpicFightDawnDay.MOD_ID)
+@EventBusSubscriber
 public class IronFistEvent {
     @SubscribeEvent
-    public static void onLiving(LivingDamageEvent.Pre event) {
+    public static void onLiving(LivingIncomingDamageEvent event) {
 
         if (!(event.getSource().getEntity() instanceof Player player)) {
             return;
         }
 
-        if (!player.getMainHandItem().is(DawnDayItems.IRON_FIST.get())) {
+        Item mainHand = player.getMainHandItem().getItem();
+        Item offHand = player.getOffhandItem().getItem();
+
+        if (mainHand != DawnDayItems.IRON_FIST.get()) {
             return;
         }
 
-        float damage = event.getNewDamage();
+        float damage = event.getAmount();
 
-        if (!player.getOffhandItem().is(DawnDayItems.IRON_FIST.get())) {
-            event.setNewDamage(damage - 1.0F);
-        } else {
-            event.setNewDamage(damage + 1.0F);
+        if (offHand != DawnDayItems.IRON_FIST.get()) {
+            event.setAmount(damage - 2.0f);
         }
     }
 }

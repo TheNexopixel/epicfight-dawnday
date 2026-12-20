@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  D",
+    " S ",
+    "D  "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "item": "epicfight_dd:metal_plate"
+    }
+  },
+  "result": {
+    "id": "epicfight_dd:twinblade",
+    "count": 1
+  }
+}
+

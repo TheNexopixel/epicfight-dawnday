@@ -1,0 +1,12 @@
+{
+  "attributes":
+  {
+    "common":
+    {
+      "impact":0.5,
+      "armor_negation":50.0,
+      "max_strikes":2
+    }
+  },
+  "type":"epicfight_dd:milady"
+}

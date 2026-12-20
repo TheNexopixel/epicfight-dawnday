@@ -1,59 +1,53 @@
 package net.dawn_day.events;
 
 import net.dawn_day.EpicFightDawnDay;
-import net.dawn_day.registry.entries.DawnDayPotions;
+import net.dawn_day.world.item.DawnDayItems;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 
-@EventBusSubscriber(modid = EpicFightDawnDay.MOD_ID)
+@EventBusSubscriber(modid = EpicFightDawnDay.MODID)
 public class ModEvents {
 
     @SubscribeEvent
     public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {
         var builder = event.getBuilder();
 
-        // ==================== STAMINA REGEN ====================
-        builder.addMix(Potions.AWKWARD, Items.GOLDEN_APPLE, DawnDayPotions.STAMINA_STIMULANT);
-        builder.addMix(DawnDayPotions.STAMINA_STIMULANT, Items.REDSTONE, DawnDayPotions.LONG_STAMINA_STIMULANT);
-        builder.addMix(DawnDayPotions.STAMINA_STIMULANT, Items.GLOWSTONE_DUST, DawnDayPotions.STRONG_STAMINA_STIMULANT);
+        builder.addMix(Potions.REGENERATION, DawnDayItems.RUBY.get(), DawnDayItems.HEART_STOP);
+        builder.addMix(Potions.REGENERATION, Items.REDSTONE, DawnDayItems.HEART_STOP_LONG);
+        builder.addMix(Potions.REGENERATION, Items.GLOWSTONE_DUST, DawnDayItems.HEART_STOP_STRONG);
+        builder.addMix(Potions.AWKWARD, DawnDayItems.PERIDOT.get(), DawnDayItems.STAMINAREGEN);
+        builder.addMix(DawnDayItems.STAMINAREGEN, Items.REDSTONE, DawnDayItems.STAMINAREGEN_LONG);
+        builder.addMix(DawnDayItems.STAMINAREGEN, Items.GLOWSTONE_DUST, DawnDayItems.STAMINAREGEN_STRONG);
+        builder.addMix(DawnDayItems.STAMINAREGEN, Items.WITHER_ROSE, DawnDayItems.EXHAUSTED);
+        builder.addMix(DawnDayItems.EXHAUSTED, Items.REDSTONE, DawnDayItems.EXHAUSTED_LONG);
+        builder.addMix(DawnDayItems.EXHAUSTED, Items.GLOWSTONE_DUST, DawnDayItems.EXHAUSTED_STRONG);
+        builder.addMix(Potions.AWKWARD, DawnDayItems.MALACHITE.get(), DawnDayItems.MAXSTAMINA);
+        builder.addMix(DawnDayItems.MAXSTAMINA, Items.REDSTONE, DawnDayItems.MAXSTAMINA_LONG);
+        builder.addMix(DawnDayItems.MAXSTAMINA, Items.GLOWSTONE_DUST, DawnDayItems.MAXSTAMINA_STRONG);
+        builder.addMix(Potions.AWKWARD, DawnDayItems.RUBY.get(), DawnDayItems.POWERPOTION);
+        builder.addMix(Potions.STRONG_HEALING, Items.WITHER_ROSE, DawnDayItems.CURSED);
+        builder.addMix(DawnDayItems.CURSED, Items.REDSTONE, DawnDayItems.CURSED_LONG);
+        builder.addMix(DawnDayItems.CURSED, Items.GLOWSTONE_DUST, DawnDayItems.CURSED_STRONG);
+        builder.addMix(Potions.MUNDANE, DawnDayItems.JADE.get(), DawnDayItems.SWEEPING);
+        builder.addMix(Potions.AWKWARD, DawnDayItems.AMBER.get(), DawnDayItems.IMPACTPOTION);
+        builder.addMix(DawnDayItems.IMPACTPOTION, Items.REDSTONE, DawnDayItems.IMPACTPOTION_LONG);
+        builder.addMix(DawnDayItems.IMPACTPOTION, Items.GLOWSTONE_DUST, DawnDayItems.IMPACTPOTION_STRONG);
+        builder.addMix(Potions.THICK, DawnDayItems.RUSTED_METAL_PLATE.get(), DawnDayItems.CRUMBLING);
+        builder.addMix(DawnDayItems.CRUMBLING, Items.REDSTONE, DawnDayItems.CRUMBLING_LONG);
+        builder.addMix(DawnDayItems.CRUMBLING, Items.GLOWSTONE_DUST, DawnDayItems.CRUMBLING_STRONG);
+        builder.addMix(Potions.THICK, DawnDayItems.METAL_PLATE.get(), DawnDayItems.STUNARMOR);
+        builder.addMix(DawnDayItems.STUNARMOR, Items.REDSTONE, DawnDayItems.STUNARMOR_LONG);
+        builder.addMix(DawnDayItems.STUNARMOR, Items.GLOWSTONE_DUST, DawnDayItems.STUNARMOR_STRONG);
+        builder.addMix(Potions.THICK, DawnDayItems.TANZANITE.get(), DawnDayItems.FORTIFIED);
+        builder.addMix(DawnDayItems.FORTIFIED, Items.REDSTONE, DawnDayItems.FORTIFIED_LONG);
+        builder.addMix(DawnDayItems.FORTIFIED, Items.GLOWSTONE_DUST, DawnDayItems.FORTIFIED_STRONG);
+        builder.addMix(Potions.THICK, DawnDayItems.JADE.get(), DawnDayItems.SHIELDING.get(0));
 
-        // ==================== MAX STAMINA ====================
-        builder.addMix(Potions.AWKWARD, Items.FEATHER, DawnDayPotions.STAMINA_POTION);
-        builder.addMix(DawnDayPotions.STAMINA_POTION, Items.REDSTONE, DawnDayPotions.LONG_STAMINA_POTION);
-        builder.addMix(DawnDayPotions.STAMINA_POTION, Items.GLOWSTONE_DUST, DawnDayPotions.STRONG_STAMINA_POTION);
-
-        // ==================== POWER ====================
-        builder.addMix(Potions.STRONG_STRENGTH, Items.ECHO_SHARD, DawnDayPotions.POWER_POTION);
-
-        // ==================== MORTAL CURSE ====================
-        builder.addMix(Potions.STRONG_HEALING, Items.WITHER_ROSE, DawnDayPotions.CURSED);
-        builder.addMix(DawnDayPotions.CURSED, Items.REDSTONE, DawnDayPotions.CURSED_LONG);
-        builder.addMix(DawnDayPotions.CURSED, Items.GLOWSTONE_DUST, DawnDayPotions.CURSED_STRONG);
-
-        // ==================== SWEEPING ====================
-        builder.addMix(Potions.MUNDANE, Items.PRISMARINE_SHARD, DawnDayPotions.SWEEPING);
-
-        // ==================== IMPACT ====================
-        builder.addMix(Potions.AWKWARD, Items.PRISMARINE_CRYSTALS, DawnDayPotions.impactpotion);
-        builder.addMix(DawnDayPotions.impactpotion, Items.REDSTONE, DawnDayPotions.impactpotion_long);
-        builder.addMix(DawnDayPotions.impactpotion, Items.GLOWSTONE_DUST, DawnDayPotions.impactpotion_strong);
-
-        // ==================== CRUMBLING ====================
-        builder.addMix(Potions.THICK, Items.POPPED_CHORUS_FRUIT, DawnDayPotions.CRUMBLING);
-        builder.addMix(DawnDayPotions.CRUMBLING, Items.REDSTONE, DawnDayPotions.CRUMBLING_LONG);
-        builder.addMix(DawnDayPotions.CRUMBLING, Items.GLOWSTONE_DUST, DawnDayPotions.CRUMBLING_STRONG);
-
-        // ==================== STUN ARMOR ====================
-        builder.addMix(Potions.THICK, Items.IRON_INGOT, DawnDayPotions.STUNARMOR);
-        builder.addMix(DawnDayPotions.STUNARMOR, Items.REDSTONE, DawnDayPotions.STUNARMOR_LONG);
-        builder.addMix(DawnDayPotions.STUNARMOR, Items.GLOWSTONE_DUST, DawnDayPotions.STUNARMOR_STRONG);
-
-        // ==================== FORTIFIED ====================
-        builder.addMix(Potions.THICK, Items.DIAMOND, DawnDayPotions.FORTIFIED);
-        builder.addMix(DawnDayPotions.FORTIFIED, Items.REDSTONE, DawnDayPotions.FORTIFIED_LONG);
-        builder.addMix(DawnDayPotions.FORTIFIED, Items.GLOWSTONE_DUST, DawnDayPotions.FORTIFIED_STRONG);
+        for (int level = 0; level < DawnDayItems.SHIELDING_MAX_AMPLIFIER; level++) {
+            builder.addMix(DawnDayItems.SHIELDING.get(level), Items.GLOWSTONE_DUST, DawnDayItems.SHIELDING.get(level + 1));
+        }
     }
 }

@@ -14,7 +14,7 @@ public class DawnDayBlockTagProvider extends BlockTagsProvider {
 
 
     public DawnDayBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, EpicFightDawnDay.MOD_ID, existingFileHelper);
+        super(output, lookupProvider, EpicFightDawnDay.MODID, existingFileHelper);
     }
 
     @Override

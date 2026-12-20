@@ -1,7 +1,7 @@
 package net.dawn_day.world;
 
 import net.dawn_day.EpicFightDawnDay;
-import net.dawn_day.registry.entries.DawnDayItems;
+import net.dawn_day.world.item.DawnDayItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public class DawnDayItemTagsProvider extends ItemTagsProvider {
 
     public DawnDayItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, blockTags, EpicFightDawnDay.MOD_ID, existingFileHelper);
+        super(output, lookupProvider, blockTags, EpicFightDawnDay.MODID, existingFileHelper);
     }
 
     @Override
@@ -24,7 +24,7 @@ public class DawnDayItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.SWORDS)
                 .add(
                         DawnDayItems.BAT.get(),
-                        DawnDayItems.spiked_bat.get(),
+                        DawnDayItems.SPIKED_BAT.get(),
                         DawnDayItems.BACKHAND_BLADE.get(),
                         DawnDayItems.BLOOD_RITUS_DAGGER.get(),
                         DawnDayItems.NIGHT_RITUS_DAGGER.get(),
@@ -43,8 +43,7 @@ public class DawnDayItemTagsProvider extends ItemTagsProvider {
                         DawnDayItems.NETHERITE_SICKLE.get(),
                         DawnDayItems.DIAMOND_SICKLE.get(),
 
-                        DawnDayItems.saber.get(),
-                        DawnDayItems.STEEL_AXE.get(),
+                        DawnDayItems.SABER.get(),
 
                         DawnDayItems.IRON_KNIFE.get(),
                         DawnDayItems.DIAMOND_KNIFE.get(),

@@ -26,18 +26,30 @@ public class SelectiveAnimationProxy extends StaticAnimation {
 
     @Override
     public void begin(LivingEntityPatch<?> entitypatch) {
+        if (entitypatch.isLogicalClient() && isAlreadyPlaying(entitypatch)) return;
+
         super.begin(entitypatch);
 
-        // Determine which animation at the start
         int selectedIndex = this.selector.apply(entitypatch);
+        selectedIndex = Math.max(0, Math.min(selectedIndex, this.animationsInEachState.size() - 1));
+        AssetAccessor<? extends StaticAnimation> selected = this.animationsInEachState.get(selectedIndex);
 
-        selectedIndex = Math.clamp(selectedIndex, 0, this.animationsInEachState.size() - 1);
+        if (entitypatch.isLogicalClient()) {
+            entitypatch.getAnimator().playAnimation(selected, 0.0F);
+        } else {
+            entitypatch.playAnimationSynchronized(selected, 0.0F);
+        }
+    }
 
-        entitypatch.getAnimator().playAnimation(this.animationsInEachState.get(selectedIndex), 0.0F);
+    private boolean isAlreadyPlaying(LivingEntityPatch<?> entitypatch) {
+        AssetAccessor<? extends StaticAnimation> current =
+                entitypatch.getAnimator().getPlayerFor(null).getRealAnimation();
+        return this.animationsInEachState.stream().anyMatch(animation -> animation.equals(current));
     }
 
     @Override
     public void tick(LivingEntityPatch<?> entitypatch) {
+        //Nothing ever happens
     }
 
     @Override
@@ -53,13 +65,13 @@ public class SelectiveAnimationProxy extends StaticAnimation {
     @OnlyIn(Dist.CLIENT)
     @Override
     public Layer.Priority getPriority() {
-        return this.animationsInEachState.getFirst().get().getPriority();
+        return this.animationsInEachState.get(0).get().getPriority();
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
     public Layer.LayerType getLayerType() {
-        return this.animationsInEachState.getFirst().get().getLayerType();
+        return this.animationsInEachState.get(0).get().getLayerType();
     }
 
 }

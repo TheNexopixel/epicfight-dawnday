@@ -1,7 +1,7 @@
 package net.dawn_day.skill.weapon_innate;
 
-import net.dawn_day.registry.entries.DawnDaySkills;
-import net.dawn_day.registry.entries.DawnDaySkillDataKeys;
+import net.dawn_day.skill.DawnDaySkillDataKeys;
+import net.dawn_day.skill.DawnDaySkills;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;

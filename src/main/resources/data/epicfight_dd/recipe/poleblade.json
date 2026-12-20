@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  R",
+    " S ",
+    "R  "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "R": {
+      "item": "epicfight_dd:poleblade_blade_part"
+    }
+  },
+  "result": {
+    "id": "epicfight_dd:poleblade",
+    "count": 1
+  }
+}
+

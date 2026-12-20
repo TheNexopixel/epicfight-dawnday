@@ -1,0 +1,11 @@
+{
+  "trail": {
+    "color": [216, 216, 216],
+    "begin_pos": [0.01, 0.01, -0.5],
+    "end_pos": [0.01, 0.01, -3.1],
+    "lifetime": 5,
+    "interpolations": 4,
+    "texture_path": "epicfight_dd:textures/particle/needle_trail.png",
+    "particle_type": "epicfight:swing_trail"
+  }
+}

@@ -1,15 +1,19 @@
 package net.dawn_day.events;
 
 import net.dawn_day.EpicFightDawnDay;
-import net.dawn_day.registry.entries.DawnDayItems;
+import net.dawn_day.world.item.DawnDayItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@EventBusSubscriber(modid = EpicFightDawnDay.MOD_ID)
+@EventBusSubscriber(
+        modid = EpicFightDawnDay.MODID,
+        bus = EventBusSubscriber.Bus.GAME
+)
 public class ItemTooltips {
 
     @SubscribeEvent
@@ -24,9 +28,30 @@ public class ItemTooltips {
             );
 
         }
-        if (stack.is(DawnDayItems.NAIL.get())) {
+        if (stack.is(DawnDayItems.NAILS.get())) {
             event.getToolTip().add(
                     Component.translatable("tooltip.epicfight_dd.nail")
+                            .withStyle(ChatFormatting.GRAY)
+            );
+
+        }
+        if (stack.is(DawnDayItems.ENERGY_DRINK.get())) {
+            event.getToolTip().add(
+                    Component.translatable("tooltip.epicfight_dd.energydrink")
+                            .withStyle(ChatFormatting.GRAY)
+            );
+
+        }
+        if (stack.is(DawnDayItems.GLORIOUS_CHARM.get())) {
+            event.getToolTip().add(
+                    Component.translatable("tooltip.epicfight_dd.glorious_charm")
+                            .withStyle(ChatFormatting.GRAY)
+            );
+
+        }
+        if (stack.is(DawnDayItems.WOODEN_BATTLESTAFF.get())) {
+            event.getToolTip().add(
+                    Component.translatable("tooltip.epicfight_dd.big_stick")
                             .withStyle(ChatFormatting.GRAY)
             );
 
@@ -38,7 +63,7 @@ public class ItemTooltips {
             );
 
         }
-        if (stack.is(DawnDayItems.ruby.get())) {
+        if (stack.is(DawnDayItems.RUBY.get())) {
             event.getToolTip().add(
                     Component.translatable("tooltip.epicfight_dd.ruby")
                             .withStyle(ChatFormatting.GRAY)

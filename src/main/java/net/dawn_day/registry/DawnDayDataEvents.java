@@ -13,7 +13,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.concurrent.CompletableFuture;
 
-@EventBusSubscriber(modid = EpicFightDawnDay.MOD_ID)
+@EventBusSubscriber(modid = EpicFightDawnDay.MODID)
 public class DawnDayDataEvents {
 
     private DawnDayDataEvents(){}

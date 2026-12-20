@@ -1,14 +1,19 @@
 package net.dawn_day.skill.weapon_innate;
 
+import yesman.epicfight.api.event.EntityEventListener;
+
 import com.google.common.collect.Maps;
 import net.dawn_day.gameasset.animation.DawnDayAnimations;
+import net.dawn_day.gameasset.animation.WoMCompatAnimations;
 import net.minecraft.nbt.CompoundTag;
+import net.neoforged.fml.ModList;
 import yesman.epicfight.api.animation.AnimationManager;
 import yesman.epicfight.api.animation.types.AttackAnimation;
 import yesman.epicfight.api.animation.types.DynamicAnimation;
 import yesman.epicfight.api.animation.types.EntityState;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;
+import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 
@@ -16,22 +21,29 @@ import java.util.Map;
 import java.util.Objects;
 
 public class BloodDanceSkill extends WeaponInnateSkill {
+
     private final Map<AnimationManager.AnimationAccessor<? extends StaticAnimation>, AnimationManager.AnimationAccessor<? extends AttackAnimation>> comboAnimation = Maps.newHashMap();
 
     public BloodDanceSkill(WeaponInnateSkill.Builder<?> builder) {
         super(builder);
     }
+    @Override
+    public void onInitiate(SkillContainer container, EntityEventListener eventListener) {
+        super.onInitiate(container, eventListener);
+    }
 
     @Override
-    public void executeOnServer(SkillContainer container, CompoundTag arguments) {
+    public void onRemoved(SkillContainer container) {
+    }
+    @Override
+    public void executeOnServer(SkillContainer container, CompoundTag args) {
         AssetAccessor<? extends DynamicAnimation> animation = Objects.requireNonNull(container.getExecutor().getAnimator().getPlayerFor(null)).getAnimation();
 
         if (this.comboAnimation.containsKey(animation)) {
             container.getExecutor().playAnimationSynchronized(this.comboAnimation.get(animation), 0.0F);
-            super.executeOnServer(container, arguments);
+            super.executeOnServer(container, args);
         }
     }
-
     @Override
     public boolean checkExecuteCondition(SkillContainer container) {
         EntityState playerState = container.getExecutor().getEntityState();
@@ -73,10 +85,12 @@ public class BloodDanceSkill extends WeaponInnateSkill {
                 DawnDayAnimations.POLEBLADE_AIRSLASH,
                 DawnDayAnimations.BLOOD_DANCE_AIRSLASH
         );
+        if (ModList.get().isLoaded("wom")){
         this.comboAnimation.put(
-                DawnDayAnimations.POLEBLADE_COUNTER,
+                WoMCompatAnimations.POLEBLADE_COUNTER,
                 DawnDayAnimations.BLOOD_DANCE_1
         );
+        }
         return this;
     }
 

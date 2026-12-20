@@ -1,0 +1,22 @@
+{
+  "hits_to_start": 3,
+  "combo_window_ticks": 40,
+  "stamina_per_hit": 0.4,
+  "dust_scale": 1.0,
+  "attribute_modifiers": [
+    {
+      "attribute": "epicfight:staminar",
+      "name": "reciprocal_skill_stat",
+      "uuid": "5d2f8a41-7b3c-4e46-a1d0-9c6e3b8f2a74",
+      "operation": "addition",
+      "amount": 2.0
+    },
+    {
+      "attribute": "epicfight:stamina_regen",
+      "name": "reciprocal_skill_stat",
+      "uuid": "c47e91b0-3a5d-1f28-8e6b-1d90a7c3e5f2",
+      "operation": "addition",
+      "amount": 0.1
+    }
+  ]
+}

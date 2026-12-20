@@ -71,14 +71,24 @@ sourceSets.main {
     }
 }
 
+repositories {
+    strictMaven("MixinSquared Artifacts", "https://maven.bawnorton.com/releases", "com.github.bawnorton.mixinsquared")
+}
+
 dependencies {
     // Custom Mod Dependencies
     implementation(libs.epicFight)
     implementation("curse.maven:combat-evolution-1377795:10081971")
+    implementation("curse.maven:epic-fight-weapons-of-miracles-expansion-wom-plus-1587633:10422400")
     implementation("curse.maven:weapons-of-miracles-epicfight-918614:8691476")
+    runtimeOnly("curse.maven:jei-238222:9882346")
+    runtimeOnly("curse.maven:mezzconfig-1689768:10459378")
+    runtimeOnly("curse.maven:just-enough-resources-jer-240630:9311693")
     compileOnly("curse.maven:timeless-and-classics-zero-1028108:7401617")
     compileOnly("curse.maven:epicfight-nightfall-1307848:8573921")
     compileOnly("curse.maven:epicfight-extra-1434276:7961244")
+    compileOnly(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.9")!!)
+    implementation(jarJar("com.github.bawnorton.mixinsquared:mixinsquared-neoforge:0.3.9")!!)
     runtimeOnly(libs.bundles.dummyBundle)
 }
 
