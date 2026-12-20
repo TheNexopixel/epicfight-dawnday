@@ -138,7 +138,7 @@ dependencies {
 
 dependencies {
     // Custom Mod Dependencies
-    modImplementation("curse.maven:epic-fight-mod-405076:8049910")
+    modImplementation("curse.maven:epic-fight-mod-405076:10384601")
     modImplementation("curse.maven:combat-evolution-1377795:10130990")
     modImplementation("curse.maven:wom-918614:8539798")
     modCompileOnly("curse.maven:timeless-and-classics-zero-1028108:7401617")
@@ -157,7 +157,7 @@ dependencies {
     modRuntimeOnly ("curse.maven:configured-457570:5180900")
     modRuntimeOnly("curse.maven:just-enough-resources-jer-240630:5057220")
     modRuntimeOnly("curse.maven:appleskin-248787:4770828")
-    modRuntimeOnly("curse.maven:epic-fight-weapons-of-miracles-expansion-wom-plus-1587633:9670069")
+    modRuntimeOnly("curse.maven:epic-fight-weapons-of-miracles-expansion-wom-plus-1587633:10422387")
     modRuntimeOnly("curse.maven:ferritecore-429235:4810975")
     modRuntimeOnly("curse.maven:canary-665658:5089991")
 

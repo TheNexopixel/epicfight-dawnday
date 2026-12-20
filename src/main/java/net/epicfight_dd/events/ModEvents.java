@@ -5,6 +5,7 @@ import net.epicfight_dd.world.item.DawnDayItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -16,310 +17,78 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod.EventBusSubscriber(modid = EpicFightDawnDay.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEvents {
+    private static final Item[] CONTAINERS = {Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION};
 
     @SubscribeEvent
     public static void commonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
+        event.enqueueWork(ModEvents::registerBrewing);
+    }
 
+    private static void registerBrewing() {
 
-            ItemStack awkwardPotion = PotionUtils.setPotion(
-                    new ItemStack(Items.POTION),
-                    Potions.AWKWARD);
+        base(DawnDayItems.VITALITY.get(), DawnDayItems.CITRINE.get(), DawnDayItems.VITALITY.get());
+        variants(DawnDayItems.VITALITY.get(), DawnDayItems.VITALITY_LONG.get(), DawnDayItems.VITALITY_STRONG.get());
 
-            ItemStack thickpotion = PotionUtils.setPotion(
-                    new ItemStack(Items.POTION),
-                    Potions.THICK);
+        base(Potions.REGENERATION, DawnDayItems.RUBY.get(), DawnDayItems.HEART_STOP.get());
+        variants(Potions.REGENERATION, DawnDayItems.HEART_STOP_LONG.get(), DawnDayItems.HEART_STOP_STRONG.get());
 
-            // HEARTSTOP
+        base(Potions.AWKWARD, DawnDayItems.PERIDOT.get(), DawnDayItems.STAMINAREGEN.get());
+        variants(DawnDayItems.STAMINAREGEN.get(), DawnDayItems.STAMINAREGEN_LONG.get(), DawnDayItems.STAMINAREGEN_STRONG.get());
+        allContainers(DawnDayItems.STAMINAREGEN.get(), Items.WITHER_ROSE, DawnDayItems.EXHAUSTED.get());
+        variants(DawnDayItems.EXHAUSTED.get(), DawnDayItems.EXHAUSTED_LONG.get(), DawnDayItems.EXHAUSTED_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.REGENERATION)),
-                    Ingredient.of(DawnDayItems.RUBY.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.HEART_STOP.get()));
+        base(Potions.AWKWARD, DawnDayItems.MALACHITE.get(), DawnDayItems.MAXSTAMINA.get());
+        variants(DawnDayItems.MAXSTAMINA.get(), DawnDayItems.MAXSTAMINA_LONG.get(), DawnDayItems.MAXSTAMINA_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.REGENERATION)),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.HEART_STOP_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), Potions.REGENERATION)),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.HEART_STOP_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.REGENERATION)),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.HEART_STOP_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), Potions.REGENERATION)),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.HEART_STOP_STRONG.get()));
+        base(Potions.AWKWARD, DawnDayItems.RUBY.get(), DawnDayItems.POWERPOTION.get());
 
-            // ENDURANCE
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(awkwardPotion),
-                    Ingredient.of(DawnDayItems.PERIDOT.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STAMINAREGEN.get()));
+        base(Potions.STRONG_HEALING, Items.WITHER_ROSE, DawnDayItems.CURSED.get());
+        variants(DawnDayItems.CURSED.get(), DawnDayItems.CURSED_LONG.get(), DawnDayItems.CURSED_STRONG.get());
 
+        base(Potions.MUNDANE, DawnDayItems.JADE.get(), DawnDayItems.SWEEPING.get());
 
+        base(Potions.AWKWARD, DawnDayItems.AMBER.get(), DawnDayItems.IMPACTPOTION.get());
+        variants(DawnDayItems.IMPACTPOTION.get(), DawnDayItems.IMPACTPOTION_LONG.get(), DawnDayItems.IMPACTPOTION_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STAMINAREGEN_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.STAMINAREGEN_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STAMINAREGEN_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.STAMINAREGEN_STRONG.get()));
+        base(Potions.THICK, DawnDayItems.RUSTED_METAL_PLATE.get(), DawnDayItems.CRUMBLING.get());
+        variants(DawnDayItems.CRUMBLING.get(), DawnDayItems.CRUMBLING_LONG.get(), DawnDayItems.CRUMBLING_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.WITHER_ROSE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.EXHAUSTED.get()));
+        base(Potions.THICK, DawnDayItems.METAL_PLATE.get(), DawnDayItems.STUNARMOR.get());
+        variants(DawnDayItems.STUNARMOR.get(), DawnDayItems.STUNARMOR_LONG.get(), DawnDayItems.STUNARMOR_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.WITHER_ROSE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.EXHAUSTED.get()));
+        base(Potions.THICK, DawnDayItems.TANZANITE.get(), DawnDayItems.FORTIFIED.get());
+        variants(DawnDayItems.FORTIFIED.get(), DawnDayItems.FORTIFIED_LONG.get(), DawnDayItems.FORTIFIED_STRONG.get());
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), DawnDayItems.STAMINAREGEN.get())),
-                    Ingredient.of(Items.WITHER_ROSE),
-                    PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION),DawnDayItems.EXHAUSTED.get()));
+        base(Potions.THICK, DawnDayItems.JADE.get(), DawnDayItems.SHIELDING.get(0).get());
+        for (int level = 0; level < DawnDayItems.SHIELDING_MAX_AMPLIFIER; level++) {
+            allContainers(DawnDayItems.SHIELDING.get(level).get(), Items.GLOWSTONE_DUST,
+                    DawnDayItems.SHIELDING.get(level + 1).get());
+        }
+    }
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.EXHAUSTED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.EXHAUSTED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.EXHAUSTED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.EXHAUSTED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.EXHAUSTED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.EXHAUSTED_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.EXHAUSTED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.EXHAUSTED_STRONG.get()));
+    private static ItemStack stack(Item container, Potion potion) {
+        return PotionUtils.setPotion(new ItemStack(container), potion);
+    }
 
-            // Stamina Potion
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.AWKWARD)),
-                    Ingredient.of(DawnDayItems.MALACHITE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.MAXSTAMINA.get()));
+    private static void recipe(Item container, Potion from, Item ingredient, Potion to) {
+        BrewingRecipeRegistry.addRecipe(
+                StrictNBTIngredient.of(stack(container, from)),
+                Ingredient.of(ingredient),
+                stack(container, to));
+    }
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.MAXSTAMINA.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.MAXSTAMINA_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.MAXSTAMINA.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.MAXSTAMINA_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.MAXSTAMINA.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.MAXSTAMINA_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.MAXSTAMINA.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.MAXSTAMINA_STRONG.get()));
+    private static void base(Potion from, Item ingredient, Potion to) {
+        recipe(Items.POTION, from, ingredient, to);
+    }
 
-            // POWER
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.AWKWARD)),
-                    Ingredient.of(DawnDayItems.RUBY.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.POWERPOTION.get())
-            );
-            // MORTAL CURSE
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.STRONG_HEALING)),
-                    Ingredient.of(Items.WITHER_ROSE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.CURSED.get()));
+    private static void allContainers(Potion from, Item ingredient, Potion to) {
+        for (Item container : CONTAINERS) {
+            recipe(container, from, ingredient, to);
+        }
+    }
 
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.CURSED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.CURSED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.CURSED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.CURSED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.CURSED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.CURSED_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.CURSED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.CURSED_STRONG.get()));
-            // ACCELERATION
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.MUNDANE)),
-                    Ingredient.of(DawnDayItems.JADE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.SWEEPING.get()));
-            // IMPACT
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.AWKWARD)),
-                    Ingredient.of(DawnDayItems.AMBER.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.IMPACTPOTION.get()));
-
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.IMPACTPOTION.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.IMPACTPOTION_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.IMPACTPOTION.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.IMPACTPOTION_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.IMPACTPOTION.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.IMPACTPOTION_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.IMPACTPOTION.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.IMPACTPOTION_STRONG.get()));
-            // CRUMBLING
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(thickpotion),
-                    Ingredient.of(DawnDayItems.RUSTED_METAL_PLATE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.CRUMBLING.get()));
-
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.CRUMBLING.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.CRUMBLING_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.CRUMBLING.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.CRUMBLING_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.CRUMBLING.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.CRUMBLING_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.CRUMBLING.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.CRUMBLING_STRONG.get()));
-
-            // STUNARMOR
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(thickpotion),
-                    Ingredient.of(DawnDayItems.METAL_PLATE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STUNARMOR.get()));
-
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.STUNARMOR.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STUNARMOR_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.STUNARMOR.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.STUNARMOR_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.STUNARMOR.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.STUNARMOR_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.STUNARMOR.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.STUNARMOR_STRONG.get()));
-
-
-            // FORTIFIED
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(thickpotion),
-                    Ingredient.of(DawnDayItems.TANZANITE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.FORTIFIED.get()));
-
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.FORTIFIED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.FORTIFIED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.FORTIFIED.get())),
-                    Ingredient.of(Items.REDSTONE),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.FORTIFIED_LONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.FORTIFIED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION),DawnDayItems.FORTIFIED_STRONG.get()));
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(
-                            PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), DawnDayItems.FORTIFIED.get())),
-                    Ingredient.of(Items.GLOWSTONE_DUST),
-                    PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION),DawnDayItems.FORTIFIED_STRONG.get()));
-
-            // SHIELDING
-            BrewingRecipeRegistry.addRecipe(
-                    StrictNBTIngredient.of(thickpotion),
-                    Ingredient.of(DawnDayItems.JADE.get()),
-                    PotionUtils.setPotion(new ItemStack(Items.POTION), DawnDayItems.SHIELDING.get(0).get()));
-
-            for (Item container : new Item[]{Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION}) {
-                for (int level = 0; level < DawnDayItems.SHIELDING_MAX_AMPLIFIER; level++) {
-                    BrewingRecipeRegistry.addRecipe(
-                            StrictNBTIngredient.of(PotionUtils.setPotion(new ItemStack(container),
-                                    DawnDayItems.SHIELDING.get(level).get())),
-                            Ingredient.of(Items.GLOWSTONE_DUST),
-                            PotionUtils.setPotion(new ItemStack(container),
-                                    DawnDayItems.SHIELDING.get(level + 1).get()));
-                }
-            }
-        });
+    private static void variants(Potion from, Potion longer, Potion stronger) {
+        allContainers(from, Items.REDSTONE, longer);
+        allContainers(from, Items.GLOWSTONE_DUST, stronger);
     }
 }

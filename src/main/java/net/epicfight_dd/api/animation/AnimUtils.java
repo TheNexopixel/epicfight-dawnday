@@ -70,12 +70,8 @@ public final class AnimUtils {
         }
     }
 
-    /**
-     * @param level
-     * @param ticks
-     * @param stunTime
-     */
-    public record Launch(int level, int ticks, float stunTime) {}
+
+    public record Launch(double power, int hangTicks, float stunTime) {}
     /**
      * @param strength
      * @param lift
@@ -136,10 +132,14 @@ public final class AnimUtils {
     }
 
     private static void launch(LivingEntity target, Launch launch, float scale) {
-        int ticks = Math.max(1, Math.round(launch.ticks() * scale));
+        int hangTicks = Math.max(1, Math.round(launch.hangTicks() * scale));
         target.removeEffect(MobEffects.LEVITATION);
-        target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, ticks, launch.level(), true, false, false));
-        target.setDeltaMovement(0.0D, 0.05D * (launch.level() + 1), 0.0D);
+        target.removeEffect(MobEffects.SLOW_FALLING);
+        target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 5, 0, true, false, false));
+        target.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, hangTicks, 0, true, false, false));
+        target.setDeltaMovement(0.0D, launch.power() * scale, 0.0D);
+        target.setOnGround(false);
+        target.resetFallDistance();
     }
 
     private static void push(LivingEntity target, Entity attacker, Push push, float scale) {

@@ -170,6 +170,12 @@ public class DawnDayItems {
             tip("night_ritus_dagger_passive", WHITE),
             tip("night_ritus_dagger_lore", GRAY));
 
+    public static final RegistryObject<Item> FLAME_RITUS_DAGGER = registerTooltip("flame_ritus_dagger", Tiers.DIAMOND, 1, -2.0f,
+            () -> gear(Rarity.RARE, 2800),
+            tip("night_ritus_dagger_headline", WHITE, BOLD),
+            tip("flame_ritus_dagger_passive", WHITE),
+            tip("flame_ritus_dagger", GRAY));
+
     public static final RegistryObject<Item> BLOOD_RITUS_DAGGER = registerTooltip("blood_ritus_dagger", Tiers.DIAMOND, 2, -2.1f,
             () -> gear(Rarity.RARE, 2100),
             tip("blood_ritus_dagger_headline", WHITE, BOLD),
@@ -270,6 +276,11 @@ public class DawnDayItems {
     public static final RegistryObject<Item> NETHERITE_HALBERD = registerHalberd("netherite_halberd", Tiers.NETHERITE);
 
     // ------------------------------------------------------------ potions
+
+    public static final RegistryObject<Potion> VITALITY = registerPotion("vitality", DawnDayEffects.VITALITY, 1600, 0);
+    public static final RegistryObject<Potion> VITALITY_LONG = registerPotion("vitality_long", DawnDayEffects.VITALITY, 3000, 0);
+    public static final RegistryObject<Potion> VITALITY_STRONG = registerPotion("vitality_strong", DawnDayEffects.VITALITY, 800, 1);
+
 
     public static final RegistryObject<Potion> BRUISING = registerPotion("bruising", DawnDayEffects.BRUISING, 1600, 0);
     public static final RegistryObject<Potion> BRUISING_LONG = registerPotion("bruising_long", DawnDayEffects.BRUISING, 3000, 0);

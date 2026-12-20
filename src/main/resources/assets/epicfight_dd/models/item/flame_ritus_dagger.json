@@ -1,0 +1,30 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "epicfight_dd:item/ritus_dagger",
+    "textures": {
+      "layer0": "epicfight_dd:item/flame_ritus_dagger"
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "epicfight_dd:item/ritus_dagger",
+      "textures": {
+        "layer0": "epicfight_dd:item/flame_ritus_dagger_gui"
+      }
+    },
+    "fixed": {
+      "parent": "epicfight_dd:item/ritus_dagger",
+      "textures": {
+        "layer0": "epicfight_dd:item/flame_ritus_dagger_gui"
+      }
+    },
+    "ground": {
+      "parent": "epicfight_dd:item/ritus_dagger",
+      "textures": {
+        "layer0": "epicfight_dd:item/flame_ritus_dagger_gui"
+      }
+    }
+  }
+}

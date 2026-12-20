@@ -64,6 +64,11 @@ public class DawnDayEffects {
             registerEffect("heartstop", MobEffectCategory.HARMFUL, 0x9c0034,
                     mod(DawnDayAttributes.HEALING, "3f7c9c3e-8c4d-4c4a-a2d7-5c6b9f2a1e8d", -0.5, AttributeModifier.Operation.ADDITION));
 
+    public static final RegistryObject<MobEffect> VITALITY =
+            registerEffect("vitality", MobEffectCategory.BENEFICIAL, 0xff75bf,
+                    mod(DawnDayAttributes.HEALING, "3f7c3c5e-8c4d-4c4a-a2d3-5c6b9f2a1e8d", 0.5, AttributeModifier.Operation.ADDITION));
+
+
     public static final RegistryObject<MobEffect> BLOOD_LOSS =
             registerEffect("blood_loss", MobEffectCategory.HARMFUL, 0x9c0034,
                     mod(DawnDayAttributes.HEALING, "3f7c9c3e-8c4d-4c4a-a2d1-5c6b9f2a1e8d", -0.01, AttributeModifier.Operation.ADDITION));
