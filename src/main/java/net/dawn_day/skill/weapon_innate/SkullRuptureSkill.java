@@ -46,7 +46,7 @@ public class SkullRuptureSkill extends SimpleWeaponInnateSkill {
                 if (isInExecution) {
                     if (targetPatch != null) {
                         try {
-                            targetPatch.getEventListener().registerEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, (evt) -> {
+                            targetPatch.getEventListener().registerContextAwareEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, (evt, context) -> {
                                 if (evt.isParried()) {
                                     serverPlayerPatch.playAnimationSynchronized(QoLMiscAnimations.BATTLE$TAFF_PARRIED,0.1f);
 

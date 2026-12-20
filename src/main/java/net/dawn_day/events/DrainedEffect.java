@@ -27,8 +27,7 @@ public class DrainedEffect {
         if (entity.getMainHandItem().getItem() == Items.MILK_BUCKET)
             return;
 
-        if (event.getEffectInstance().getEffect()
-                == DawnDayEffects.DRAINDED.get()) {
+        if (event.getEffectInstance().is(DawnDayEffects.DRAINDED)) {
 
 
         if (!entity.level().isClientSide) {
@@ -57,8 +56,7 @@ public class DrainedEffect {
             }
         }
     }
-        if (event.getEffectInstance().getEffect()
-                == DawnDayEffects.CURSED.get()) {
+        if (event.getEffectInstance().is(DawnDayEffects.CURSED)) {
 
             int random = entity.level().random.nextInt(2);
             SoundEvent  sound;

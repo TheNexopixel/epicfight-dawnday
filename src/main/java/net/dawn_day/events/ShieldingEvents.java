@@ -83,7 +83,7 @@ public final class ShieldingEvents {
     }
     @SubscribeEvent
     public static void onEffectAdded(MobEffectEvent.Added event) {
-        if (event.getEffectInstance().getEffect() != DawnDayEffects.SHIELDING.get()) return;
+        if (!event.getEffectInstance().is(DawnDayEffects.SHIELDING)) return;
         if (event.getOldEffectInstance() != null) return;
         LivingEntity entity = event.getEntity();
         if (!(entity.level() instanceof ServerLevel level)) return;
@@ -112,7 +112,7 @@ public final class ShieldingEvents {
     }
 
     private static void handleEnd(LivingEntity entity, MobEffectInstance instance) {
-        if (instance == null || instance.getEffect() != DawnDayEffects.SHIELDING.get()) return;
+        if (instance == null || !instance.is(DawnDayEffects.SHIELDING)) return;
         if (!(entity.level() instanceof ServerLevel level)) return;
         if (REFRESHING.contains(entity.getUUID())) return;
 

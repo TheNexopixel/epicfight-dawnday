@@ -60,7 +60,7 @@ public class Riposte extends PassiveSkill {
         super.onInitiate(container, eventListener);
 
 
-        eventListener.registerEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, event -> {
+        eventListener.registerContextAwareEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, (event, context) -> {
             if (!event.isParried() || !container.isFull() || isCharged(container)) return;
 
             setCharge(container, 1, event.getDamage() * STORED_DAMAGE_RATIO);

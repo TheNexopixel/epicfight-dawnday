@@ -38,6 +38,7 @@ public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkil
     private static final UUID INPUT = UUID.fromString("fa0f0692-9c54-41f5-b987-24e89f8c72c7");
     private static final UUID CONSUMPTION = UUID.fromString("851ea495-89f7-4513-a0d2-1e97ace4164f");
     private static final String TICKS_KEY = "heated_ticks";
+    private static final String EMERGENCY_KEY = "heated_emergency";
     public record TrailParameters(int duration, double radius, float damage, int interval, int burnTicks, float burnChance) { }
     private TrailParameters trail = new TrailParameters(60, .75, 2, 10, 140, .25F);
 
@@ -65,7 +66,7 @@ public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkil
             var patch = container.getExecutor();
             var arguments = event.getArguments();
             if (event.getSkill() != this || event.getResourceType() != Resource.STAMINA) return;
-            if (!patch.isHoldingSkill(this) && arguments != null && !arguments.contains("direction")) {
+            if (!patch.isHoldingSkill(this) && arguments != null && !isEmergencyRequest(arguments)) {
                 event.setAmount(0);
                 return;
             }
@@ -105,7 +106,7 @@ public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkil
     }
 
     public static boolean isEmergencyRequest(CompoundTag arguments) {
-        return arguments != null && arguments.contains("direction") && !arguments.contains(TICKS_KEY);
+        return arguments != null && arguments.getBoolean(EMERGENCY_KEY) && arguments.contains("direction");
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -114,6 +115,7 @@ public final class HeatedStepsSkill extends DodgeSkill implements ChargeableSkil
         container.getDataManager().setData(DawnDaySkillDataKeys.HEATED_STEPS_RESULT_UNTIL, 0);
         CompoundTag arguments = new CompoundTag();
         super.gatherArguments(container, engine, arguments);
+        arguments.putBoolean(EMERGENCY_KEY, true);
         engine.addPacketToSend(super.getExecutionPacket(container, arguments));
         return true;
     }
