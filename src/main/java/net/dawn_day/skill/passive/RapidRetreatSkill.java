@@ -122,7 +122,7 @@ public class RapidRetreatSkill extends PassiveSkill implements CustomCooldownSki
 
         if (container.getExecutor().getOriginal() instanceof ServerPlayer player) {
             removeSpeed(player);
-            store(container, DawnDaySkillDataKeys.RAPID_RETREAT_ACTIVE, false, player.connection != null);
+            store(container, DawnDaySkillDataKeys.RAPID_RETREAT_ACTIVE, false, false);
         }
     }
 

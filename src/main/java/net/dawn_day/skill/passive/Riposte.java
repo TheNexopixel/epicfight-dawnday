@@ -106,7 +106,8 @@ public class Riposte extends PassiveSkill {
 
 
         if (!container.getExecutor().isLogicalClient()) {
-            setCharge(container, 0, 0.0F);
+            container.getDataManager().setData(DawnDaySkillDataKeys.IRON_WILL_STACKS, 0);
+            container.getDataManager().setData(DawnDaySkillDataKeys.IRON_WILL_DAMAGE, 0.0F);
         }
     }
 

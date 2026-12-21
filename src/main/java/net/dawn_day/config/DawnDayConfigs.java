@@ -8,6 +8,7 @@ public class DawnDayConfigs {
     public static void register(ModContainer context) {
         context.registerConfig(ModConfig.Type.COMMON, Common.SPEC);
         context.registerConfig(ModConfig.Type.SERVER, Server.SPEC);
+        context.registerConfig(ModConfig.Type.CLIENT, Client.SPEC);
     }
 
     public static class Common {
@@ -76,6 +77,35 @@ public class DawnDayConfigs {
         public static final ModConfigSpec.BooleanValue REMOVE_WOM_DFB_REQUIREMENT = BUILDER
                 .comment("Removes the skill requirement from Weapons of Miracles Dreadful Buster skill. (Default: false)")
                 .define("remove_wom_dfb_requirement", false);
+
+        public static final ModConfigSpec SPEC = BUILDER.build();
+
+    }
+
+    public static class Client {
+
+        public static final ModConfigSpec.Builder BUILDER =
+                new ModConfigSpec.Builder();
+
+        public static final ModConfigSpec.BooleanValue AUTO_CATEGORIZE_WEAPONS =
+                BUILDER
+                        .comment("Adds Weapons to Weapon Category, that fixes that you could break blocks with weapons(Default: true)")
+                        .define("auto_categorize_weapons", true);
+
+        public static final ModConfigSpec.BooleanValue RANDOM_CUT_PARTICLE_ROTATION =
+                BUILDER
+                        .comment("BLADE HIT Particles has now random rotation (Default: true)")
+                        .define("random_cut_particle_rotation", true);
+
+        public static final ModConfigSpec.BooleanValue DISABLE_TARGET_OUTLINER =
+                BUILDER
+                        .comment("Disable Epic Fights shitty Red Outline by default (Default: true)")
+                        .define("disable_target_outliner", true);
+
+        public static final ModConfigSpec.BooleanValue TARGET_OUTLINER_HANDLED =
+                BUILDER
+                        .comment("Is for disable_target_outliner if you turn it back on, do not touch this")
+                        .define("target_outliner_handled", false);
 
         public static final ModConfigSpec SPEC = BUILDER.build();
 

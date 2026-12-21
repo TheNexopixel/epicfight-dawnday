@@ -12,16 +12,16 @@ import yesman.epicfight.skill.SkillSlots;
 
 @Mixin(value = ControlEngine.class, remap = false)
 public abstract class HeatedStepsInputMixin {
-    @Shadow private LocalPlayerPatch playerPatch;
+    @Shadow private LocalPlayerPatch playerpatch;
 
     @Inject(method = "maybeDodge", at = @At(value = "INVOKE", target =
-            "Lyesman/epicfight/skill/SkillContainer;sendCastRequest(Lyesman/epicfight/client/world/capabilites/entitypatch/player/LocalPlayerPatch;Lyesman/epicfight/client/events/engine/ControlEngine;)Lyesman/epicfight/world/entity/eventlistener/SkillCastEvent;"),
+            "Lyesman/epicfight/skill/SkillContainer;sendCastRequest(Lyesman/epicfight/client/world/capabilites/entitypatch/player/LocalPlayerPatch;Lyesman/epicfight/client/events/engine/ControlEngine;)Lyesman/epicfight/api/event/types/player/SkillCastEvent;"),
             cancellable = true)
     private void epicfight_dd_heatedStepsEmergencyPress(CallbackInfo callback) {
-        if (playerPatch.getEntityState().knockDown()) return;
-        var container = playerPatch.getSkill(SkillSlots.DODGE);
+        if (playerpatch.getEntityState().knockDown()) return;
+        var container = playerpatch.getSkill(SkillSlots.DODGE);
         if (!(container.getSkill() instanceof HeatedStepsSkill skill)) return;
-        if (playerPatch.isHoldingSkill(skill)) return;
+        if (playerpatch.isHoldingSkill(skill)) return;
         if (skill.sendEmergencyDodge(container, (ControlEngine)(Object)this)) callback.cancel();
     }
 }

@@ -19,7 +19,8 @@ public class EpicFightExtraMixin {
     )
     @Inject(
             method = "@MixinSquared:Handler",
-            at = @At(value = "TAIL")
+            at = @At(value = "TAIL"),
+            require = 0
     )
     private void InjectCustomDeath(Animator animator, CallbackInfo ci){
          animator.addLivingAnimation(LivingMotions.DEATH, QoLMiscAnimations.EXPRESSIVE_DEATH);

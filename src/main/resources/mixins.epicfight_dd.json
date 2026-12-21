@@ -14,7 +14,7 @@
     "TimeTravelMixin",
     "WeaponCapabilityBuilderMixin"
   ],
-  "client": ["HeatedStepsInputMixin"],
+  "client": ["HeatedStepsInputMixin", "CutParticleMixin"],
   "injectors": {
     "defaultRequire": 1
   }
