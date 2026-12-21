@@ -273,6 +273,10 @@ public class DawnDayItems {
 
     // ------------------------------------------------------------ potions
 
+    public static final DeferredHolder<Potion, Potion> VITALITY = registerPotion("vitality", DawnDayEffects.VITALITY, 1600, 0);
+    public static final DeferredHolder<Potion, Potion> VITALITY_LONG = registerPotion("vitality_long", DawnDayEffects.VITALITY, 3000, 0);
+    public static final DeferredHolder<Potion, Potion> VITALITY_STRONG = registerPotion("vitality_strong", DawnDayEffects.VITALITY, 800, 1);
+
     public static final DeferredHolder<Potion, Potion> BRUISING = registerPotion("bruising", DawnDayEffects.BRUISING, 1600, 0);
     public static final DeferredHolder<Potion, Potion> BRUISING_LONG = registerPotion("bruising_long", DawnDayEffects.BRUISING, 3000, 0);
     public static final DeferredHolder<Potion, Potion> BRUISING_STRONG = registerPotion("bruising_strong", DawnDayEffects.BRUISING, 800, 1);

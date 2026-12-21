@@ -31,7 +31,6 @@ public class WingStanceAnims {
     public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_ATTACK_1;
     public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_ATTACK_2;
     public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_ATTACK_3;
-    public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_CROUCH_ATTACK;
     public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_ATTACK_5;
     public static AnimationManager.AnimationAccessor<DashAttackAnimation> WINGSTANCE_DASH;
     public static AnimationManager.AnimationAccessor<ComboAttackAnimation> WINGSTANCE_AIRSLASH;
@@ -96,7 +95,7 @@ public class WingStanceAnims {
 
 
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.6F)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL,false)
                         .addProperty(AnimationProperty.ActionAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0.0F,0.75F))
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
@@ -141,29 +140,6 @@ public class WingStanceAnims {
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
-
-        WINGSTANCE_CROUCH_ATTACK = builder.nextAccessor("biped/skill/wingstance/wingstance_crouch_attack", (accessor) ->
-                new ComboAttackAnimation(0.12F, accessor, biped,
-                        new AttackAnimation.Phase(0.0f, 0.05f, 0.18f, 0.30f, 1.4f, 0.38f, InteractionHand.MAIN_HAND, biped.get().legR, ColliderPreset.HEAD)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND,EpicFightSounds.BLUNT_HIT_HARD.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND,EpicFightSounds.WHOOSH.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE,StunType.HOLD)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER,ValueModifier.adder( 5))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE,EpicFightParticles.HIT_BLUNT)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.setter(1f)),
-
-                        new AttackAnimation.Phase(0.481f, 0.9f, 1.18f, 1.45f, 1.4f,20.5f, InteractionHand.MAIN_HAND, biped.get().toolR,null)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND,EpicFightSounds.BLADE_RUSH_FINISHER.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE,StunType.KNOCKDOWN)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER,ValueModifier.adder(40.0f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, DawnDaySounds.Milady_light_slash.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER,ValueModifier.multiplier((float) 1.83)))
-
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
-                        .addState(EntityState.TURNING_LOCKED,true)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         WINGSTANCE_ATTACK_5 = builder.nextAccessor("biped/skill/wingstance/wingstance_auto5", (accessor) ->

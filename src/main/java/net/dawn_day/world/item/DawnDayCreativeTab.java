@@ -168,36 +168,29 @@ public class DawnDayCreativeTab {
 
                 // NORMAL
                 output.accept(DawnDayItems.ENERGY_DRINK.get());
+                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.VITALITY));
+                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.VITALITY_STRONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.FORTIFIED));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.FORTIFIED_STRONG));
-                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.FORTIFIED_LONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STUNARMOR));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STUNARMOR_STRONG));
-                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STUNARMOR_LONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STAMINAREGEN));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STAMINAREGEN_STRONG));
-                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.STAMINAREGEN_LONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.MAXSTAMINA));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.MAXSTAMINA_STRONG));
-                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.MAXSTAMINA_LONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.POWERPOTION));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.IMPACTPOTION));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.IMPACTPOTION_STRONG));
-                output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.IMPACTPOTION_LONG));
                 output.accept(PotionContents.createItemStack(Items.POTION, DawnDayItems.SWEEPING));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CRUMBLING));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CRUMBLING_STRONG));
-                output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CRUMBLING_LONG));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CURSED));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CURSED_STRONG));
-                output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.CURSED_LONG));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.HEART_STOP));
-                output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.HEART_STOP_LONG));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.HEART_STOP_STRONG));
 
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.EXHAUSTED));
                 output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.EXHAUSTED_STRONG));
-                output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, DawnDayItems.EXHAUSTED_LONG));
 
             })
             .build()

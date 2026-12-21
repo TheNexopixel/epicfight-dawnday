@@ -2051,7 +2051,7 @@ public class DawnDayAnimations {
 
         HORUS_AUTO1 = builder.nextAccessor("biped/combat/horus_auto1", (accessor) ->
                 new AttackAnimation(0.12F, 0.21F, 0.3F, 0.54F, 0.8F, DawnDayCollider.HORUS_FANG_HUGE, biped.get().toolR, accessor, biped)
-                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(4, 10, 1.0F))
+                    //    .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(0.8D, 30, 2.0F))
                         .addProperty(AnimUtils.HIT_ANIMATION, QoLMiscAnimations.HIT_PUSH_BACK)
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.1F))
                          .addProperty(AttackPhaseProperty.STUN_TYPE,StunType.HOLD)

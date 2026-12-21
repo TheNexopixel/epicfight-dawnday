@@ -15,6 +15,9 @@ public class ModEvents {
     public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {
         var builder = event.getBuilder();
 
+        builder.addMix(Potions.AWKWARD, DawnDayItems.CITRINE.get(), DawnDayItems.VITALITY);
+        builder.addMix(DawnDayItems.VITALITY, Items.REDSTONE, DawnDayItems.VITALITY_LONG);
+        builder.addMix(DawnDayItems.VITALITY, Items.GLOWSTONE_DUST, DawnDayItems.VITALITY_STRONG);
         builder.addMix(Potions.REGENERATION, DawnDayItems.RUBY.get(), DawnDayItems.HEART_STOP);
         builder.addMix(Potions.REGENERATION, Items.REDSTONE, DawnDayItems.HEART_STOP_LONG);
         builder.addMix(Potions.REGENERATION, Items.GLOWSTONE_DUST, DawnDayItems.HEART_STOP_STRONG);
