@@ -4,9 +4,9 @@ loaderVersion="[1,)"
 license="${license}"
 [[mods]]
 modId="${modId}"
-version="21.17.1.2.1"
+version="${modVersion}"
 displayName="Epic Fight: DawnDay"
-logoFile= "${modId}_title.png"
+logoFile= "pack.png"
 credits="Epic Fight, Forixaim for initial Neoforge port"
 authors="${authors}"
 
