@@ -2530,7 +2530,8 @@ public class DawnDayAnimations {
 
         BLOOD_DANCE_3 = builder.nextAccessor("biped/skill/blood_dance_3", (accessor) ->
                 new ComboAttackAnimation(0.12F, 0.21F, 0.38F, 0.6F, 0.80F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(6, 5, 2.0F))
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(0.7, 8, 2.0F))
+                        .addProperty(AnimUtils.PUSH, new AnimUtils.Push(0.4, 0, 2.0F))
                         .addProperty(AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.6F))
                         .addProperty(AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(50F))
                         .addProperty(AttackPhaseProperty.PARTICLE,EpicFightParticles.BLADE_RUSH_SKILL)
