@@ -35,7 +35,7 @@ public class BloodRitualDaggerPassive extends PassiveSkill {
         CapabilityItem capability = playerPatch.getHoldingItemCapability(
                 InteractionHand.MAIN_HAND);
 
-        return capability != null && capability.getPassiveSkill() == this;
+        return capability != null && capability.getPassiveSkill(playerPatch) == this;
     }
 
     @Override

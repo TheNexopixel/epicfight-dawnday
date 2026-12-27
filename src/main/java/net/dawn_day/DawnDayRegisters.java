@@ -6,6 +6,8 @@ import net.dawn_day.client.sound.DawnDaySounds;
 import net.dawn_day.effect.DawnDayEffects;
 import net.dawn_day.skill.DawnDaySkillDataKeys;
 import net.dawn_day.skill.DawnDaySkills;
+import net.dawn_day.world.capabilities.item.DawnDayConditionals;
+import net.dawn_day.world.capabilities.item.DawnDayMovesets;
 import net.dawn_day.world.capabilities.item.DawnDayWeaponCapabilityPreset;
 import net.dawn_day.world.item.DawnDayCreativeTab;
 import net.dawn_day.world.item.DawnDayItems;
@@ -23,6 +25,8 @@ public enum DawnDayRegisters {
     EFFECTS(DawnDayEffects.EFFECTS::register),
     POTIONS(DawnDayItems.POTIONS::register),
     SKILLS(DawnDaySkills.REGISTRY::register),
+    WEAPON_CONDITIONALS(DawnDayConditionals.REGISTRY::register),
+    MOVESETS(DawnDayMovesets.REGISTRY::register),
     WEAPON_PRESETS(DawnDayWeaponCapabilityPreset.REGISTRY::register);
 
     private final Consumer<IEventBus> registrar;

@@ -65,7 +65,7 @@ public class BloodLossPassive extends PassiveSkill {
 
 
                     if (capability == null
-                            || capability.getPassiveSkill() != this) {
+                            || capability.getPassiveSkill(playerPatch) != this) {
                         return;
                     }
 

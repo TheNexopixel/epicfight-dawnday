@@ -11,8 +11,7 @@
     "EpicFightExtraMixin",
     "PlayerPatchMixin",
     "GorgedBulwarkMixin",
-    "TimeTravelMixin",
-    "WeaponCapabilityBuilderMixin"
+    "TimeTravelMixin"
   ],
   "client": ["HeatedStepsInputMixin", "CutParticleMixin"],
   "injectors": {

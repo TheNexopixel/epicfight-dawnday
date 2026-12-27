@@ -68,7 +68,7 @@ public class NightRitualDaggerPassive extends PassiveSkill {
                                     net.minecraft.world.InteractionHand.MAIN_HAND);
 
                     if (capability == null
-                            || capability.getPassiveSkill() != this
+                            || capability.getPassiveSkill(playerPatch) != this
                             || !isNightDagger(player)) {
                         return;
                     }
